@@ -30,13 +30,19 @@ ROOT = Path(__file__).resolve().parent.parent  # Backend/
 
 def create_app(data_dir: Path | None = None, module_json: Path | None = None) -> FastAPI:
     data = Path(data_dir or os.environ.get("M09_DATA_DIR") or ROOT / "data")
+    editions = Path(os.environ.get("M09_EDITIONS_DIR") or data / "editions")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = Store(data / "m09.db")
         app.state.bank = load_bank(data / "bank")
-        for file in sorted((data / "editions").glob("*.json")) if (data / "editions").exists() else []:
-            problems = service.load_edition(app.state.store, json.loads(file.read_text("utf-8")))
+        for file in sorted(editions.glob("*.json")):
+            try:
+                edition = json.loads(file.read_text("utf-8"))
+            except (OSError, ValueError) as exc:
+                log.warning("edition %s could not be read: %s", file.name, exc)
+                continue
+            problems = service.load_edition(app.state.store, edition)
             if problems:
                 log.warning("edition %s not loaded: %s", file.name, "; ".join(problems[:3]))
         yield

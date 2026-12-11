@@ -1,0 +1,323 @@
+[
+  {
+    "id": "m09-draft-a-01",
+    "domain": "A",
+    "concept_id": "ai.foundations.regularization",
+    "kind": "explain",
+    "round": "F",
+    "stem": "When can dropout improve validation performance, and what changes at inference?",
+    "key_points": [
+      {
+        "text": "Training masks selected activations at random."
+      },
+      {
+        "text": "Inference disables masking and uses the scaling convention chosen by the implementation."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Dropout changes training by making activations unreliable. With inverted dropout, scale retained activations during training so inference needs no extra scaling.",
+    "sources": [
+      {
+        "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-b-01",
+    "domain": "B",
+    "concept_id": "ai.attention.scaling",
+    "kind": "derive",
+    "round": "F",
+    "stem": "Assume independent, zero-mean, unit-variance components in q and k. What is the variance of their dot product in dimension d?",
+    "key_points": [
+      {
+        "text": "Each product has variance one under the assumptions."
+      },
+      {
+        "text": "Independent products add variances."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Sum the variances of the d independent products. Dividing the dot product by sqrt(d) brings its variance back to one.",
+    "sources": [
+      {
+        "title": "Attention Is All You Need"
+      }
+    ],
+    "approved_by": null,
+    "derivation": {
+      "expression": "d",
+      "symbols": [
+        "d"
+      ]
+    }
+  },
+  {
+    "id": "m09-draft-c-01",
+    "domain": "C",
+    "concept_id": "ai.llm.kv_cache",
+    "kind": "estimate",
+    "round": "F",
+    "stem": "Estimate the KV-cache size for one sequence of 1024 tokens, two layers, four KV heads per layer, head dimension 64, and two bytes per element. Give your answer in MiB and ignore metadata.",
+    "key_points": [
+      {
+        "text": "Include both keys and values for every token, head and layer."
+      },
+      {
+        "text": "Use 2^20 bytes per MiB."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Multiply tokens, layers, heads, head dimension and bytes, then multiply by two for K and V. The result is 2 MiB.",
+    "sources": [
+      {
+        "title": "Hugging Face Transformers documentation, Caching"
+      }
+    ],
+    "approved_by": null,
+    "estimate": {
+      "value": 2,
+      "unit": "MiB",
+      "tolerance": "exact",
+      "formula": "2 * 1024 * 2 * 4 * 64 * 2 bytes"
+    }
+  },
+  {
+    "id": "m09-draft-d-01",
+    "domain": "D",
+    "concept_id": "ai.post.dpo",
+    "kind": "compare",
+    "round": "F",
+    "stem": "What training inputs does DPO use, and how does that differ from reward-model-plus-RL training?",
+    "key_points": [
+      {
+        "text": "DPO consumes preference pairs for a prompt and compares them against a reference policy."
+      },
+      {
+        "text": "It optimizes a preference objective without a separate learned reward model and online RL stage."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Start with a chosen and rejected response for the same prompt. The DPO objective adjusts relative log probabilities with a reference-policy term.",
+    "sources": [
+      {
+        "title": "Direct Preference Optimization: Your Language Model Is Secretly a Reward Model"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-e-01",
+    "domain": "E",
+    "concept_id": "ai.gen.diffusion.denoising",
+    "kind": "paper",
+    "round": "R",
+    "stem": "Using the DDPM paper as your reference, explain how generation differs from the forward process and name an ablation that would test a modeling choice.",
+    "key_points": [
+      {
+        "text": "The fixed forward process adds noise over time."
+      },
+      {
+        "text": "The learned reverse process iteratively denoises."
+      },
+      {
+        "text": "Change one factor while holding the evaluation conditions fixed."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Keep the forward corruption and learned reverse process distinct. To test a modeling choice, control data, compute and evaluation while changing that choice.",
+    "sources": [
+      {
+        "title": "Denoising Diffusion Probabilistic Models"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-f-01",
+    "domain": "F",
+    "concept_id": "ai.rl.ppo",
+    "kind": "explain",
+    "round": "F",
+    "stem": "In PPO's clipped objective, what does the probability ratio compare, and what does clipping do?",
+    "key_points": [
+      {
+        "text": "The ratio compares the new and old policies' probabilities of the recorded action."
+      },
+      {
+        "text": "Clipping limits the incentive for some large policy changes in the surrogate objective."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Write the ratio for an action under the two policies. Compare the clipped and unclipped objectives for positive and negative advantages.",
+    "sources": [
+      {
+        "title": "Proximal Policy Optimization Algorithms"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-g-01",
+    "domain": "G",
+    "concept_id": "ai.agents.tool_evaluation",
+    "kind": "design",
+    "round": "D",
+    "stem": "Design an evaluation for an AI assistant that calls a read-only product catalog. How would you tell whether a failure came from retrieval or from answering?",
+    "key_points": [
+      {
+        "text": "Log relevant tool inputs and returned records."
+      },
+      {
+        "text": "Measure retrieval quality and answer accuracy separately."
+      },
+      {
+        "text": "Compare with gold retrieval on the same questions."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Use labeled queries and traces to isolate errors. An oracle-retrieval baseline shows how much improvement might come from retrieval alone.",
+    "sources": [
+      {
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-h-01",
+    "domain": "H",
+    "concept_id": "ai.vision.clip",
+    "kind": "explain",
+    "round": "F",
+    "stem": "How can a CLIP-style model classify images into new labels without finetuning on labeled examples of those classes?",
+    "key_points": [
+      {
+        "text": "Encode text prompts describing each class."
+      },
+      {
+        "text": "Compare the image embedding to the text embeddings in the shared space."
+      },
+      {
+        "text": "Choose by similarity."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Construct one or more prompts per label. Rank the labels by similarity to the image representation.",
+    "sources": [
+      {
+        "title": "Learning Transferable Visual Models From Natural Language Supervision"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-i-01",
+    "domain": "I",
+    "concept_id": "ai.trust.reporting",
+    "kind": "current",
+    "round": "C",
+    "stem": "Choose a recent model release whose evaluation you have read. What claim does the release make, and what would you check before applying it to a different population?",
+    "key_points": [
+      {
+        "text": "Name the source and distinguish the published claim from your inference."
+      },
+      {
+        "text": "Check who the benchmark covers."
+      },
+      {
+        "text": "Describe a targeted evaluation of the new population."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Quote or paraphrase the documented claim with its scope. State what evidence you would collect for the new population before generalizing.",
+    "sources": [
+      {
+        "title": "Model Cards for Model Reporting"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-j-01",
+    "domain": "J",
+    "concept_id": "ai.efficiency.quantization_eval",
+    "kind": "design",
+    "round": "D",
+    "stem": "Design a test of whether lower-precision inference is worth deploying for an interactive model.",
+    "key_points": [
+      {
+        "text": "Compare task quality and latency under comparable traffic and hardware."
+      },
+      {
+        "text": "Measure tail latency and memory."
+      },
+      {
+        "text": "Define an acceptable quality loss before testing."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Run the same evaluation and serving load against both configurations. Compare quality, memory and latency against explicit thresholds.",
+    "sources": [
+      {
+        "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-k-01",
+    "domain": "K",
+    "concept_id": "ai.research.baselines",
+    "kind": "explain",
+    "round": "P",
+    "stem": "Describe the strongest baseline for your project. What result, under a matched evaluation, would change your mind about your contribution?",
+    "key_points": [
+      {
+        "text": "Name the baseline and why it is competitive."
+      },
+      {
+        "text": "State matched data and evaluation conditions."
+      },
+      {
+        "text": "Identify a result that would change the conclusion."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Explain the comparison you actually ran. If the conditions differ, describe the matched comparison needed before making the claim.",
+    "sources": [
+      {
+        "title": "Datasheets for Datasets"
+      }
+    ],
+    "approved_by": null
+  },
+  {
+    "id": "m09-draft-l-01",
+    "domain": "L",
+    "concept_id": "ai.indic.multilingual_eval",
+    "kind": "explain",
+    "round": "L",
+    "stem": "Pick a public project from your target lab. If you extended it to another Indian language, how would you choose data and evaluate the result?",
+    "key_points": [
+      {
+        "text": "Name one piece of relevant public work."
+      },
+      {
+        "text": "Account for the target language and intended users in data choices."
+      },
+      {
+        "text": "Report results for that language with a relevant baseline."
+      }
+    ],
+    "band": "core",
+    "teach_on_fail": "Start from a concrete public project and say what changes for the new language. Compare against a baseline using tests focused on that language.",
+    "sources": [
+      {
+        "title": "IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages"
+      }
+    ],
+    "approved_by": null
+  }
+]

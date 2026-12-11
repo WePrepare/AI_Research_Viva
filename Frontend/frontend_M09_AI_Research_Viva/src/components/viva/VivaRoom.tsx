@@ -104,7 +104,7 @@ function Room({ state }: { state: RoomState }) {
       return;
     }
     setNote(null);
-    action.mutate({ kind: "answer", body: { text: text.trim(), spoken, duration_ms: durationMs } }, { onSuccess: () => setTyped("") });
+    action.mutate({ kind: "answer", body: { text: text.trim() || state.working.at(-1)?.text || "", spoken, duration_ms: durationMs, question_turn_id: state.question.id } }, { onSuccess: () => setTyped("") });
   };
 
   const answer = useSpokenAnswer({

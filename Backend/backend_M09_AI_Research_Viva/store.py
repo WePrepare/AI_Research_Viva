@@ -28,10 +28,11 @@ CREATE TABLE IF NOT EXISTS engagement (candidate_id TEXT, item_id TEXT, kind TEX
 CREATE TABLE IF NOT EXISTS weight_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT, status TEXT,
                                              created_at TEXT, reviewed_by TEXT, reviewed_at TEXT);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, body TEXT);
+CREATE TABLE IF NOT EXISTS vivas (id TEXT PRIMARY KEY, candidate_id TEXT NOT NULL, body TEXT NOT NULL);
 """
 
 #: Tables that hold a student's own rows. Erasing a student clears every one.
-CANDIDATE_TABLES = ("points", "reads", "talks", "prefs", "observations", "engagement")
+CANDIDATE_TABLES = ("points", "reads", "talks", "prefs", "observations", "engagement", "vivas")
 
 
 def now_iso() -> str:
@@ -61,6 +62,16 @@ class Store:
     def _one(self, sql: str, args: tuple = ()) -> sqlite3.Row | None:
         with self._lock:
             return self._db.execute(sql, args).fetchone()
+
+    def save_viva(self, candidate: str, session_id: str, body: dict) -> None:
+        self._run("INSERT INTO vivas VALUES (?,?,?)", (session_id, candidate, json.dumps(body)))
+
+    def vivas(self, candidate: str, session_id: str | None = None) -> dict[str, dict]:
+        if session_id is None:
+            rows = self._all("SELECT id, body FROM vivas WHERE candidate_id=?", (candidate,))
+        else:
+            rows = self._all("SELECT id, body FROM vivas WHERE candidate_id=? AND id=?", (candidate, session_id))
+        return {row["id"]: json.loads(row["body"]) for row in rows}
 
     # ── editions and takedowns ───────────────────────────────────────────────
 
@@ -140,6 +151,26 @@ class Store:
 
     def add_observation(self, candidate_id: str, concept: str, body: dict) -> None:
         self._run("INSERT INTO observations (candidate_id, concept, body, created_at) VALUES (?,?,?,?)", (candidate_id, concept, json.dumps(body), now_iso()))
+
+    def save_viva_observations(self, candidate: str, session_id: str, observations: list[dict]) -> None:
+        # Replace the session's projection atomically, including after a review is withdrawn.
+        with self._lock, self._db:
+            if not self._one("SELECT 1 FROM vivas WHERE id=? AND candidate_id=?", (session_id, candidate)):
+                return
+            current = self._all(
+                "SELECT body FROM observations WHERE candidate_id=? AND json_extract(body, '$.session_id')=? ORDER BY id",
+                (candidate, session_id),
+            )
+            if [json.loads(row["body"]) for row in current] == observations:
+                return
+            self._db.execute(
+                "DELETE FROM observations WHERE candidate_id=? AND json_extract(body, '$.session_id')=?",
+                (candidate, session_id),
+            )
+            self._db.executemany(
+                "INSERT INTO observations (candidate_id, concept, body, created_at) VALUES (?,?,?,?)",
+                [(candidate, row["concept_id"], json.dumps(row), now_iso()) for row in observations],
+            )
 
     def observations(self, candidate_id: str | None = None) -> list[dict]:
         sql, args = "SELECT * FROM observations", ()

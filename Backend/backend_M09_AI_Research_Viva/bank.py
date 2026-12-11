@@ -7,9 +7,8 @@ scoring work unchanged. This module owns the contract and two rules:
   (FR-9.4: dated items expire automatically);
 - an item nobody has approved is never scored (AC-9.2).
 
-The bank is EMPTY: no reviewer has been named (TODO, "Decisions needed"), and the
-spec forbids loading unreviewed items. `load_bank` reads whatever reviewed items
-exist in `data/bank/*.json`; with none, the viva has nothing to ask.
+The review draft lives outside the runtime bank. The deployed bank stays empty
+until a reviewer approves items and adds them to `data/bank/*.json`.
 """
 
 from __future__ import annotations
@@ -20,6 +19,8 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
+
+from .domain import RoundKey
 
 
 class KeyPoint(BaseModel):
@@ -63,6 +64,7 @@ class AIItem(BaseModel):
     expires_on: date | None = None
     sources: list[SourceRef]
     lab_tags: list[str] = Field(default_factory=list)
+    round: RoundKey | None = None
     #: Who approved it (M05's approval log). None means a draft.
     approved_by: str | None = None
 
@@ -88,7 +90,7 @@ def is_expired(item: AIItem, today: date) -> bool:
 
 def scorable(item: AIItem) -> bool:
     """Only an approved item may be scored (AC-9.2)."""
-    return item.approved_by is not None
+    return bool(item.approved_by and item.approved_by.strip())
 
 
 def active(items: list[AIItem], today: date) -> list[AIItem]:

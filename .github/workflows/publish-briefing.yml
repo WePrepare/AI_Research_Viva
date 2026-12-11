@@ -1,0 +1,49 @@
+name: Publish Today in AI
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-daily-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ./Backend
+      - name: Prepare the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin ai-daily-data; then
+            git fetch origin refs/heads/ai-daily-data:refs/remotes/origin/ai-daily-data
+            git worktree add --detach "$RUNNER_TEMP/briefing-data" origin/ai-daily-data
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git init "$RUNNER_TEMP/briefing-data"
+          fi
+      - name: Generate and publish the edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          data="$RUNNER_TEMP/briefing-data"
+          editions="$data/ai-daily"
+          day=$(TZ=Asia/Kolkata date +%F)
+          if [ -f "$editions/$day.json" ]; then exit 0; fi
+          python -m backend_M09_AI_Research_Viva.briefing.run --out "$editions" --require-cards
+          git -C "$data" add -- ai-daily/
+          git -C "$data" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Publish Today in AI for $day"
+          gh auth setup-git
+          git -C "$data" push "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" HEAD:refs/heads/ai-daily-data

@@ -33,10 +33,38 @@ The card writer is `ExtractiveWriter`: it builds each part from the source's own
 | `evidence.py` (a critique must cite a span) | the rule only; Appendix A's detectors are not ported |
 | `talk.py` (Talk about it: accuracy, clarity, view) | built, with deterministic checks; M13 is not the scorer yet |
 | Saved points, reads, takedown, erase, Rovix opt-in, weight re-fit with review | built |
-| The viva room (`/sessions`), the report | **not built**: needs the reviewed bank and M06 |
+| The viva room (`/sessions`), the report | M06 runs the conversation. M09 reports round completion and verified estimates and derivations. |
 
-`POST /v1/ai-research/sessions` answers 409 ("the viva needs reviewed questions") instead of starting a room that could not ask anything real.
+### Run a viva
+
+Run M06 with its `/v1/ai-vivas` route and set the same `M09_M06_SERVICE_KEY`
+on both APIs. Set `M06_BASE_URL` on M09 if M06 listens somewhere other than
+`http://127.0.0.1:8106`. The frontend's candidate ID must be the UUID M06 knows.
+
+Put human-approved item JSON in `Backend/data/bank/`, set `approved_by` to
+the actual reviewer, and restart M09. Use the item's `round` field to assign
+it to P, F, D, R, C or L. A session requires approved, unexpired questions for
+every round in its profile and duration. The report rechecks approval before
+showing verifier results. Other answers appear without assessment.
+
+The 12-item draft in `Backend/review/question-bank-draft.json` covers the six
+round types and domains A–L. It stays outside the runtime bank until a human
+reviewer checks the wording, sources, key points and verifier targets.
+
+For model-assisted briefing cards, install the shared Platform_Core Python
+package, configure its extraction provider, and pass `--model` to the briefing
+CLI. It falls back to the extractive writer when the provider is unavailable or
+the model's card fails the source check.
 
 ## Identity
 
 `identity.py` reads the platform's dev headers (`X-Role`, `X-Candidate-Id`), the same as `ai_core.guard`. A student reaches only their own rows; staff routes (load, takedown, weight review, observations, the M06 hand-off) need `staff`, `admin` or `reviewer`. Moving onto Platform_Core's `candidate_guard()` replaces two functions and no route.
+
+## Scheduled editions
+
+The `Publish Today in AI` workflow runs daily at 07:30 IST after the workflow
+lands on the default branch. It writes `ai-daily/YYYY-MM-DD.json` on the
+`ai-daily-data` branch. Check out that branch separately and set
+`M09_EDITIONS_DIR` to its `ai-daily` directory. Update that checkout and restart
+the API to load new editions. SQLite and the reviewed bank still live under
+`M09_DATA_DIR` (by default `Backend/data`).

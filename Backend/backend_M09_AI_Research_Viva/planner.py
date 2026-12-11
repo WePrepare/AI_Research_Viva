@@ -1,9 +1,4 @@
-"""The session planner: six rounds per profile and session length (spec §7.8, FR-9.5).
-
-`plan()` is the shape the viva home shows before the student starts. Running the
-rounds needs the question bank and M06's room, neither of which exists yet; the
-plan itself is complete and tested, and every round it names has a spec section.
-"""
+"""Select viva round types by lab profile and session length (spec §7.8, FR-9.5)."""
 
 from __future__ import annotations
 

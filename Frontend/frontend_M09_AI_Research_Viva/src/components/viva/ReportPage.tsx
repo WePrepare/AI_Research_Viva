@@ -136,6 +136,7 @@ const MARK: Record<ItemMark, { icon: IconName; className: string; word: string }
   good: { icon: "checkCircle", className: "text-confirmed", word: "Defended" },
   warn: { icon: "alert", className: "text-reported", word: "To fix" },
   miss: { icon: "info", className: "text-ink-faint", word: "Not yet" },
+  recorded: { icon: "info", className: "text-ink-faint", word: "Recorded" },
 };
 
 function Item({ item }: { item: ReportItem }) {

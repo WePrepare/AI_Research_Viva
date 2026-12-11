@@ -1,11 +1,4 @@
-"""The viva: the routes under /v1/ai-research (spec §10).
-
-What exists: lab profiles, the session plan, the standing, erase, the verifier, and
-the M04 observations. What does not: the room itself. A viva needs the reviewed
-question bank (no reviewer is named yet, so the bank is empty and the spec forbids
-scoring unreviewed items, AC-9.2) and M06's conversation. `POST /sessions` says so
-plainly rather than starting a room that could not ask anything real.
-"""
+"""M09 plans, viva sessions, verifier, observations and account erasure."""
 
 from __future__ import annotations
 
@@ -15,11 +8,12 @@ from typing import Literal
 
 import httpx
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from . import bank, labs, planner, verify
+from . import bank, labs, planner, verify, viva
 from .domain import DOMAINS
 from .identity import STAFF_ROLES, may_act_for, staff, student
+from .router_daily import points_for_session
 
 router = APIRouter(prefix="/v1/ai-research", tags=["AI Research Viva"])
 
@@ -61,37 +55,130 @@ def standing(_candidate: str = Depends(student)):
 
 
 @router.get("/sessions")
-def live_sessions(status: str = "live", _candidate: str = Depends(student)):
-    return []
+def live_sessions(request: Request, status: Literal["live"] = "live", candidate: str = Depends(student)):
+    rooms = []
+    for session_id, saved in _store(request).vivas(candidate).items():
+        state = viva.call(request, "GET", viva.path_for(session_id))
+        if state["status"] in ("live", "paused", "planned"):
+            view = viva.room(state, saved)
+            rooms.append({key: view[key] for key in ("id", "lab_name", "seconds_left")})
+    return rooms
 
 
 class SessionStart(BaseModel):
     candidate_id: str
     lab_id: str = "general"
     minutes: int = 30
-    project_description: str | None = None
+    project_description: str | None = Field(default=None, max_length=4000)
 
 
 @router.post("/sessions")
-def start_session(body: SessionStart, request: Request):
-    """Refused until the bank has approved items (AC-9.2): an honest 409, not an empty room."""
+def start_session(body: SessionStart, request: Request, candidate: str = Depends(student)):
+    if body.candidate_id != candidate:
+        raise HTTPException(403, "You can only start your own session.")
     items = bank.active(request.app.state.bank, _today())
     if not items:
         raise HTTPException(
             409,
             "The viva needs reviewed questions, and none are approved yet. Today in AI and Talk about it work now.",
         )
-    raise HTTPException(501, "The viva room is not built yet.")
+    plan = planner.plan(body.lab_id, body.minutes, has_project=bool(body.project_description))
+    if plan is None:
+        raise HTTPException(422, "Pick a known lab and 15, 30 or 45 minutes.")
+    points = points_for_session(candidate, request)["points"] if any(r["key"] == "C" for r in plan["rounds"]) else []
+    rounds, selected = viva.prepare(items, plan, {point["url"] for point in points})
+    state = viva.call(request, "POST", "/ai-vivas", {"candidate_id": candidate, "rounds": rounds})
+    _store(request).save_viva(
+        candidate,
+        state["id"],
+        {
+            "plan": plan,
+            "items": selected,
+            "project": body.project_description,
+            "question_counts": [len(segment["questions"]) for segment in rounds],
+        },
+    )
+    return {"id": state["id"], "plan": plan}
+
+
+def _saved(request: Request, candidate: str, session_id: str) -> dict:
+    saved = _store(request).vivas(candidate, session_id).get(session_id)
+    if saved is None:
+        raise HTTPException(404, "No such session.")
+    return saved
 
 
 @router.get("/sessions/{session_id}")
-def get_session(session_id: str):
-    raise HTTPException(404, "No such session.")
+def get_session(session_id: str, request: Request, candidate: str = Depends(student)):
+    saved = _saved(request, candidate, session_id)
+    path = viva.path_for(session_id)
+    state = viva.call(request, "GET", path)
+    if state["status"] == "planned":
+        state = viva.call(request, "POST", path + "/start")
+    return viva.room(state, saved)
+
+
+class VivaAnswer(BaseModel):
+    text: str = Field(min_length=1, max_length=12000)
+    question_turn_id: str
+
+
+class Working(BaseModel):
+    lines: list[str] = Field(max_length=20)
+
+
+@router.post("/sessions/{session_id}/{action}")
+def room_action(
+    session_id: str,
+    action: Literal["answer", "working", "hint", "pause", "resume", "end"],
+    request: Request,
+    body: VivaAnswer | Working | None = None,
+    candidate: str = Depends(student),
+):
+    saved = _saved(request, candidate, session_id)
+    path = viva.path_for(session_id)
+    payload = None
+    if action == "answer":
+        if not isinstance(body, VivaAnswer):
+            raise HTTPException(422, "An answer and its question are required.")
+        payload = body.model_dump()
+    if action == "working":
+        if not isinstance(body, Working):
+            raise HTTPException(422, "Working lines are required.")
+        state = viva.call(request, "GET", path)
+        room = viva.room(state, saved)
+        turn = next((t for t in state["transcript"] if t["turn_id"] == state["open_turn_id"]), {})
+        raw = saved["items"].get(turn.get("question_id"))
+        room["working"] = [{"text": line} for line in body.lines]
+        if raw and body.lines:
+            item = bank.AIItem.model_validate(raw)
+            if item in bank.active(request.app.state.bank, _today()):
+                try:
+                    result = viva.checked_answer(item, body.lines[-1])
+                except ValueError:
+                    result = None
+                if result and result.ok:
+                    room["working"][-1]["checked"] = result.reason
+        return room
+    state = viva.call(request, "POST", f"{path}/{action}", payload)
+    if state["status"] in {"ended", "aborted"}:
+        _completed_report(request, candidate, session_id, state, saved)
+    return viva.room(state, saved)
 
 
 @router.get("/sessions/{session_id}/report")
-def get_report(session_id: str):
-    raise HTTPException(404, "No such session.")
+def get_report(session_id: str, request: Request, candidate: str = Depends(student)):
+    saved = _saved(request, candidate, session_id)
+    state = viva.call(request, "GET", viva.path_for(session_id))
+    if state["status"] not in {"ended", "aborted"}:
+        raise HTTPException(409, "The report opens after the session ends.")
+    return _completed_report(request, candidate, session_id, state, saved)
+
+
+def _completed_report(request: Request, candidate: str, session_id: str, state: dict, saved: dict) -> dict:
+    report, observations = viva.report(state, saved, bank.active(request.app.state.bank, _today()))
+    _store(request).save_viva_observations(candidate, session_id, observations)
+    return report
 
 
 def _today():
@@ -166,6 +253,8 @@ def erase_candidate(
         raise HTTPException(401, "Sign in to use this.")
     if not may_act_for(x_role, x_candidate_id, candidate_id):
         raise HTTPException(403, "You can only erase your own data.")
+    for session_id in _store(request).vivas(candidate_id):
+        viva.call(request, "DELETE", f"/ai-vivas/{session_id}")
     removed = _store(request).erase_candidate(candidate_id)
     return {"erased": candidate_id, "removed": removed}
 
