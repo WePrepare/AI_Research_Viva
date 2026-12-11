@@ -1,0 +1,65 @@
+# M09 — TODO · AI Research Viva
+
+> **Completion: 0%** — 0 of 19 functional requirements met. Revision 2 of the spec (11 Dec 2026) re-scoped the module from "ML / Research Viva" to AI research labs and AI roles, and added the daily briefing (Today in AI). Nothing is built yet.
+>
+> _Method: `(met + ½ × partial) ÷ total`, counted from the spec's §8. The same measure as every other module, so they compare; it counts requirements, not screens or gates._
+
+Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Viva.md](M09_AI_Research_Viva.md). Read the spec's §0 first: it says what changed and why.
+
+**Order.** The briefing first (weeks 1–2): it is useful on its own, needs no other module, and feeds the viva's current-AI and paper rounds. Then the bank, then the rounds.
+
+---
+
+## Decisions needed before building (spec §18)
+
+- [ ] **Who reviews the AI question bank** (a faculty member, a team member, or a paid reviewer). Blocks scoring: AC-9.2 forbids scoring unreviewed items.
+- [ ] Briefing for everyone, or only students with an AI goal (recommendation: everyone can open it; the Today card shows only for AI goals).
+- [ ] How lab names appear in the product (recommendation: only as the student's own target label, with links to the lab's public pages; no logos; never "this is what they ask").
+- [ ] Confirm arXiv's current metadata terms before storing abstracts (spec §6.8).
+
+## Week 1 — Today in AI: the pipeline
+
+- [ ] **Day 1.** Repo skeleton: `Backend/backend_M09_AI_Research_Viva` (FastAPI + SQLModel on Platform_Core, pinned by tag), `Frontend/frontend_M09_AI_Research_Viva`, `module.json`, ports 8109/5209, CI (ruff 0.17.1 + pytest; typecheck + build), `WEPREPARE_READ_TOKEN` secret. Erase route `DELETE /v1/ai-research/candidate/{id}` from day one (FR-9.19). All datetimes timezone-aware UTC.
+- [ ] **Day 2.** Source readers with recorded fixtures (no network in tests): arXiv RSS (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO, stat.ML; ≤ 1 request / 3 s), Hugging Face `/api/daily_papers` (best-effort), lab RSS (OpenAI, Google DeepMind, Google Research, Microsoft Research, IBM Research, NVIDIA), Anthropic and Meta AI news pages (once a day), HN Algolia (`tags=front_page` + AI queries), India sources. Source list in a config file with owner and review date.
+- [ ] **Day 3.** Normalise (canonical URL, arXiv id), dedupe (id, URL, title similarity > 0.9), classify into domains A–L and kinds (keyword prior; model only for the ambiguous).
+- [ ] **Day 4.** Score (spec §6.4) and the diversity rules for the ten (FR-9.10).
+- [ ] **Day 5.** Card writing (what / why / ask / say) on the platform's extraction tier, and **the check** (FR-9.9): numbers, proper names and comparatives must be in the source's title or abstract. Reuse M15's checker from `jobs/news.py`. Test: 50 hand-made cards, 20 with one invented fact, all 20 dropped.
+- [ ] **Day 6.** Publish `ai-daily/YYYY-MM-DD.json` to the `ai-daily-data` branch from a scheduled GitHub Actions workflow at 02:00 UTC (copy M15's `news.yml`: secrets, read token, `workflow_dispatch`); the loader route (service only); takedown (FR-9.15).
+
+## Week 2 — Today in AI: the student's side
+
+- [ ] **Day 7.** Today in AI page (hairline rows; filters; archive; search) and the Today card in the shell (FR-9.11). The app's calm style: no transitions.
+- [ ] **Day 8.** Talk about it (FR-9.12): a single-turn M06 session from a card; M13 scores accuracy (claims checked against the source), clarity and opinion; "unverified" for claims about sources we don't hold (FR-9.17).
+- [ ] **Day 9.** Lab profiles (FR-9.1): the nine profiles of spec §4.1 with evidence rows (URL, grade, date); the lab picker.
+- [ ] **Day 10.** About 90 AI concepts into M04's ontology with prerequisites, **reviewed before loading** (FR-9.3). The item contract added to M05 (FR-9.2, FR-9.4: `shelf_life`, `expires_on`).
+
+## Week 3 — The viva
+
+- [ ] **Days 11–13.** The bank's first 200 items: foundation + core bands, domains A–D first. Drafted with a model, approved by the reviewer; every key point cites a source. Never copied from books, blogs or interview reports.
+- [ ] **Day 14.** Session planner (spec §7.8) on M06; rounds F (fundamentals) and C (current AI) (FR-9.5).
+- [ ] **Day 15.** Verify-then-score (FR-9.6): estimates with unit parsing and tolerance bands; derivations with `sympy` and step-matching.
+- [ ] **Day 16.** Round R (paper discussion, both modes) and round L (lab fit).
+- [ ] **Day 17.** Round D (design) on M13's design rubric.
+- [ ] **Day 18.** Round P: port Revision 1's detectors (Appendix A) and add the five LLM-project detectors; every finding cites a span (FR-9.7).
+- [ ] **Day 19.** The report (spec §2.4) and M04 observations (FR-9.18); M24's fortnightly line; saved talking points into M06's AI sessions (FR-9.13).
+- [ ] **Day 20.** Rovix morning notification, opt-in (FR-9.14); the replay test over 14 recorded days (AC-9.1, AC-9.5).
+- [ ] **Day 21.** Researcher review of the questions for 3 profiles (AC-9.6) and fixes.
+
+## Later
+
+- [ ] The remaining ~280 items (research band; domains E–L in depth).
+- [ ] Monthly re-fit of the ranking weights from saves and talk attempts, with review (FR-9.16).
+- [ ] Monthly bank maintenance: expired items, concepts the briefing keeps mentioning that have no items, upheld disputes.
+
+## Platform wiring (outside this repo)
+
+- [ ] Platform_Core `modules_meta.py`: name "AI Research Viva", spec slug `M09_AI_Research_Viva`, noun `ai-research`.
+- [ ] Platform_Shell `src/lib/modules.ts` (name, blurb) and the proxy table: `ai-research` and `ai-daily` → m09 (unique nouns, not prefixes).
+- [ ] PORTS.txt in every copy: the M09 row's name (ports unchanged).
+- [ ] Shell Settings: add M09 to "Delete everything" (`src/lib/erase.ts`).
+
+---
+
+## Done
+
+_Nothing yet._

@@ -1,14 +1,8 @@
-# M09 — plan and TODO
+# M09 — AI Research Viva: plan and TODO
 
-This branch carries two files and nothing else:
+Two files:
 
-- `M09_ML_Research_Viva.md` — the specification.
-- `M09_ML_Research_Viva_TODO.md` — the running state: what is done, what is next, and
-  what is deliberately deferred.
+- `M09_AI_Research_Viva.md` — the specification (Revision 2, 11 Dec 2026). Section 0 says what changed from Revision 1 ("ML / Research Viva") and why.
+- `M09_AI_Research_Viva_TODO.md` — the running state: decisions needed, what is next, and what is done.
 
-**Why a separate branch.** The module's own history should be about its code.
-Keeping the plan here means `main` stays readable as a record of what was
-built, and this branch stays readable as a record of what was decided.
-
-Read the TODO first when starting a session. Update it as things land — a stale
-list is worse than no list, because the next session trusts it.
+Read the TODO first when starting a session. Update it as things land: a stale list is worse than no list, because the next session trusts it.
