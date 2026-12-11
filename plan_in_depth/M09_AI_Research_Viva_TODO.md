@@ -1,8 +1,8 @@
 # M09 — TODO · AI Research Viva
 
-> **Completion: 0%** — 0 of 19 functional requirements met. Revision 2 of the spec (11 Dec 2026) re-scoped the module from "ML / Research Viva" to AI research labs and AI roles, and added the daily briefing (Today in AI). Nothing is built yet.
+> **Completion: 68%** — 13 of 19 functional requirements' worth: 9 met, plus 8 partly met at half each. The backend now exists (`Backend/`): the briefing pipeline and its check run on live sources, Talk about it is scored, takedown and erase work. The viva room and the report are not built: they wait on the reviewed question bank and M06.
 >
-> _Method: `(met + ½ × partial) ÷ total`, counted from the spec's §8. The same measure as every other module, so they compare; it counts requirements, not screens or gates._
+> _Method: `(met + ½ × partial) ÷ total` = (9 + 4) ÷ 19, counted from the spec's §8. The same measure as every other module, so they compare; it counts requirements, not screens or gates._
 
 Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Viva.md](M09_AI_Research_Viva.md). Read the spec's §0 first: it says what changed and why.
 
@@ -99,6 +99,12 @@ Ideas from a review of the frontend and the spec, ordered by value. They sit bes
 ---
 
 ## Done
+
+- **11 Dec 2026 · the backend, without the viva room.** [`Backend/`](../Backend/README.md): 119 tests, ruff clean, run against live arXiv, Hugging Face, lab feeds and Hacker News, and used from the real frontend (a Talk about it that caught an invented "87 percent"). Counted against §8:
+  - **Met (9):** FR-9.1 lab profiles with evidence grades; 9.4 shelf life (dated items expire; dated cards leave the talking points); 9.6 verify-then-score for estimates and derivations (student input is vetted before it reaches sympy); 9.9 the check (the 50-card test: 20 with one invented fact, all 20 dropped, none of the 30 true ones lost); 9.10 the diversity rules; 9.15 takedown from every edition; 9.16 monthly re-fit as a proposal a reviewer must approve; 9.17 unverified, never wrong; 9.19 erase.
+  - **Partly met (8, half each):** 9.8 the pipeline (every stage runs; the writer is extractive, not a model; no scheduled publish; no Anthropic, Meta, India or GitHub sources yet); 9.11 page, archive and search (the Today card in the shell is not built); 9.12 Talk about it (works end to end; scored by deterministic checks, not M13 and M06); 9.5 the planner (plans are right; no rounds run); 9.7 the evidence rule (the rule is code; Appendix A's detectors are not ported); 9.13 saved points (the route M06 reads exists; M06 does not read it); 9.14 Rovix (opt-in and the 08:00 payload exist; M21 does not send it); 9.18 M04 observations are recorded (no report).
+  - **Not started:** 9.2 the reviewed bank and 9.3 the 90 concepts (both wait on naming a reviewer).
+  - Known weak spot: Hacker News items carry a title and no abstract, so their cards say little, and a tweet can reach the ten. A source-quality rule is the next fix.
 
 - **11 Dec 2026 · the frontend, UI only.** The six screens of `ui_ai_research.md`, plus the archive, in [`Frontend/frontend_M09_AI_Research_Viva`](../Frontend/README.md): every state the design lists, light and dark, voice and typed. It runs on sample data (`npm run dev:fixtures`) until the backend exists. It needs some routes §10 doesn't list; Frontend/README.md marks them "addition". This moves no requirement to met, because each of FR-9.11, 9.12 and 9.18 also needs its backend, so the completion figure above is unchanged.
   - Still to do on the frontend: the Today card in the shell, the Rovix notification, the takedown admin view, phone layouts (all undrawn), LaTeX preview in the working pane, and the shell wiring below.
