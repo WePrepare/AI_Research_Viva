@@ -15,7 +15,7 @@ WHAT RUNS TODAY
 -------------------------------------------------------------------------------
 The frontend only (Frontend/, port 5209), on sample data: `npm run dev:fixtures`
 serves the backend's routes from Frontend/frontend_M09_AI_Research_Viva/fixtures.
-The backend (port 8109) is not built yet; see plan_in_depth/M09_AI_Research_Viva_TODO.md.
+The backend (port 8109, Backend/, Python 3.11+: fastapi, uvicorn, pydantic, sympy, httpx, defusedxml) runs separately; see Backend/README.md. The viva room waits on the reviewed question bank; see plan_in_depth/M09_AI_Research_Viva_TODO.md.
 
 
 WHAT THIS MODULE NEEDS (upstream)
