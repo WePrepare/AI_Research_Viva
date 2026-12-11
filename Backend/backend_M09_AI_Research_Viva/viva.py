@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from datetime import date
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 import httpx
@@ -33,7 +34,15 @@ def call(request: Request, method: str, path: str, payload: dict | None = None) 
     return {} if response.status_code == 204 else response.json()
 
 
-def prepare(items: list[bank.AIItem], plan: dict, current_urls: set[str] | None = None) -> tuple[list[dict], dict]:
+def prepare(items: list[bank.AIItem], plan: dict, current_urls: set[str] | None = None, *, today: date) -> tuple[list[dict], dict]:
+    """Pick the questions for every planned round, or refuse the whole viva (AC-9.2).
+
+    The gate lives here, not in the caller: whatever list arrives, only items a human
+    approved and that have not expired by `today` are ever drawn, and a round with
+    none of its own stops the session before any interview is created. A viva is
+    never started with a round it cannot ask a reviewed question in.
+    """
+    approved = bank.active(items, today)
     rounds = []
     selected = {}
     lab = labs.get_lab(plan["lab_id"])
@@ -41,7 +50,7 @@ def prepare(items: list[bank.AIItem], plan: dict, current_urls: set[str] | None 
     for segment in plan["rounds"]:
         eligible = [
             item
-            for item in items
+            for item in approved
             if item.round == segment["key"] or (item.round is None and segment["key"] == "F" and item.kind in {"explain", "compare", "derive", "estimate"})
         ]
         eligible.sort(
