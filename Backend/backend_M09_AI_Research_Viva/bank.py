@@ -14,13 +14,27 @@ until a reviewer approves items and adds them to `data/bank/*.json`.
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from .domain import RoundKey
+from .domain import IST_OFFSET_HOURS, RoundKey
+
+
+def utc_now() -> datetime:
+    """The clock the bank judges expiry by. A seam, so tests can set the time."""
+    return datetime.now(UTC)
+
+
+def today_ist(now: datetime | None = None) -> date:
+    """Today as students and editions see it: the IST calendar day (spec §6.3).
+
+    Expiry is judged on this day, not the UTC one. UTC runs 5.5 hours behind, so an
+    item that expires on the 13th would otherwise stay in use until 05:30 IST on it.
+    """
+    return ((now or utc_now()).astimezone(UTC) + timedelta(hours=IST_OFFSET_HOURS)).date()
 
 
 class KeyPoint(BaseModel):

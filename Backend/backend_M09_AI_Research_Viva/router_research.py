@@ -86,7 +86,7 @@ def start_session(body: SessionStart, request: Request, candidate: str = Depends
     if plan is None:
         raise HTTPException(422, "Pick a known lab and 15, 30 or 45 minutes.")
     points = points_for_session(candidate, request)["points"] if any(r["key"] == "C" for r in plan["rounds"]) else []
-    rounds, selected = viva.prepare(items, plan, {point["url"] for point in points})
+    rounds, selected = viva.prepare(items, plan, {point["url"] for point in points}, today=_today())
     state = viva.call(request, "POST", "/ai-vivas", {"candidate_id": candidate, "rounds": rounds})
     _store(request).save_viva(
         candidate,
@@ -182,9 +182,7 @@ def _completed_report(request: Request, candidate: str, session_id: str, state: 
 
 
 def _today():
-    from datetime import UTC, datetime
-
-    return datetime.now(UTC).date()
+    return bank.today_ist()
 
 
 # ── Staff: a bank item, with its key points ─────────────────────────────────
