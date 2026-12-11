@@ -93,6 +93,8 @@ def load_edition(store: Store, edition: dict) -> list[str]:
     try:
         date.fromisoformat(edition["date"])
         cards = edition["cards"]
+        if not isinstance(cards, list) or any(not isinstance(card, dict) for card in cards):
+            raise ValueError("cards must be a list of objects")
     except (KeyError, ValueError, TypeError):
         return ["not an edition: it needs a date and a list of cards"]
     if len(cards) > 10:
@@ -103,12 +105,17 @@ def load_edition(store: Store, edition: dict) -> list[str]:
             problems.append(f"card {card.get('item_id', '?')}: missing {', '.join(missing)}")
             continue
         source = card.get("_source_text")
-        if source is None:
+        if not isinstance(source, str) or not source.strip():
             problems.append(f"card {card['item_id']}: no source text to check it against")
             continue
-        if card.get("why"):
-            text = CardText(headline=card.get("headline") or card["title"], why=card["why"], ask=card.get("ask") or "x", say=card.get("say") or "x")
-            problems += [f"card {card['item_id']}: {r}" for r in check_card(text, source)]
+        try:
+            text = CardText(headline=card.get("headline") or card["title"], why=card.get("why"), ask=card.get("ask"), say=card.get("say"))
+            if any(not value.strip() for value in text.model_dump().values()):
+                raise ValueError("blank card text")
+        except ValueError:
+            problems.append(f"card {card['item_id']}: incomplete card text")
+            continue
+        problems += [f"card {card['item_id']}: {r}" for r in check_card(text, source)]
     if not problems:
         store.save_edition(edition)
     return problems

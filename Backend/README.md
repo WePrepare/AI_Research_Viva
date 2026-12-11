@@ -62,9 +62,14 @@ the model's card fails the source check.
 
 ## Scheduled editions
 
-The `Publish Today in AI` workflow runs daily at 07:30 IST after the workflow
-lands on the default branch. It writes `ai-daily/YYYY-MM-DD.json` on the
-`ai-daily-data` branch. Check out that branch separately and set
-`M09_EDITIONS_DIR` to its `ai-daily` directory. Update that checkout and restart
-the API to load new editions. SQLite and the reviewed bank still live under
-`M09_DATA_DIR` (by default `Backend/data`).
+The `Publish Today in AI` workflow runs daily at 07:30 IST and writes
+`ai-daily/YYYY-MM-DD.json` on the `ai-daily-data` branch. Set
+`M09_EDITION_READ_TOKEN` in the **M09 API process environment** to a GitHub
+credential with Contents read access to `WePrepare/AI_Research_Viva`. M09 checks
+the branch on startup and every five minutes, validates new editions, and keeps
+serving the last valid edition if GitHub is unavailable. The briefing page and
+Shell Today card refresh the latest edition every minute while open.
+
+For offline use, `M09_EDITIONS_DIR` can point to a local editions directory
+that loads at startup. SQLite and the reviewed bank live under `M09_DATA_DIR`
+(by default `Backend/data`). Edition sync does not read or update the bank.
