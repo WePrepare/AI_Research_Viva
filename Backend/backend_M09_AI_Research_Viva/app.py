@@ -8,15 +8,16 @@ at start-up, so a restart never serves a card that fails the check. Ports: PORTS
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 from fastapi import FastAPI
 
-from . import service
+from . import edition_sync, service
 from .bank import load_bank
 from .router_daily import router as daily_router
 from .router_research import deps_of
@@ -45,7 +46,18 @@ def create_app(data_dir: Path | None = None, module_json: Path | None = None) ->
             problems = service.load_edition(app.state.store, edition)
             if problems:
                 log.warning("edition %s not loaded: %s", file.name, "; ".join(problems[:3]))
-        yield
+        token = os.environ.get("M09_EDITION_READ_TOKEN", "").strip()
+        sync = asyncio.create_task(edition_sync.watch(app.state.store, token)) if token else None
+        try:
+            yield
+        finally:
+            try:
+                if sync is not None:
+                    sync.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await sync
+            finally:
+                app.state.store.close()
 
     app = FastAPI(title="M09 — AI Research Viva", version="0.1.0", lifespan=lifespan)
     app.state.module_json = module_json or ROOT.parent / "module.json"

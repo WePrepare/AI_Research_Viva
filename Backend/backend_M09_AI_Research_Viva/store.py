@@ -49,6 +49,10 @@ class Store:
         with self._lock:
             self._db.executescript(_SCHEMA)
 
+    def close(self) -> None:
+        with self._lock:
+            self._db.close()
+
     def _run(self, sql: str, args: tuple = ()) -> sqlite3.Cursor:
         with self._lock:
             cur = self._db.execute(sql, args)
