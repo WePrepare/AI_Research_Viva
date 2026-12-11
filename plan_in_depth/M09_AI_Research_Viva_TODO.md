@@ -45,6 +45,43 @@ Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Vi
 - [ ] **Day 20.** Rovix morning notification, opt-in (FR-9.14); the replay test over 14 recorded days (AC-9.1, AC-9.5).
 - [ ] **Day 21.** Researcher review of the questions for 3 profiles (AC-9.6) and fixes.
 
+## Upgrades (proposed 11 Dec 2026)
+
+Ideas from a review of the frontend and the spec, ordered by value. They sit beside the weeks above, not inside them; each is extra to a requirement, so none changes the completion figure until it is built and tested.
+
+**Make the core loop real**
+
+- [ ] **First: the briefing pipeline, with the invented-fact test** (Week 1, Days 2-6). Useful on its own and needs no other module.
+- [ ] **A reviewed first bank of 200 items, with verify-then-score on estimates** (Days 11-15). Unit parsing, tolerance bands, `sympy` for derivations. This is what no other interview-prep tool does.
+- [ ] **Name the question-bank reviewer** (decision above). Nothing can be scored until then.
+
+**Make Today in AI a habit**
+
+- [ ] Spaced repetition: bring back cards the student answered badly, using `shelf_life` and `expires_on`.
+- [ ] Rank the ten by the student's chosen lab and weak topics, not by general importance alone.
+- [ ] A short daily digest by email or push (Rovix morning notification, Day 20, is the opt-in hook).
+- [ ] A streak that counts a card answered aloud, not only opened.
+
+**Make the viva room feel like an interview**
+
+- [ ] Adaptive follow-ups that probe what the student actually said, not a fixed script.
+- [ ] Pressure modes: timed, "stuck" (the interviewer gives hints), hostile panel.
+- [ ] Replay: the student's answer beside a model answer, with filler-word and pause stats.
+- [ ] The report ends in a 7-day plan that feeds the next briefing and the next viva.
+
+**Trust and safety**
+
+- [ ] Keep every lab claim graded with evidence; never imply insider knowledge of a lab's questions.
+- [ ] Erase route `DELETE /v1/ai-research/candidate/{id}` from day one (FR-9.19), and the shell's "Delete everything" entry.
+- [ ] Confirm arXiv's metadata terms before storing abstracts.
+
+**Engineering hygiene**
+
+- [ ] GitHub Actions on every push: typecheck and build now; ruff and pytest once the backend exists.
+- [ ] Tests beyond `tsc`: component tests for the answer flow (voice, then typed fallback), and `tests/smoke.py` running in CI.
+- [ ] Lazy-load each route; the build is one 436 kB chunk (138 kB gzipped).
+- [ ] Accessibility pass on the viva room and the "Done talking" control: keyboard and screen reader, typed mode as a full path.
+
 ## Later
 
 - [ ] The remaining ~280 items (research band; domains E–L in depth).
