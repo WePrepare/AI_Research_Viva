@@ -650,6 +650,8 @@ The interview itself runs on M06's existing routes. This module owns plans, item
 
 ## 11. UI
 
+The screens are drawn in [ui_ai_research.md](ui_ai_research.md).
+
 Follows the app's current design rules (the dec-10 UI rounds): the website's calm style, no transitions, hairline rows rather than card grids, one title style, sentence case, and readable type at 1280–1440 first.
 
 **Components:** `LabPicker` (a searchable list with each lab's public research areas and links) · `SessionPlan` (the rounds and minutes, editable) · `MaterialPane` (scratchpad, paper, project tabs) · `EstimateWorkings` (a scratchpad mode for numbers with units) · `DailyList` (the ten as rows) · `DailyCard` (four parts, source link, save, talk) · `TalkingPoints` · `AIReport`.

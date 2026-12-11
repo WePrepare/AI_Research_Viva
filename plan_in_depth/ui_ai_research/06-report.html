@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>The report — M09 design</title>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/icons.js"></script>
+<script src="assets/kit.js"></script>
+<script>if (location.search.includes("dark")) document.documentElement.dataset.theme = "dark";</script>
+<style>
+  .r { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .r > .lbl { font-size: 15px; color: var(--brand); padding-top: 2px; }
+  .items { display: grid; gap: 14px; }
+  .it { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
+  .it svg { margin-top: 2px; }
+  .it.good svg { color: var(--good); } .it.warn svg { color: var(--warn); } .it.miss svg { color: var(--ink-faint); }
+  .it b { font-weight: 500; display: block; }
+  .it p { color: var(--ink-soft); font-size: 14.5px; margin-top: 2px; }
+  .it .link { margin-top: 6px; font-size: 13.5px; }
+  .code { font-family: var(--mono); font-size: 13px; background: var(--sunken); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+  .one { margin-top: 32px; border-radius: 20px; background: var(--brand-soft); border: 1px solid var(--brand-line); padding: 26px 30px 28px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; }
+  .one .lbl { font-size: 15px; color: var(--brand); }
+  .one p { font-size: 20px; line-height: 1.5; letter-spacing: -.012em; font-weight: 400; text-wrap: pretty; }
+  .one .sm { font-size: 14.5px; color: var(--ink-soft); margin-top: 10px; letter-spacing: 0; }
+  .acts { display: flex; gap: 10px; margin-top: 28px; }
+  .bars .bar { grid-template-columns: minmax(0, 1fr) 150px; }
+  .roundlist li { grid-template-columns: minmax(0, 1fr) auto; }
+</style>
+</head>
+<body data-page="Your reports" data-icon="document" data-nav="ai">
+<main class="main">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">AI research viva · notes</p>
+      <h1>Strong on transformers; post-training is the gap</h1>
+      <p class="lead">IBM Research India · 30 minutes · Thursday, 11 December. Four rounds, eleven questions.</p>
+    </div>
+    <div class="actions"><a class="btn line sm" href="#" data-i="document" data-is="s16">Download PDF</a></div>
+  </header>
+
+  <div class="grid-aside">
+    <section>
+      <div class="r">
+        <span class="lbl">Where you stand</span>
+        <div class="bars" style="margin-top:2px">
+          <div class="bar"><span>Transformers &amp; attention<div class="track"><div class="fill" style="width:80%"></div></div></span><small>sized the cache</small></div>
+          <div class="bar"><span>LLM training &amp; inference<div class="track"><div class="fill" style="width:62%"></div></div></span><small>solid on decoding</small></div>
+          <div class="bar"><span>Post-training &amp; alignment<div class="track"><div class="fill weak" style="width:30%"></div></div></span><small>named DPO, not why</small></div>
+          <div class="bar"><span>Research method<div class="track"><div class="fill" style="width:55%"></div></div></span><small>good ablation idea</small></div>
+        </div>
+      </div>
+
+      <div class="r">
+        <span class="lbl">What you defended</span>
+        <div class="items">
+          <div class="it good"><span data-i="checkCircle" data-is="s20"></span><div><b>Why attention divides by √d<sub>k</sub></b><p>You said the dot product's variance grows with d<sub>k</sub> and saturates the softmax. Exactly right.</p></div></div>
+          <div class="it good"><span data-i="checkCircle" data-is="s20"></span><div><b>The KV cache for a 32K context</b><p>4 GiB per sequence, with the working shown. You then said why grouped-query attention shrinks it.</p></div></div>
+          <div class="it good"><span data-i="checkCircle" data-is="s20"></span><div><b>An ablation for your summariser</b><p>Removing the retrieval step to see what it adds is the right first ablation.</p></div></div>
+        </div>
+      </div>
+
+      <div class="r">
+        <span class="lbl">What you couldn't defend</span>
+        <div class="items">
+          <div class="it miss"><span data-i="info" data-is="s20"></span><div><b>Why DPO needs no reward model</b><p>The optimal policy of the KL-constrained objective writes the reward as a log-ratio to the reference model, so the reward model drops out of the loss.</p><a class="link" href="#">Read the two-minute explanation</a></div></div>
+          <div class="it miss"><span data-i="info" data-is="s20"></span><div><b>What “active parameters” means in a mixture of experts</b><p>Each token goes to a few experts, so the compute per token follows the active parameters, not the total.</p><a class="link" href="#">Read the two-minute explanation</a></div></div>
+        </div>
+      </div>
+
+      <div class="r">
+        <span class="lbl">Your project</span>
+        <div class="items">
+          <div class="it warn"><span data-i="alert" data-is="s20"></span><div><b>The summariser was evaluated on its training prompts</b><p>Twelve of the twenty test articles are also in <span class="code">data/train.jsonl</span>, so the ROUGE scores from <span class="code">eval.py:42</span> are optimistic.</p></div></div>
+        </div>
+      </div>
+
+      <div class="r">
+        <span class="lbl">Current AI</span>
+        <div class="items">
+          <div class="it good"><span data-i="checkCircle" data-is="s20"></span><div><b>You discussed the sparse-attention paper well</b><p>Method in one sentence, the evidence, and a real limitation (recall on adversarial needles).</p></div></div>
+          <div class="it warn"><span data-i="alert" data-is="s20"></span><div><b>One claim went past its source</b><p>You said Halden's model “beats every larger model”. Its report says close to them, on maths and code.</p></div></div>
+        </div>
+      </div>
+
+      <div class="one">
+        <span class="lbl">The one thing</span>
+        <div>
+          <p>Derive the DPO loss from the KL-constrained reward objective once, on paper.</p>
+          <p class="sm">It is the most-asked post-training question for research roles, and you are one step away: you already know the Bradley–Terry model.</p>
+        </div>
+      </div>
+
+      <div class="acts">
+        <a class="btn main" href="#" data-i="refresh" data-is="s16">Practise the two you missed</a>
+        <a class="btn line" href="#">Fix the evaluation split</a>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <div class="panel">
+        <h2>The session</h2>
+        <ul class="plist roundlist">
+          <li><span>Your project<small>3 questions · 10 min</small></span><span class="chip warn">1 to fix</span></li>
+          <li><span>Fundamentals<small>5 questions · 8 min</small></span><span class="chip brand">3 of 5</span></li>
+          <li><span>A paper<small>Sparse attention · 8 min</small></span><span class="chip brand">Strong</span></li>
+          <li><span>Why this lab<small>4 min</small></span><span class="chip">Specific</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Since your last viva</h2>
+        <p class="soft" style="font-size:14px;margin-top:8px;line-height:1.55">Architectures moved up a band. Post-training has not been asked since 2 December.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

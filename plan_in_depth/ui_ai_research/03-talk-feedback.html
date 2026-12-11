@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Talk about it: feedback — M09 design</title>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/icons.js"></script>
+<script src="assets/kit.js"></script>
+<script>if (location.search.includes("dark")) document.documentElement.dataset.theme = "dark";</script>
+<style>
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); text-decoration: none; margin-bottom: 18px; }
+  .verdicts { margin-top: 10px; }
+  .verdict { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 4px 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .verdict .lbl { font-size: 15px; color: var(--brand); padding-top: 2px; }
+  .verdict h3 { font-size: 19px; font-weight: 450; letter-spacing: -.012em; display: flex; align-items: center; gap: 10px; }
+  .verdict h3 svg { color: var(--good); }
+  .verdict h3.warn svg { color: var(--warn); }
+  .verdict p { color: var(--ink-soft); margin-top: 6px; max-width: 44rem; }
+  .compare { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .compare > div { padding: 16px 18px; }
+  .compare > div + div { border-left: 1px solid var(--line); }
+  .compare .k { font-size: 12.5px; color: var(--ink-faint); }
+  .compare .voice { margin-top: 6px; font-size: 17px; }
+  .flag { background: var(--warn-soft); box-shadow: inset 0 -2px 0 var(--warn-line); padding: 0 .15em; border-radius: 2px; }
+  .match { box-shadow: inset 0 -2px 0 var(--brand-line); }
+  .transcript { margin-top: 34px; }
+  .transcript .voice { font-size: 18px; line-height: 1.6; margin-top: 10px; max-width: 48rem; }
+  .better { margin-top: 26px; background: var(--sunken); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px 22px; }
+  .better .voice { font-size: 18px; line-height: 1.6; margin-top: 8px; }
+  .acts { display: flex; gap: 10px; margin-top: 28px; align-items: center; }
+  .score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .score div { padding: 14px 14px 12px; text-align: left; border-left: 1px solid var(--line); background: var(--surface); }
+  .score div:first-child { border-left: 0; }
+  .score b { display: block; font-size: 22px; font-weight: 380; letter-spacing: -.02em; }
+  .score span { font-size: 12.5px; color: var(--ink-faint); }
+</style>
+</head>
+<body data-page="Today in AI" data-icon="sparkles" data-nav="ai">
+<main class="main">
+  <a class="back" href="#" data-i="arrowLeft" data-is="s16">Today in AI</a>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Talk about it</p>
+      <h1>A clear answer, with one claim too far</h1>
+      <p class="lead">Halden Labs' 30B reasoning model · you spoke for 52 seconds and answered the follow-up.</p>
+    </div>
+  </header>
+
+  <div class="grid-aside">
+    <section>
+      <div class="verdicts">
+        <div class="verdict">
+          <span class="lbl">Accuracy</span>
+          <div>
+            <h3 class="warn" data-i="alert" data-is="s20">One claim goes past the source</h3>
+            <p>Everything else matches what Halden reported. This one sentence would be the first thing a researcher picks up.</p>
+            <div class="compare">
+              <div><span class="k">You said</span><p class="voice">“…and it <span class="flag">beats every larger model</span> on reasoning.”</p></div>
+              <div><span class="k">The source says</span><p class="voice">“…<span class="match">close to models several times its size</span> on maths and code.”</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="verdict">
+          <span class="lbl">Clarity</span>
+          <div>
+            <h3 data-i="checkCircle" data-is="s20">Easy to follow</h3>
+            <p>You said what it is in your first sentence, then why it matters. One idea per sentence.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <span class="lbl">Your view</span>
+          <div>
+            <h3 data-i="checkCircle" data-is="s20">A view, and a reason for it</h3>
+            <p>“If RL on checkable answers is doing the work, reasoning gets cheaper to serve.” That is the kind of opinion interviewers want: specific, and falsifiable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="better">
+        <span class="label" data-i="mic" data-is="s14"> The same answer, one fix</span>
+        <p class="voice">“Halden released a 30-billion-parameter open-weights reasoning model. Their report says it comes <span class="said">close to models several times its size on maths and code</span>, and credits reinforcement learning on checkable answers. If that holds up, strong reasoning gets much cheaper to serve. I'd want to see it on tasks without a checkable answer.”</p>
+      </div>
+
+      <div class="acts">
+        <a class="btn main" href="#" data-i="refresh" data-is="s16">Try again</a>
+        <a class="btn line" href="#" data-i="star" data-is="s16">Saved to talking points</a>
+        <a class="btn ghost" href="#">Next card <span data-i="arrowRight" data-is="s16"></span></a>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <div class="panel">
+        <h2>This try</h2>
+        <div class="score">
+          <div><b>2 of 3</b><span>Accuracy</span></div>
+          <div><b>3 of 3</b><span>Clarity</span></div>
+          <div><b>3 of 3</b><span>Your view</span></div>
+        </div>
+        <p class="sub" style="margin-top:12px">First try on this card. Your second try usually scores higher: say it again while it's fresh.</p>
+      </div>
+      <div class="panel">
+        <h2>Counts toward</h2>
+        <ul class="plist">
+          <li><span>Post-training &amp; alignment<small>RL with verifiable rewards</small></span><span class="chip brand">+1</span></li>
+          <li><span>Talking about current AI<small>8 practised this month</small></span><span class="chip brand">+1</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

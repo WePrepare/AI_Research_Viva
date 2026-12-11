@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>AI research viva — M09 design</title>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/icons.js"></script>
+<script src="assets/kit.js"></script>
+<script>if (location.search.includes("dark")) document.documentElement.dataset.theme = "dark";</script>
+<style>
+  .sec { margin-top: 34px; }
+  .sec .hd { display: grid; gap: 4px; }
+  .sec .hd h2 { white-space: nowrap; }
+  .sec .hd .sub { font-size: 13.5px; color: var(--ink-faint); }
+  .labs { margin-top: 14px; border-top: 1px solid var(--line); }
+  .lab { display: grid; grid-template-columns: 20px 216px minmax(0, 1fr) 124px; gap: 16px; align-items: start; padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); }
+  .lab .dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--field-line); margin-top: 3px; }
+  .lab.on { background: linear-gradient(90deg, var(--brand-soft), transparent 70%); }
+  .lab.on .dot { border: 5px solid var(--brand); }
+  .lab b { display: block; font-weight: 500; font-size: 15.5px; }
+  .lab small { color: var(--ink-faint); font-size: 12.5px; }
+  .lab .areas { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+  .lab .ext { font-size: 13px; color: var(--ink-faint); display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; padding-top: 2px; justify-self: end; }
+  .plan { margin-top: 14px; border-top: 1px solid var(--line); counter-reset: r; }
+  .round { display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .round .n { color: var(--brand); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .round b { font-weight: 500; font-size: 15.5px; }
+  .round p { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+  .round .m { text-align: right; font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .start { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .start .note { font-size: 13.5px; color: var(--ink-faint); }
+  .mini li { grid-template-columns: 22px minmax(0, 1fr); }
+  .mini .r { color: var(--brand); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body data-page="AI research viva" data-icon="sparkles" data-nav="ai">
+<main class="main">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">AI research</p>
+      <h1>AI research viva</h1>
+      <p class="lead">Practise the interviews AI labs run: your project, the fundamentals, a paper, and what's happening in AI.</p>
+    </div>
+    <div class="actions"><a class="btn line sm" href="#" data-i="sparkles" data-is="s16">Today in AI · 10 new</a></div>
+  </header>
+
+  <div class="grid-aside">
+    <section>
+      <div class="sec" style="margin-top:28px">
+        <div class="hd"><h2>Preparing for</h2><span class="sub">Topics are weighted to each lab's published research. Their interview questions aren't public, and nothing here claims to know them.</span></div>
+        <div class="labs">
+          <div class="lab on"><span class="dot"></span><div><b>IBM Research India</b><small>Research lab · Bengaluru, Gurgaon</small></div><p class="areas">Trustworthy AI, conversational AI, AI for code, Indic and multimodal models, agentic systems</p><span class="ext" data-i="externalLink" data-is="s14">Their research</span></div>
+          <div class="lab"><span class="dot"></span><div><b>Bosch Center for AI</b><small>Research lab · Bengaluru</small></div><p class="areas">Safe, robust, secure and explainable AI for connected and autonomous products</p><span class="ext" data-i="externalLink" data-is="s14">Their research</span></div>
+          <div class="lab"><span class="dot"></span><div><b>Cognizant AI Lab</b><small>AI lab and AI roles · Bengaluru</small></div><p class="areas">Multi-agent systems, AI decisioning, responsible AI; GenAI engineering roles</p><span class="ext" data-i="externalLink" data-is="s14">Their research</span></div>
+          <div class="lab"><span class="dot"></span><div><b>Microsoft Research India</b><small>Research fellow · Bengaluru</small></div><p class="areas">Broad research; fellows join a project team for one to two years</p><span class="ext" data-i="externalLink" data-is="s14">The programme</span></div>
+          <div class="lab"><span class="dot"></span><div><b>Indian-language AI</b><small>Sarvam · BharatGen · AI4Bharat</small></div><p class="areas">Foundation models and speech for Indian languages</p><span class="ext" data-i="externalLink" data-is="s14">Their work</span></div>
+          <div class="lab"><span class="dot"></span><div><b>Any AI research role</b><small>No lab in mind</small></div><p class="areas">An even spread across the twelve topics, with research method in every round</p><span></span></div>
+        </div>
+        <a class="link" href="#" style="margin-top:12px">4 more: Google Research India, Samsung R&amp;D, Adobe Research, a campus lab</a>
+      </div>
+
+      <div class="sec">
+        <div class="hd"><h2>Your session</h2><span class="sub">Planned for IBM Research India</span></div>
+        <div class="seg" style="margin-top:14px"><span>15 min</span><span class="on">30 min</span><span>45 min</span></div>
+        <div class="plan">
+          <div class="round"><span class="n">1</span><div><b>Your project</b><p>Your resume's “Indic news summariser”: what's new in it, how you evaluated it, what you'd change.</p></div><span class="m">10 min</span></div>
+          <div class="round"><span class="n">2</span><div><b>Fundamentals</b><p>Generative models and LLMs first, where IBM's work leans; your weakest topic gets one question.</p></div><span class="m">8 min</span></div>
+          <div class="round"><span class="n">3</span><div><b>A paper</b><p>Pick one of three recent papers from Today in AI, read the abstract, then discuss it.</p></div><span class="m">8 min</span></div>
+          <div class="round"><span class="n">4</span><div><b>Why this lab</b><p>Which of their published work interests you, and why.</p></div><span class="m">4 min</span></div>
+        </div>
+        <div class="start">
+          <a class="btn main lg" href="#" data-i="mic" data-is="s16">Start the viva · 30 min</a>
+          <span class="note">Voice or typing · notes after every round</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="aside" style="padding-top:28px">
+      <div class="panel">
+        <h2>Where you stand</h2>
+        <p class="sub">From your answers so far</p>
+        <div class="bars">
+          <div class="bar"><span>Foundations<div class="track"><div class="fill" style="width:78%"></div></div></span><small>solid</small></div>
+          <div class="bar"><span>Architectures<div class="track"><div class="fill" style="width:70%"></div></div></span><small>solid</small></div>
+          <div class="bar"><span>LLM training &amp; inference<div class="track"><div class="fill" style="width:52%"></div></div></span><small>getting there</small></div>
+          <div class="bar"><span>Post-training &amp; alignment<div class="track"><div class="fill weak" style="width:34%"></div></div></span><small>not yet</small></div>
+          <div class="bar"><span>Generative models<div class="track"><div class="fill weak" style="width:18%"></div></div></span><small>not yet</small></div>
+          <div class="bar"><span>Agents &amp; AI systems<div class="track"><div class="fill" style="width:46%"></div></div></span><small>getting there</small></div>
+          <div class="bar"><span>Research method<div class="track"><div class="fill" style="width:40%"></div></div></span><small>getting there</small></div>
+          <div class="bar"><span class="faint">5 more topics<div class="track"><div class="fill none"></div></div></span><small>untested</small></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Today in AI</h2>
+        <ul class="plist mini">
+          <li><span class="r">1</span><span>Halden's 30B open-weights reasoning model</span></li>
+          <li><span class="r">2</span><span>Sparse attention with exact recall at 1M tokens</span></li>
+          <li><span class="r">3</span><span>Preference optimisation without a reference model</span></li>
+        </ul>
+        <a class="link" href="#" style="margin-top:10px">All ten</a>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

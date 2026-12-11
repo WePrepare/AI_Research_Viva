@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Today in AI — M09 design</title>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/icons.js"></script>
+<script src="assets/kit.js"></script>
+<script>if (location.search.includes("dark")) document.documentElement.dataset.theme = "dark";</script>
+</head>
+<body data-page="Today in AI" data-icon="sparkles" data-nav="ai">
+<main class="main">
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">AI research</p>
+      <h1>Today in AI</h1>
+      <p class="lead">Ten things worth knowing before your next AI interview, and what they might ask about each.</p>
+      <p class="label" style="margin-top:10px">Thursday, 11 December · about 6 minutes to read</p>
+    </div>
+    <div class="actions">
+      <a class="btn line sm" href="#" data-i="arrowLeft" data-is="s16">Yesterday</a>
+      <a class="btn line sm" href="#" data-i="calendar" data-is="s16">Archive</a>
+    </div>
+  </header>
+
+  <div class="grid-aside">
+    <section>
+      <div class="tabs" style="margin-top:6px">
+        <span class="on">All<span class="n">10</span></span>
+        <span>Papers<span class="n">4</span></span>
+        <span>Lab releases<span class="n">2</span></span>
+        <span>Open source<span class="n">1</span></span>
+        <span>India<span class="n">1</span></span>
+        <span>Policy<span class="n">1</span></span>
+        <span>Industry<span class="n">1</span></span>
+      </div>
+
+      <ol class="rows" style="border-top:0">
+        <li class="row" style="list-style:none">
+          <div class="meta"><span class="rank">1</span><span class="kind">Lab release</span><span class="when">LLMs · 6 h ago</span></div>
+          <div>
+            <h3>Halden Labs releases a 30B open-weights reasoning model</h3>
+            <p class="why">Its report claims maths and coding scores close to models several times its size, at a fraction of the serving cost. The gains are credited to reinforcement learning on checkable answers, not more pretraining.</p>
+            <div class="ask"><span class="k">They might ask</span><p class="voice">“Where do you think the gains come from: the data, the reinforcement learning, or the size?”</p></div>
+            <div class="say">
+              <span class="k" data-i="mic" data-is="s14">Say it in 30 seconds</span>
+              <p class="voice">“Halden released a 30-billion-parameter open-weights model trained for reasoning. Their report says it comes close to much larger models on maths and code, not across the board. What I find interesting is that they credit reinforcement learning on checkable answers, the same direction as GRPO-style training. If that holds up, strong reasoning gets much cheaper to serve.”</p>
+            </div>
+            <div class="acts">
+              <a class="btn main sm" href="#" data-i="mic" data-is="s16">Talk about it · 2 min</a>
+              <a class="btn ghost sm" href="#" data-i="star" data-is="s16">Saved</a>
+              <span class="src" data-i="externalLink" data-is="s14">Halden Labs blog</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" style="list-style:none">
+          <div class="meta"><span class="rank">2</span><span class="kind">Paper · cs.CL</span><span class="when">Architectures · 9 h ago</span></div>
+          <div>
+            <h3>Sparse attention that keeps exact recall at a million tokens</h3>
+            <p class="why">Long-context methods usually trade recall for speed. This claims both, on a single GPU, by choosing which past blocks each query attends to.</p>
+            <div class="ask"><span class="k">They might ask</span><p class="voice">“How would you test whether it really keeps exact recall?”</p></div>
+            <div class="acts">
+              <a class="btn line sm" href="#" data-i="mic" data-is="s16">Talk about it</a>
+              <a class="btn ghost sm" href="#" data-i="star" data-is="s16">Save</a>
+              <span class="src" data-i="externalLink" data-is="s14">arXiv · code available</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" style="list-style:none">
+          <div class="meta"><span class="rank">3</span><span class="kind">Paper · cs.LG</span><span class="when">Post-training · 11 h ago</span></div>
+          <div>
+            <h3>Preference optimisation without a reference model</h3>
+            <p class="why">Drops the frozen reference copy that DPO keeps in memory, so training needs one model instead of two.</p>
+            <div class="ask"><span class="k">They might ask</span><p class="voice">“What does the reference model do in DPO, and what do you lose without it?”</p></div>
+            <div class="acts">
+              <a class="btn line sm" href="#" data-i="mic" data-is="s16">Talk about it</a>
+              <a class="btn ghost sm" href="#" data-i="star" data-is="s16">Save</a>
+              <span class="src" data-i="externalLink" data-is="s14">arXiv</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" style="list-style:none">
+          <div class="meta"><span class="rank">4</span><span class="kind">India</span><span class="when">Indic AI · 14 h ago</span></div>
+          <div>
+            <h3>Kaveri AI opens a speech benchmark for 14 Indian languages</h3>
+            <p class="why">Most speech benchmarks are English. This one is recorded across regional accents and includes code-mixed speech, which is how many people actually talk.</p>
+            <div class="ask"><span class="k">They might ask</span><p class="voice">“Why does code-mixing make speech recognition harder?”</p></div>
+            <div class="acts">
+              <a class="btn line sm" href="#" data-i="mic" data-is="s16">Talk about it</a>
+              <a class="btn ghost sm" href="#" data-i="star" data-is="s16">Save</a>
+              <span class="src" data-i="externalLink" data-is="s14">Kaveri AI</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" style="list-style:none">
+          <div class="meta"><span class="rank">5</span><span class="kind">Open source</span><span class="when">Efficient AI · 15 h ago</span></div>
+          <div>
+            <h3>A 4-bit inference engine runs 8B models on mid-range phones</h3>
+            <p class="why">On-device assistants without a server round-trip. The release notes put the limit on memory bandwidth, not compute.</p>
+            <div class="ask"><span class="k">They might ask</span><p class="voice">“What limits speed on a phone: compute or memory bandwidth? Why?”</p></div>
+            <div class="acts">
+              <a class="btn line sm" href="#" data-i="mic" data-is="s16">Talk about it</a>
+              <a class="btn ghost sm" href="#" data-i="star" data-is="s16">Save</a>
+              <span class="src" data-i="externalLink" data-is="s14">GitHub release</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" style="list-style:none">
+          <div class="meta"><span class="rank">6</span><span class="kind">Lab release</span><span class="when">Agents · 18 h ago</span></div>
+          <div>
+            <h3>Meridian AI publishes an evaluation suite for tool-using agents</h3>
+            <p class="why">Scores each step an agent takes, not only its final answer, and reports cost and failure types alongside success.</p>
+            <div class="ask"><span class="k">They might ask</span><p class="voice">“Why isn't final-answer accuracy enough to evaluate an agent?”</p></div>
+            <div class="acts">
+              <a class="btn line sm" href="#" data-i="mic" data-is="s16">Talk about it</a>
+              <a class="btn ghost sm" href="#" data-i="star" data-is="s16">Save</a>
+              <span class="src" data-i="externalLink" data-is="s14">Meridian AI research</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="label" style="margin-top:18px">4 more below · Paper, Policy, Industry, Paper</p>
+    </section>
+
+    <aside class="aside">
+      <div class="panel">
+        <h2>Your talking points</h2>
+        <p class="sub">What you've saved to bring up in an interview</p>
+        <ul class="plist">
+          <li><span>30B open-weights reasoning model<small>Today · not practised yet</small></span><span class="chip brand">New</span></li>
+          <li><span>Mixture-of-experts router collapse<small>9 Dec · practised twice</small></span><span class="faint num">2×</span></li>
+          <li><span>Speculative decoding in a serving engine<small>8 Dec · practised once</small></span><span class="faint num">1×</span></li>
+          <li><span>A Hindi reading-comprehension set<small>5 Dec · not practised</small></span><span class="faint num">0×</span></li>
+        </ul>
+        <a class="link" href="#" style="margin-top:12px">Practise all four</a>
+      </div>
+
+      <div class="panel">
+        <h2>This week</h2>
+        <p class="sub">You've read 4 of the last 5 days</p>
+        <div class="week"><i class="on">M</i><i class="on">T</i><i>W</i><i class="on">T</i><i class="on today">F</i><i>S</i><i>S</i></div>
+      </div>
+
+      <div class="panel">
+        <h2>How these ten were picked</h2>
+        <div class="funnel">
+          <div><span>arXiv papers read</span><b>412</b></div>
+          <div><span>Hugging Face daily papers</span><b>38</b></div>
+          <div><span>Lab and research blogs</span><b>7</b></div>
+          <div><span>Developer news stories</span><b>30</b></div>
+          <div><span>India sources</span><b>5</b></div>
+          <div style="border-top:1px solid var(--line);padding-top:8px;margin-top:2px"><span>Picked for today</span><b>10</b></div>
+        </div>
+        <p class="sub" style="margin-top:12px">Every card is checked against its source: no number or name the source doesn't give.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

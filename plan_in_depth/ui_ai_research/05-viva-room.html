@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>The viva room — M09 design</title>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/icons.js"></script>
+<script src="assets/kit.js"></script>
+<script>if (location.search.includes("dark")) document.documentElement.dataset.theme = "dark";</script>
+<style>
+  body { background: var(--canvas); }
+  .roombar .who { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+  .roombar .who b { font-weight: 500; }
+  .roombar .who .faint { padding-left: 10px; border-left: 1px solid var(--line); line-height: 1; }
+  .roombar .mid { margin: 0 auto; display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--ink-soft); }
+  .steps { display: inline-flex; gap: 5px; }
+  .steps i { width: 26px; height: 4px; border-radius: 99px; background: var(--line-strong); display: block; }
+  .steps i.done { background: var(--brand); } .steps i.now { background: var(--brand); opacity: .45; }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); min-height: calc(100vh - 56px - 76px); }
+  .speaker { padding: 52px 56px 40px 64px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .speaker .id { display: flex; gap: 16px; align-items: center; }
+  .speaker .id .face { width: 72px; height: 72px; font-size: 24px; }
+  .speaker .id b { display: block; font-weight: 500; font-size: 16px; }
+  .speaker .id small { color: var(--ink-faint); font-size: 13.5px; }
+  .speaker .q { font-family: var(--voice); font-size: 27px; line-height: 1.42; letter-spacing: -.012em; margin-top: 34px; text-wrap: pretty; }
+  .speaker .q .em { box-shadow: inset 0 -2px 0 var(--brand-line); }
+  .listening { margin-top: auto; padding-top: 32px; }
+  .listening .row1 { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--brand); font-weight: 500; }
+  .listening p { font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin-top: 10px; max-width: 34rem; }
+  .pane { padding: 28px 40px 32px 40px; display: flex; flex-direction: column; background: var(--surface); }
+  .pane .tabs span { padding-top: 6px; }
+  .sheet { margin-top: 22px; flex: 1; display: flex; flex-direction: column; }
+  .lines { counter-reset: l; }
+  .lines div { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .lines div::before { counter-increment: l; content: counter(l); color: var(--ink-faint); font-size: 12.5px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+  .lines .work { font-size: 16px; }
+  .lines .unit { color: var(--brand); }
+  .entry { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-top: 22px; }
+  .entry .field { height: 48px; }
+  .hint { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
+  .dock { height: 76px; border-top: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 28px; }
+  .mic { width: 48px; height: 48px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; }
+  .dock .sp { flex: 1; }
+</style>
+</head>
+<body data-chrome="none">
+<main>
+  <header class="roombar">
+    <div class="who"><span data-i="sparkles" data-is="s16" style="color:var(--brand)"></span><b>AI research viva</b><span class="faint">IBM Research India</span></div>
+    <div class="mid"><span>Fundamentals · question 2 of 5</span><span class="steps"><i class="done"></i><i class="now"></i><i></i><i></i><i></i></span></div>
+    <span class="clock" data-i="clock" data-is="s16">18:20 left</span>
+    <a class="btn line sm" href="#">End</a>
+  </header>
+
+  <div class="room">
+    <section class="speaker">
+      <div class="id"><div class="face">AR</div><div><b>Arjun Rao</b><small>Research scientist · your interviewer</small></div></div>
+      <p class="q">“You said the cache grows with the context. Say a 32-layer model, 8 key-value heads of size 128, stored in fp16. <span class="em">For a 32K-token context, how much memory is that per sequence?</span>”</p>
+      <div class="listening">
+        <div class="row1"><span class="levels"><i style="height:7px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i></span>Listening</div>
+        <p>“Keys and values, so two… times thirty-two layers, times eight heads, times a hundred and twenty-eight, times two bytes. That's per token, so then times the context length…”</p>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="tabs"><span class="on">Working</span><span>Paper</span><span>Your project</span></div>
+      <div class="sheet">
+        <div class="lines">
+          <div><span class="work">per token = 2 × 32 × 8 × 128 × 2 B</span></div>
+          <div><span class="work">= 131,072 B <span class="unit">≈ 128 KiB</span></span></div>
+          <div><span class="work">× 32,768 tokens</span></div>
+          <div><span class="work">= 4,294,967,296 B <span class="unit">≈ 4 GiB</span> <span class="c">per sequence</span></span></div>
+        </div>
+        <div class="entry">
+          <div class="field">Add a line… numbers and units are fine (“4 GiB”, “4096 MB”)</div>
+          <a class="btn line" href="#" style="height:48px">Show the interviewer</a>
+        </div>
+        <p class="hint">Type plain text, or switch to LaTeX. ^ and _ work. Your working is read along with what you say.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="dock">
+    <span class="mic" data-i="mic" data-is="s20"></span>
+    <a class="btn ghost" href="#" data-i="keyboard" data-is="s16">Type instead</a>
+    <span class="sp"></span>
+    <a class="btn ghost" href="#" data-i="help" data-is="s16">Hint</a>
+    <a class="btn ghost" href="#" data-i="clock" data-is="s16">Pause</a>
+    <a class="btn main" href="#">I'm done with this one <span data-i="arrowRight" data-is="s16"></span></a>
+  </footer>
+</main>
+</body>
+</html>

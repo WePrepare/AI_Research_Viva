@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Talk about it — M09 design</title>
+<link rel="stylesheet" href="assets/kit.css">
+<script src="assets/icons.js"></script>
+<script src="assets/kit.js"></script>
+<script>if (location.search.includes("dark")) document.documentElement.dataset.theme = "dark";</script>
+<style>
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); text-decoration: none; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; margin-top: 22px; }
+  .context { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .context .kind { font-size: 13px; color: var(--ink-faint); }
+  .context h2 { font-size: 21px; font-weight: 420; letter-spacing: -.014em; margin-top: 4px; }
+  .context .src { font-size: 13px; color: var(--ink-faint); display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; }
+  .interviewer { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; margin-top: 30px; }
+  .interviewer .name { font-size: 14px; color: var(--ink-soft); }
+  .interviewer .name b { color: var(--ink); font-weight: 500; }
+  .q { font-family: var(--voice); font-size: 25px; line-height: 1.4; letter-spacing: -.01em; margin-top: 6px; text-wrap: balance; }
+  .live { margin-top: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 22px; }
+  .live .bar { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--ink-soft); }
+  .live .bar .you { display: inline-flex; align-items: center; gap: 8px; color: var(--brand); font-weight: 500; }
+  .live .bar .t { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .meter { height: 4px; border-radius: 99px; background: var(--sunken); margin-top: 12px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 63%; background: var(--brand); border-radius: 99px; }
+  .caption { font-size: 17.5px; line-height: 1.65; margin-top: 16px; color: var(--ink); text-wrap: pretty; }
+  .caption .tail { color: var(--ink-faint); }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--brand); vertical-align: -2px; margin-left: 2px; }
+  .controls { display: flex; gap: 10px; margin-top: 22px; align-items: center; }
+  .controls .note { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
+  .checks { margin-top: 12px; display: grid; gap: 12px; }
+  .checks div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .checks svg { color: var(--line-strong); margin-top: 1px; }
+  .checks b { color: var(--ink); font-weight: 500; display: block; }
+</style>
+</head>
+<body data-page="Today in AI" data-icon="sparkles" data-nav="ai">
+<main class="main">
+  <a class="back" href="#" data-i="arrowLeft" data-is="s16">Today in AI</a>
+
+  <div class="stage">
+    <section>
+      <div class="context">
+        <span class="kind">Talk about it · Lab release · LLMs</span>
+        <h2>Halden Labs releases a 30B open-weights reasoning model</h2>
+        <span class="src" data-i="externalLink" data-is="s14">Halden Labs blog · 6 h ago</span>
+      </div>
+
+      <div class="interviewer">
+        <div class="face">AR</div>
+        <div>
+          <p class="name"><b>Arjun Rao</b> · Research scientist</p>
+          <p class="q">“I saw Halden's reasoning model this morning. What do you make of it?”</p>
+        </div>
+      </div>
+
+      <div class="live">
+        <div class="bar">
+          <span class="you"><span class="levels"><i style="height:6px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:13px"></i></span>You're speaking</span>
+          <span class="t">0:38 of 1:00</span>
+        </div>
+        <div class="meter"><i></i></div>
+        <p class="caption">So Halden released a thirty-billion-parameter open-weights model, and the interesting part is how they trained it. They say the gains come from reinforcement learning on problems where the answer can be checked, maths and code, <span class="tail">rather than from more pretraining, which</span><span class="caret"></span></p>
+      </div>
+
+      <div class="controls">
+        <a class="btn main lg" href="#" data-i="check" data-is="s16">Done talking</a>
+        <a class="btn line" href="#" data-i="keyboard" data-is="s16">Type instead</a>
+        <a class="btn ghost" href="#" data-i="refresh" data-is="s16">Start again</a>
+        <span class="note">One follow-up question comes after this</span>
+      </div>
+    </section>
+
+    <aside class="aside" style="padding-top:0">
+      <div class="panel">
+        <h2>A strong answer</h2>
+        <p class="sub">What the feedback looks for</p>
+        <div class="checks">
+          <div><span data-i="checkCircle" data-is="s20"></span><span><b>Says what it is in one line</b>A listener could repeat it.</span></div>
+          <div><span data-i="checkCircle" data-is="s20"></span><span><b>Names the evidence</b>What the source actually claims, and where.</span></div>
+          <div><span data-i="checkCircle" data-is="s20"></span><span><b>Gives your view, with a reason</b>What you'd bet on, or doubt.</span></div>
+          <div><span data-i="checkCircle" data-is="s20"></span><span><b>Adds nothing the source doesn't say</b>An invented number is the one thing marked down hard.</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>The source, in brief</h2>
+        <p class="soft" style="font-size:14px;margin-top:8px;line-height:1.55">Maths and coding scores close to models several times its size, at a fraction of the serving cost. Gains credited to reinforcement learning on checkable answers.</p>
+        <a class="link" href="#" style="margin-top:10px" data-i="externalLink" data-is="s14">Read the source</a>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
