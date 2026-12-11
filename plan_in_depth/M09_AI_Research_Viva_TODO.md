@@ -1,8 +1,8 @@
 # M09 — TODO · AI Research Viva
 
-> **Completion: 68%** — 13 of 19 functional requirements' worth: 9 met, plus 8 partly met at half each. The backend now exists (`Backend/`): the briefing pipeline and its check run on live sources, Talk about it is scored, takedown and erase work. The viva room and the report are not built: they wait on the reviewed question bank and M06.
+> **Completion: 74%** — 14 of 19 functional requirements' worth: 11 met, plus 6 partly met at half each, recounted 12 Dec 2026 after the M06-backed viva, the transcript report, automatic edition sync and the shell's Today card merged. Today in AI and Talk about it are usable by students now. The viva returns 409 until a human approves real questions (AC-9.2); that, and M13 scoring, are what stand between this and the rest.
 >
-> _Method: `(met + ½ × partial) ÷ total` = (9 + 4) ÷ 19, counted from the spec's §8. The same measure as every other module, so they compare; it counts requirements, not screens or gates._
+> _Method: `(met + ½ × partial) ÷ total` = (11 + 3) ÷ 19, counted from the spec's §8. The same measure as every other module, so they compare; it counts requirements, not screens or gates._
 
 Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Viva.md](M09_AI_Research_Viva.md). Read the spec's §0 first: it says what changed and why.
 
@@ -99,6 +99,19 @@ Ideas from a review of the frontend and the spec, ordered by value. They sit bes
 ---
 
 ## Done
+
+- **12 Dec 2026 · recount.** Counted against §8 from the merged code (PRs #4 and #5 here; Mock_Interview_Engine #26, Platform_Shell #42 and Platform_Core #15 as reported in `WEPREPARE_HANDOFF.md`, not re-verified from this repo):
+  - **Met (11):** FR-9.1, 9.4, 9.6, 9.8, 9.9, 9.10, 9.11, 9.15, 9.16, 9.17, 9.19. Moved up since the 11 Dec count: 9.8 (a scheduled publisher run published a nine-card edition and the server imported it automatically) and 9.11 (the shell's Today card is mounted); 9.19 now erases viva sessions held in M06 too.
+  - **Partly met (6, half each):**
+    - 9.5: all six round types run through M06, but only with approved questions, and the bank has none.
+    - 9.7: the rule that every critique cites a span exists; Appendix A's detectors are not ported.
+    - 9.12: Talk about it works end to end, scored by local checks rather than M13.
+    - 9.13: saved points reorder M09's own Current AI round; general M06 AI-role interviews are not checked.
+    - 9.14: the opt-in and the 08:00 payload exist; Rovix does not send it.
+    - 9.18: a transcript-based report and recorded M04 observations; no M13 scoring and no M04 ingestion.
+  - **Not started (2):** 9.2 the reviewed bank (12 drafts in `Backend/review/question-bank-draft.json`, all unapproved) and 9.3 the 90 concepts. Both wait on a named human reviewer.
+  - **Gate:** AC-9.2 is enforced in `viva.prepare` and rechecked in the report (see the hardening PR for the IST-day expiry fix). A viva start with no approved bank returns 409.
+  - **Still open:** unattended scheduled publishing on a hosted environment; M13 wiring; project and paper rounds; M04, Rovix and M06 integrations; the HN source-quality rule.
 
 - **11 Dec 2026 · the backend, without the viva room.** [`Backend/`](../Backend/README.md): 119 tests, ruff clean, run against live arXiv, Hugging Face, lab feeds and Hacker News, and used from the real frontend (a Talk about it that caught an invented "87 percent"). Counted against §8:
   - **Met (9):** FR-9.1 lab profiles with evidence grades; 9.4 shelf life (dated items expire; dated cards leave the talking points); 9.6 verify-then-score for estimates and derivations (student input is vetted before it reaches sympy); 9.9 the check (the 50-card test: 20 with one invented fact, all 20 dropped, none of the 30 true ones lost); 9.10 the diversity rules; 9.15 takedown from every edition; 9.16 monthly re-fit as a proposal a reviewer must approve; 9.17 unverified, never wrong; 9.19 erase.
