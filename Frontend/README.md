@@ -15,9 +15,9 @@ npm run typecheck
 python tests/smoke.py --flow   # needs dev:fixtures running; see below
 ```
 
-## There is no backend yet
+## The backend, and the sample data
 
-The backend is days 1 to 6 of the TODO and hasn't been started. So the screens were built against `fixtures/`: a Vite dev-server plugin that answers every route below over real HTTP from the design's own sample content (Halden Labs, Kaveri AI and the rest, invented on purpose, as the design explains). The components can't tell it from a backend, and it never reaches a build: `dist/` contains none of it.
+The backend now exists in [`../Backend`](../Backend/README.md) (Today in AI, Talk about it, labs and plans, takedown, erase). The viva room and the report are not built, so `POST /sessions` answers 409. `npm run dev` runs these screens against it. The screens were first built against `fixtures/`: a Vite dev-server plugin that answers every route below over real HTTP from the design's own sample content (Halden Labs, Kaveri AI and the rest, invented on purpose, as the design explains). The components can't tell it from a backend, and it never reaches a build: `dist/` contains none of it.
 
 Under `dev:fixtures` every page carries a "Sample data" line, so a screenshot can't pass for the real thing. The fixtures score nothing: the Halden card always gets the drawn verdict, other cards get the "all three good" state, and a short answer gets "say a little more".
 
