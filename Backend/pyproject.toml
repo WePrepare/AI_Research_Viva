@@ -15,6 +15,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 
+[tool.setuptools.packages.find]
+include = ["backend_M09_AI_Research_Viva", "backend_M09_AI_Research_Viva.*"]
+exclude = ["backend_M09_AI_Research_Viva.tests*"]
+namespaces = false
+
 [tool.pytest.ini_options]
 testpaths = ["backend_M09_AI_Research_Viva/tests"]
 

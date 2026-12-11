@@ -288,8 +288,66 @@ def test_erase_removes_everything_a_student_made_and_only_theirs(client):
 def test_health_and_deps(client):
     assert client.get("/health").json()["status"] == "ok"
     deps = client.get("/v1/deps").json()
-    assert deps["module"] == "M09" and deps["dependencies"][0]["module"] == "M11" and deps["dependencies"][0]["required"] is False
+    assert deps["module"] == "M09"
+    assert {dep["module"] for dep in deps["dependencies"]} == {"M06", "M11"}
+    assert not any(dep["required"] for dep in deps["dependencies"])
 
 
 def test_service_module_exposes_ist_math():
     assert service.ist_now(datetime(2026, 12, 11, 20, 0, tzinfo=UTC)).date().isoformat() == "2026-12-12"
+
+
+def test_reviewed_viva_report_and_revocation(client, monkeypatch):
+    from .. import viva
+    from ..bank import AIItem
+
+    item = AIItem.model_validate(
+        {
+            "id": "size",
+            "domain": "J",
+            "concept_id": "cache",
+            "kind": "estimate",
+            "stem": "How large is the cache?",
+            "round": "F",
+            "key_points": [{"text": "Compute the bytes"}],
+            "band": "core",
+            "estimate": {"value": 20, "unit": "KiB", "tolerance": "exact", "formula": "count times size"},
+            "teach_on_fail": "Multiply count by size.",
+            "sources": [{"title": "Course notes"}],
+            "approved_by": "reviewer-1",
+        }
+    )
+    current = item.model_copy(update={"id": "current", "round": "C", "kind": "current", "estimate": None})
+    client.app.state.bank = [item, current]
+    sid = "5403d04b-c83d-41fd-ab30-ec437eeb7a91"
+    state = {"id": sid, "status": "live", "current_segment": 0, "time_remaining_s": 900, "open_turn_id": "turn"}
+
+    def call(_request, method, endpoint, payload=None):
+        if endpoint == "/ai-vivas":
+            question = payload["rounds"][0]["questions"][0]
+            assert set(question) == {"id", "stem"}
+            state["transcript"] = [{"role": "interviewer", "turn_id": "turn", "question_id": question["id"], "text": question["stem"], "segment_index": 0}]
+        elif endpoint.endswith("/answer"):
+            assert payload["question_turn_id"] == "turn"
+            state["transcript"].append({"role": "candidate", "text": payload["text"], "segment_index": 0})
+            state["status"] = "ended"
+        elif method == "DELETE":
+            assert endpoint == f"/ai-vivas/{sid}"
+        return state
+
+    monkeypatch.setattr(viva, "call", call)
+    path = "/v1/ai-research/sessions"
+    response = client.post(path, headers=STUDENT, json={"candidate_id": "cand-1", "minutes": 15})
+    assert response.status_code == 200, response.text
+    room = f"{path}/{sid}"
+    assert client.get(room, headers=OTHER).status_code == 404
+    assert client.get(room, headers=STUDENT).json()["question"]["id"] == "turn"
+    assert client.get(room + "/report", headers=STUDENT).status_code == 409
+    response = client.post(room + "/answer", headers=STUDENT, json={"text": "20 KiB", "question_turn_id": "turn"})
+    assert response.json()["status"] == "ended"
+    report = client.get(room + "/report", headers=STUDENT).json()
+    assert report["sections"][0]["items"][0]["mark"] == "good"
+    client.app.state.bank = [item.model_copy(update={"approved_by": None}), current]
+    assert client.get(room + "/report", headers=STUDENT).json()["sections"][0]["items"] == []
+    assert client.delete("/v1/ai-research/candidate/cand-1", headers=STUDENT).status_code == 200
+    assert client.get(room, headers=STUDENT).status_code == 404

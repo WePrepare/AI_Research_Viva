@@ -84,6 +84,14 @@ def test_build_edition_makes_a_checked_edition_with_a_funnel():
     assert ed["reading_minutes"] >= 1
 
 
+def test_edition_drops_headline_only_hn_stories_and_social_posts():
+    hn = cand(1).model_copy(update={"source": "hn", "abstract": ""})
+    social = cand(2).model_copy(update={"url": "https://x.com/lab/status/123"})
+    edition = build_edition([hn, social], NOW)
+    assert edition["cards"] == []
+    assert {item["id"] for item in edition["dropped"]} == {hn.id, social.id}
+
+
 def test_a_card_that_fails_the_check_is_dropped_and_the_next_takes_its_place():
     pool = varied_pool()
     liar_id = max(pool, key=lambda c: process.score_of(process.features_of(process.classify(c), []))).id

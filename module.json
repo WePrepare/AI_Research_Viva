@@ -15,14 +15,22 @@
   },
 
   "_comment_depends_on": [
-    "Only what runs today. The frontend runs on sample data until the backend",
-    "exists, and the one upstream it calls is M11, for the interviewer's voice",
-    "and listening; without it answers are typed. M04, M05, M06 and M13 join",
-    "this list with the backend that calls them (spec section 10, `/v1/deps`). The",
+    "M06 owns the viva conversation. M11 provides voice and listening.",
+    "Both are optional for Today in AI. The",
     "launcher reads it too: start_all.bat starts each one checked out next door.",
     "Override any base_url without editing this file: M11_BASE_URL=http://..."
   ],
   "depends_on": [
+    {
+      "module": "M06",
+      "name": "Mock Interview Engine",
+      "repo": "https://github.com/WePrepare/Mock_Interview_Engine",
+      "reason": "runs planned viva rounds",
+      "on_missing": "Today in AI remains available. The viva needs the interview engine.",
+      "base_url": "http://127.0.0.1:8106",
+      "health_path": "/health",
+      "required": false
+    },
     {
       "module": "M11",
       "name": "Voice & Conversation Engine",

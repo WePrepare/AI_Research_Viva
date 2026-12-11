@@ -209,7 +209,7 @@ export function useRoom(sessionId: string) {
 }
 
 type RoomAction =
-  | { kind: "answer"; body: AnswerBody }
+  | { kind: "answer"; body: AnswerBody & { question_turn_id: string } }
   | { kind: "working"; lines: string[] }
   | { kind: "hint" }
   | { kind: "pause" }

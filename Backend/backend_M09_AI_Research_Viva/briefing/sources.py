@@ -66,6 +66,27 @@ SOURCES: tuple[Source, ...] = (
         "msr", "Microsoft Research", "Lab blogs", "https://www.microsoft.com/en-us/research/feed/", "feed", "release", 0.85, OWNER, REVIEWED, org="Microsoft Research"
     ),
     Source("nvidia", "NVIDIA", "Lab blogs", "https://blogs.nvidia.com/feed/", "feed", "industry", 0.7, OWNER, REVIEWED, org="NVIDIA"),
+    *(
+        Source(
+            source_id,
+            name,
+            "GitHub releases",
+            f"https://github.com/{repo}/releases.atom",
+            "feed",
+            "open_source",
+            0.75,
+            OWNER,
+            REVIEWED,
+            org=org,
+            india=india,
+        )
+        for source_id, name, repo, org, india in (
+            ("indicxlit", "AI4Bharat IndicXlit", "AI4Bharat/IndicXlit", "AI4Bharat", True),
+            ("anthropic-sdk", "Anthropic Python SDK", "anthropics/anthropic-sdk-python", "Anthropic", False),
+            ("faiss", "Meta Faiss", "facebookresearch/faiss", "Meta", False),
+            ("transformers", "Hugging Face Transformers", "huggingface/transformers", "Hugging Face", False),
+        )
+    ),
     Source("hn", "Hacker News", "Developer news stories", "https://hn.algolia.com/api/v1/search?tags=front_page", "hn", "industry", 0.4, OWNER, REVIEWED),
 )
 
@@ -123,7 +144,7 @@ def parse_feed(body: str, source: Source, now: datetime) -> list[Candidate]:
         link = ""
         for child in item:
             name = _local(child.tag)
-            if name == "link":
+            if name == "link" and child.attrib.get("rel", "alternate") == "alternate":
                 link = child.attrib.get("href") or (child.text or "").strip() or link
             elif name in ("title", "description", "summary", "content", "pubDate", "published", "updated", "date", "id"):
                 fields.setdefault(name, child.text or "")
@@ -149,6 +170,7 @@ def parse_feed(body: str, source: Source, now: datetime) -> list[Candidate]:
                 source=source.id,
                 authority=source.authority,
                 india=source.india,
+                code_available=source.kind == "open_source",
             )
         )
     return out

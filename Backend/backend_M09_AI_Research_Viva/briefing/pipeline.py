@@ -17,6 +17,7 @@ import json
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from ..domain import IST_OFFSET_HOURS, SECONDS_PER_CARD, topic_of
 from .check import check_card
@@ -56,13 +57,22 @@ def build_edition(
 
     # Recency first: a lab feed carries years of posts, and de-duplicating those is wasted work.
     in_window = recent(candidates, now)
-    unique = dedupe(in_window)
+    eligible = []
+    dropped: list[Dropped] = []
+    for candidate in in_window:
+        host = (urlsplit(candidate.url).hostname or "").lower().removeprefix("www.")
+        if host in {"x.com", "twitter.com", "t.co"} or host.endswith((".x.com", ".twitter.com")):
+            dropped.append(Dropped(id=candidate.id, title=candidate.title, reasons=["social media is not a primary source"]))
+        elif candidate.source == "hn" and not candidate.abstract.strip():
+            dropped.append(Dropped(id=candidate.id, title=candidate.title, reasons=["no source text beyond the headline"]))
+        else:
+            eligible.append(candidate)
+    unique = dedupe(eligible)
     fresh = [classify(c) for c in unique]
     features = {c.id: features_of(c, history_titles) for c in fresh}
     scores = {c.id: score_of(features[c.id], weights) for c in fresh}
 
     rejected: set[str] = set()
-    dropped: list[Dropped] = []
     passed: dict[str, dict] = {}
     pool = list(fresh)
     # Each round picks the best ten of what is left, writes and checks them.

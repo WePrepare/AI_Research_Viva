@@ -273,7 +273,7 @@ export interface RoomState {
   project: MaterialProject | null;
 }
 
-export type ItemMark = "good" | "warn" | "miss";
+export type ItemMark = "good" | "warn" | "miss" | "recorded";
 
 export interface ReportItem {
   mark: ItemMark;
