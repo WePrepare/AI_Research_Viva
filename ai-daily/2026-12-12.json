@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-12",
+  "published_at": "2026-12-11T19:21:14.072671+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.17181",
+      "rank": 1,
+      "kind": "paper",
+      "category": null,
+      "domain": "K",
+      "topic": "Research method",
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "headline": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "url": "https://arxiv.org/abs/2612.17181",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "why": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications. Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.7575725604507049,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.14777",
+      "rank": 2,
+      "kind": "paper",
+      "category": null,
+      "domain": "H",
+      "topic": "Vision",
+      "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "headline": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "url": "https://arxiv.org/abs/2612.14777",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "why": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Object Anchor:Scaling Instance-Centric Generative Video Rendering. Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos featuring static and dynamic objects, with physically simulated object motion. We verify our design on MiniMax-H3 and Wan2.1-I2V-14B. Object Anchor achieves state-of-the-art object consistency and camera following among open-source models on PROWBench. Project page: https://genuxtech.com/research/object-anchor/",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.7165239720554558,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.17246",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "headline": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "url": "https://arxiv.org/abs/2612.17246",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "why": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Understanding and Harnessing Latent Knowledge in Large Foundation Models. Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference, and which original capabilities they retain. We also review how studies measure accessibility and stability, use internal signals to assess answer reliability and model capabilities, and weigh gains against computational costs. Open questions include how to validate perceptual and action knowledge that is hard to verbalize, distinguish elicitation from new learning, and trace changes across architectures and updates. For scientific discovery, world models, and agents, the question is whether inferred regularities withstand independent tests, guide prediction and action in new settings, and can be revised in light of counterexamples.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.7127388685717257,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2510.00726",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "B",
+      "topic": "Architectures",
+      "title": "State Transition Attention for Temporally-Aware Policy Learning in Robotic Manipulation",
+      "headline": "State Transition Attention for Temporally-Aware Policy Learning in Robotic Manipulation",
+      "url": "https://arxiv.org/abs/2510.00726",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "why": "Imitation learning has proven effective for training robotic manipulation policies, yet the resulting policies tend to fail in the very situations that demonstrations cover least, such as recovering from a failed grasp, acting while the arm occludes the. In these situations the current observation is not sufficient to select the correct action, so the policy should rely on its history.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Imitation learning has proven effective for training robotic manipulation policies, yet the resulting policies tend to fail in the very situations that demonstrations cover least, such as recovering from a failed grasp, acting while the arm occludes the. In these situations the current observation is not sufficient to select the correct action, so the policy should rely on its history. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "State Transition Attention for Temporally-Aware Policy Learning in Robotic Manipulation. Imitation learning has proven effective for training robotic manipulation policies, yet the resulting policies tend to fail in the very situations that demonstrations cover least, such as recovering from a failed grasp, acting while the arm occludes the scene, or executing high-precision motions. In these situations the current observation is not sufficient to select the correct action, so the policy should rely on its history. Standard attention mechanisms, as used in transformer-based policies, give access to past observations but hold no explicit notion of how the current observation relates to the past ones. We propose State Transition Attention (STA), an attention operator that learns these relations and uses them to reweight attention during action selection. We train it with a temporal masking scheme that pushes the policy to exploit its history, and we show that STA can replace standard attention in both cross-attention and self-attention formulations across simulated manipulation tasks. The performance of our approach matches standard attention when the current observation alone is sufficient to act. When it is not, it surpasses attention-based, recurrent, convolutional, and state-space baselines by up to 11\\% in success rate, more than doubling the success rate of a vanilla Transformer on a precision-critical insertion task. Extensive analyses show that this performance improvement is concentrated in scenarios where memory is actually required. The source code and data can be accessed at the following link: https://github.com/iit-DLSLab/croSTAta",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:2c0013ed632b",
+      "rank": 5,
+      "kind": "open_source",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "v2.19.0",
+      "headline": "v2.19.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-09T18:49:16+00:00",
+      "why": "Features api: add async tools and Managed Agents custom tool policies Adds status on tool results, the wait_20261101 tool and capabilities.async_tools . Managed Agents gains async_tools on sessions and deployments, and permission_policy on custom tools. api: add Claude Tag Bundle repositories and plugins endpoints api: add compliance_api_in_use error for compliance settings updates api: add Connectors, Connector Requests and Connector Request.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Features api: add async tools and Managed Agents custom tool policies Adds status on tool results, the wait_20261101 tool and capabilities.async_tools . Managed Agents gains async_tools on sessions and deployments, and permission_policy on custom tools. api: add Claude Tag Bundle repositories and plugins endpoints api: add compliance_api_in_use error for compliance settings updates api: add Connectors, Connector Requests and Connector Request. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "v2.19.0. Features api: add async tools and Managed Agents custom tool policies Adds status on tool results, the wait_20261101 tool and capabilities.async_tools . Managed Agents gains async_tools on sessions and deployments, and permission_policy on custom tools. api: add Claude Tag Bundle repositories and plugins endpoints api: add compliance_api_in_use error for compliance settings updates api: add Connectors, Connector Requests and Connector Request Blocks to the Admin API api: add cryptanalysis refusal category api: add error codes for JSON value and document text limits api: add session error types for images and documents that an agent went on without api: add support for reading and replacing the IP allowlist api: add the baa_confirmation_required error to workspace create and update api: add the inference_geo_required error code to messages api: add the linked_billing_required error code api: add the media_download_failed and media_processing_failed error codes api: name the compliance review case action refusal Bug Fixes aws: sign each request with one snapshot of the AWS credentials AnthropicBedrock , AnthropicBedrockMantle and AnthropicAWS could sign a request with an access key, secret key and session token from different renewals of temporary AWS credentials, which AWS refuses with a 403. With an assumed role whose credentials last 15 minutes ( duration_seconds = 900 ), every request failed this way. google-cloud: send compliance routes to the organization endpoint parsing: return an answer that parses to [] , 0 or False from parsed_output instead of None streaming: end a stream that is silent for 5 minutes Without a timeout of your own, a stream that sends nothing for 5 minutes now raises anthropic.APITimeoutError . It used to take 10 minutes. Opening the stream still has 10 minutes, and DefaultAioHttpClient is unchanged. threads: keep threading when thread_not_found follows a change to the request Chores api: remove retired Claude Mythos Preview model docs: add deprecation messages to deprecated fields docs: clarify what the Analytics file count includes docs: clarify when a plugin's skill name is already taken docs: drop workspace removal advice from telemetry destinations docs: say that Managed Agents keeps queued messages after an error docs: use valid dates in Analytics API examples internal: fix lint with anyio 4.14 internal: record the retry attempt on each request internal: wait for the tool to start in session runner and environment worker tests Documentation api: list the supported order_by values for the analytics endpoints api: name the action that a compliance review case records api: say what to check when storage_not_ready lasts computer-use: have the sample confirm ask before a click, scroll or drag presses a key name the current permission for detaching External Storage",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:d4124553ab76",
+      "rank": 6,
+      "kind": "open_source",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Patch release v5.27.1",
+      "headline": "Patch release v5.27.1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "publisher": "Hugging Face Transformers",
+      "code_available": true,
+      "published_at": "2026-12-11T15:39:17+00:00",
+      "why": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move Inkling 2's relative bias and dynamic conv into named functions ( #51374 ) by @kashif Pass.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move Inkling 2's relative bias and dynamic conv into named functions ( #51374 ) by @kashif Pass. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Patch release v5.27.1. Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move Inkling 2's relative bias and dynamic conv into named functions ( #51374 ) by @kashif Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT ( #51756 ) by @qgallouedec Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation ( #51449 ) by @Kaif10",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Hugging Face"
+    },
+    {
+      "item_id": "u:869e6acd58c4",
+      "rank": 7,
+      "kind": "release",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Additional privacy information for Australian users",
+      "headline": "Additional privacy information for Australian users",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-10T12:00:00+00:00",
+      "why": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Additional privacy information for Australian users. Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:baf7193e75c1",
+      "rank": 8,
+      "kind": "industry",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "headline": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+      "publisher": "NVIDIA",
+      "code_available": false,
+      "published_at": "2026-12-10T17:00:35+00:00",
+      "why": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents. Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through […]",
+      "_features": {
+        "authority": 0.7,
+        "community": 0.0,
+        "novelty": 1.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "NVIDIA"
+    },
+    {
+      "item_id": "u:fc2ed65c0ac1",
+      "rank": 9,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "headline": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "url": "https://microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026",
+      "publisher": "Microsoft Research",
+      "code_available": false,
+      "published_at": "2026-12-11T02:00:19+00:00",
+      "why": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026. Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. Research is happening across the company on nearly every area of AI, where new ideas have a real path to reaching billions of people. This year at NeurIPS, Microsoft researchers and their collaborators are sharing work spanning frontier AI capabilities, foundational research, efficiency, and real-world impact. Explore seven Microsoft papers selected for oral presentation. The post Research Shaping the Future of AI: Microsoft at NeurIPS 2026 appeared first on Microsoft Research .",
+      "_features": {
+        "authority": 0.85,
+        "community": 0.0,
+        "novelty": 1.0,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Microsoft Research"
+    }
+  ],
+  "reading_minutes": 5,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1438
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1486
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 1509
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1038
+    },
+    {
+      "label": "Picked for today",
+      "count": 9
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:c1f065810919",
+      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:f41254cd83eb",
+      "title": "Is your son an open source AI hacker?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9a4edaca56c9",
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bcf1cc241f04",
+      "title": "Stop the STOP CSAM Act",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cb467c2709b1",
+      "title": "DeepSeek weighs $250B IPO, filing by February",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b3ebf859c394",
+      "title": "Compromising Global Passport, Visa and Immigration Systems",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cf4d9ca11dea",
+      "title": "HashiCorp hasn't updated about the breach since 44 hours",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:ecd947f27e2c",
+      "title": "Claude suspected I was removing DRM from Kindle books (I own) & shut itself down",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:1f7456f9b661",
+      "title": "Revealed: UK Police Are Using Phone-Extraction Technology Against Activists",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0e2f954bc171",
+      "title": "A Statement from Cryptography Researchers",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3253223bdd16",
+      "title": "Radius",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:97ee71070421",
+      "title": "France24 Proves Iran Is Using Starlink to Target U.S. Troops",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:622c21d527f9",
+      "title": "GPT-6.3 Astra",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:865e4642a503",
+      "title": "Snail Box",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "arxiv:2509.24372",
+      "title": "We May Not Need Backpropagation to Fine-Tune LLMs Anymore",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ae19a88457b9",
+      "title": "Crush v1.0.0",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:922e79ad3536",
+      "title": "UChicago and Northwestern Build Molecular Qubits on the Surface of a 2D Material",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:feca29a9b6df",
+      "title": "IPLisp: A Lisp 1.5 written in IPL-V",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
