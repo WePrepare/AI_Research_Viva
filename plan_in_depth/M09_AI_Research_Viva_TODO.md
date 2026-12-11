@@ -28,8 +28,8 @@ Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Vi
 
 ## Week 2 — Today in AI: the student's side
 
-- [ ] **Day 7.** Today in AI page (hairline rows; filters; archive; search) and the Today card in the shell (FR-9.11). The app's calm style: no transitions.
-- [ ] **Day 8.** Talk about it (FR-9.12): a single-turn M06 session from a card; M13 scores accuracy (claims checked against the source), clarity and opinion; "unverified" for claims about sources we don't hold (FR-9.17).
+- [ ] **Day 7.** Today in AI page (hairline rows; filters; archive; search) and the Today card in the shell (FR-9.11). The app's calm style: no transitions. *The page, archive and search UI are built (see Done); the Today card and the routes behind them are not.*
+- [ ] **Day 8.** Talk about it (FR-9.12): a single-turn M06 session from a card; M13 scores accuracy (claims checked against the source), clarity and opinion; "unverified" for claims about sources we don't hold (FR-9.17). *Both screens are built; the backend routes they call (`/v1/ai-daily/talk/…`, Frontend/README.md) are not.*
 - [ ] **Day 9.** Lab profiles (FR-9.1): the nine profiles of spec §4.1 with evidence rows (URL, grade, date); the lab picker.
 - [ ] **Day 10.** About 90 AI concepts into M04's ontology with prerequisites, **reviewed before loading** (FR-9.3). The item contract added to M05 (FR-9.2, FR-9.4: `shelf_life`, `expires_on`).
 
@@ -55,6 +55,7 @@ Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Vi
 
 - [ ] Platform_Core `modules_meta.py`: name "AI Research Viva", spec slug `M09_AI_Research_Viva`, noun `ai-research`.
 - [ ] Platform_Shell `src/lib/modules.ts` (name, blurb) and the proxy table: `ai-research` and `ai-daily` → m09 (unique nouns, not prefixes).
+- [ ] Platform_Shell: mount `m09Routes`, add the `@source` line, and full-window room via `isM09Room` (the five steps are in Frontend/README.md, "Mounting it in the shell").
 - [ ] PORTS.txt in every copy: the M09 row's name (ports unchanged).
 - [ ] Shell Settings: add M09 to "Delete everything" (`src/lib/erase.ts`).
 
@@ -62,4 +63,5 @@ Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Vi
 
 ## Done
 
-_Nothing yet._
+- **11 Dec 2026 · the frontend, UI only.** The six screens of `ui_ai_research.md`, plus the archive, in [`Frontend/frontend_M09_AI_Research_Viva`](../Frontend/README.md): every state the design lists, light and dark, voice and typed. It runs on sample data (`npm run dev:fixtures`) until the backend exists. It needs some routes §10 doesn't list; Frontend/README.md marks them "addition". This moves no requirement to met, because each of FR-9.11, 9.12 and 9.18 also needs its backend, so the completion figure above is unchanged.
+  - Still to do on the frontend: the Today card in the shell, the Rovix notification, the takedown admin view, phone layouts (all undrawn), LaTeX preview in the working pane, and the shell wiring below.

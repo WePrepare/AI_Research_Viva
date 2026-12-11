@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI research · WePrepare</title>
+    <meta
+      name="description"
+      content="Today in AI, ten things worth knowing before an AI interview, and a viva in the style AI research labs run."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- The two faces carry every heading and every spoken line, so they are on
+         the critical path. `crossorigin` is required even same-origin, or the
+         browser fetches each file twice. -->
+    <link rel="preload" href="/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- The theme, before first paint, and always stamped: Core's stylesheet
+         also has a prefers-color-scheme block, and a page with no data-theme
+         would mix Core's dark values with this module's light ones. -->
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem("m09.theme");
+          if (saved === "dark" || saved === "light") theme = saved;
+          else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+        } catch (e) {
+          /* private mode: light */
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/standalone.tsx"></script>
+  </body>
+</html>

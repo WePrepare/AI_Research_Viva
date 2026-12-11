@@ -1,0 +1,8 @@
+{
+  // No `paths` for @ai/core: it is an installed git dependency, resolved from
+  // node_modules by `moduleResolution: "bundler"` (Frontend/README.md in M15).
+  "extends": "../tsconfig.base.json",
+  // Explicit: `include` is not merged across `extends`. `fixtures` is the
+  // dev-only sample server, typechecked with the app it serves.
+  "include": ["src", "fixtures", "vite.config.ts"]
+}

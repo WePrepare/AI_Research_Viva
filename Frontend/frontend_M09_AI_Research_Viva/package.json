@@ -1,0 +1,19 @@
+{
+  "name": "@ai/m09-ai-research-viva",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "vite --port 5209",
+    "dev:fixtures": "vite --port 5209 --mode fixtures",
+    "build": "vite build",
+    "preview": "vite preview --port 5209"
+  },
+  "dependencies": {
+    "@ai/core": "github:WePrepare/Platform_Core#v0.43.2"
+  }
+}
