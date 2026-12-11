@@ -1,0 +1,48 @@
+===============================================================================
+  M09 — AI RESEARCH VIVA · DEPENDENCIES
+  Repo: https://github.com/WePrepare/AI_Research_Viva
+  Spec: plan_in_depth/M09_AI_Research_Viva.md
+  Last updated: 2026-12-11
+===============================================================================
+
+This repo holds ONE module. It clones, installs and runs on its own.
+
+The machine-readable version of this file is `module.json`. When the backend
+exists it reads it for /v1/deps; if you edit one, edit both.
+
+
+WHAT RUNS TODAY
+-------------------------------------------------------------------------------
+The frontend only (Frontend/, port 5209), on sample data: `npm run dev:fixtures`
+serves the backend's routes from Frontend/frontend_M09_AI_Research_Viva/fixtures.
+The backend (port 8109) is not built yet; see plan_in_depth/M09_AI_Research_Viva_TODO.md.
+
+
+WHAT THIS MODULE NEEDS (upstream)
+-------------------------------------------------------------------------------
+Nothing is required.
+
+  MODULE  WHAT WE USE IT FOR                   IF MISSING
+  ------  ----------------------------------   ----------------------------------
+  M11     the interviewer's voice, and         Answers are typed. Where the
+          listening to spoken answers          browser can recognise speech
+                                               (Chrome, Edge), it is used instead.
+
+When the backend is built it will also read M04 (where you stand), M05 (the
+question bank), M06 (the conversation) and M13 (scoring), all optional for
+the briefing (spec §10, `/v1/deps`).
+
+
+WHAT IT INSTALLS
+-------------------------------------------------------------------------------
+  Node.js 20 or newer.
+  Frontend/package.json: React 19, React Router 7, TanStack Query 5, Vite 6,
+  Tailwind 4, and @ai/core from github:WePrepare/Platform_Core#v0.43.2 (a git
+  dependency, so the machine needs GitHub access to WePrepare, as for every
+  other module). start.bat runs `npm install` itself the first time.
+
+
+WHAT ELSE IT READS
+-------------------------------------------------------------------------------
+  Nothing on the network today. The sample news uses invented organisations;
+  the lab picker links to real labs' public pages, which open in the browser.

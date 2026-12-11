@@ -1,0 +1,37 @@
+{
+  "module": "M09",
+  "name": "AI Research Viva",
+  "spec": "plan_in_depth/M09_AI_Research_Viva.md",
+  "repo": "https://github.com/WePrepare/AI_Research_Viva",
+  "owner": "E1",
+  "phase": "2",
+  "ports": {
+    "backend": 8109,
+    "frontend": 5209
+  },
+  "core": {
+    "repo": "https://github.com/WePrepare/Platform_Core",
+    "version": "v0.43.2"
+  },
+
+  "_comment_depends_on": [
+    "Only what runs today. The frontend runs on sample data until the backend",
+    "exists, and the one upstream it calls is M11, for the interviewer's voice",
+    "and listening; without it answers are typed. M04, M05, M06 and M13 join",
+    "this list with the backend that calls them (spec section 10, `/v1/deps`). The",
+    "launcher reads it too: start_all.bat starts each one checked out next door.",
+    "Override any base_url without editing this file: M11_BASE_URL=http://..."
+  ],
+  "depends_on": [
+    {
+      "module": "M11",
+      "name": "Voice & Conversation Engine",
+      "repo": "https://github.com/WePrepare/Voice_Engine",
+      "reason": "the interviewer's voice, and listening to spoken answers",
+      "on_missing": "Talk about it and the viva can be answered by typing; speaking needs the voice engine.",
+      "base_url": "http://127.0.0.1:8111",
+      "health_path": "/health",
+      "required": false
+    }
+  ]
+}

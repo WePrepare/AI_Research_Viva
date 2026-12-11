@@ -1,0 +1,11 @@
+===============================================================================
+  M09 — AI RESEARCH VIVA · CREDENTIALS
+===============================================================================
+
+None today. The frontend runs on sample data and needs no key.
+
+When the backend is built (plan_in_depth/M09_AI_Research_Viva_TODO.md), the
+daily briefing writes its cards on the platform's extraction tier, so it will
+need the same model key the other modules use, in keys.txt (never committed),
+and the GitHub Actions workflow will need WEPREPARE_READ_TOKEN as a secret.
+This file will list them then.

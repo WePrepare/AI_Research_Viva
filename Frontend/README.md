@@ -4,6 +4,8 @@ The six screens of [the UI design](../plan_in_depth/ui_ai_research.md), built: T
 
 Vite + React 19 + TypeScript, Tailwind v4, TanStack Query, `@ai/core` (pinned by tag, `v0.43.2`), as an npm workspace, like M15 and M20.
 
+On Windows, `start.bat` in the repo root does all of this (installs on the first run, then `dev:fixtures` on :5209). By hand:
+
 ```bash
 npm install                 # one install for the workspace
 npm run dev:fixtures        # :5209 on sample data, no backend needed
