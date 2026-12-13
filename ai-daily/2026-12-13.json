@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-13",
+  "published_at": "2026-12-13T15:37:35.145192+00:00",
+  "cards": [
+    {
+      "item_id": "u:1bfd07aab824",
+      "rank": 1,
+      "kind": "release",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Accurate, robust transcription for real-world audio",
+      "headline": "Accurate, robust transcription for real-world audio",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-10T17:06:40+00:00",
+      "why": "Accurate, robust transcription for real-world audio.",
+      "ask": "What would you want to know before you relied on this?",
+      "say": "I read the title, Accurate, robust transcription for real-world audio, and I would want the details before I said more.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Accurate, robust transcription for real-world audio.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6204379562043796,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    },
+    {
+      "item_id": "u:e9e709dd7903",
+      "rank": 2,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "headline": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "why": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs. Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.7094017094017093,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:d4124553ab76",
+      "rank": 3,
+      "kind": "open_source",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Patch release v5.27.1",
+      "headline": "Patch release v5.27.1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "publisher": "Hugging Face Transformers",
+      "code_available": true,
+      "published_at": "2026-12-11T15:39:17+00:00",
+      "why": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move Inkling 2's relative bias and dynamic conv into named functions ( #51374 ) by @kashif Pass.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move Inkling 2's relative bias and dynamic conv into named functions ( #51374 ) by @kashif Pass. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Patch release v5.27.1. Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move Inkling 2's relative bias and dynamic conv into named functions ( #51374 ) by @kashif Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT ( #51756 ) by @qgallouedec Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation ( #51449 ) by @Kaif10",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Hugging Face"
+    },
+    {
+      "item_id": "u:e313e6c46ef9",
+      "rank": 4,
+      "kind": "open_source",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "v2.20.0",
+      "headline": "v2.20.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-10T18:10:09+00:00",
+      "why": "Features api: add claude.ai Project filtering and grouping to the usage and cost reports api: add delivery_health.traces to beta telemetry destinations api: add Project tag filtering and grouping to the usage and cost reports api: add support for. The descriptions no longer say that every warning is something left out.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Features api: add claude.ai Project filtering and grouping to the usage and cost reports api: add delivery_health.traces to beta telemetry destinations api: add Project tag filtering and grouping to the usage and cost reports api: add support for. The descriptions no longer say that every warning is something left out. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "v2.20.0. Features api: add claude.ai Project filtering and grouping to the usage and cost reports api: add delivery_health.traces to beta telemetry destinations api: add Project tag filtering and grouping to the usage and cost reports api: add support for Project tags in the Admin API Bug Fixes client: record the created resource's ID on spans for union responses Chores docs: clarify plugin usage and unified chat counts in analytics docs: correct the descriptions of plugin warnings and reach A warning in a marketplace validation report can be a note that leaves nothing out of the plugin. The descriptions no longer say that every warning is something left out. A shell command marked with ! in the text of a plugin's skills or commands can make the plugin's reach privileged . The description of reach now says so. docs: simplify descriptions of analytics counts docs: state the 456-day limit on how far back usage reports can start internal: stop ten tests from failing at random internal: support per-branch baselines in breaking change detection internal: tell reviewers how public names are cased Documentation api: clarify when linked_billing_required is returned",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.4,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:baf7193e75c1",
+      "rank": 5,
+      "kind": "industry",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "headline": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+      "publisher": "NVIDIA",
+      "code_available": false,
+      "published_at": "2026-12-10T17:00:35+00:00",
+      "why": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents. Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through […]",
+      "_features": {
+        "authority": 0.7,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "NVIDIA"
+    },
+    {
+      "item_id": "u:fc2ed65c0ac1",
+      "rank": 6,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "headline": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "url": "https://microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026",
+      "publisher": "Microsoft Research",
+      "code_available": false,
+      "published_at": "2026-12-11T02:00:19+00:00",
+      "why": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026. Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. Research is happening across the company on nearly every area of AI, where new ideas have a real path to reaching billions of people. This year at NeurIPS, Microsoft researchers and their collaborators are sharing work spanning frontier AI capabilities, foundational research, efficiency, and real-world impact. Explore seven Microsoft papers selected for oral presentation. The post Research Shaping the Future of AI: Microsoft at NeurIPS 2026 appeared first on Microsoft Research .",
+      "_features": {
+        "authority": 0.85,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Microsoft Research"
+    }
+  ],
+  "reading_minutes": 4,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 0
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1587
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 27
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 8
+    },
+    {
+      "label": "Picked for today",
+      "count": 6
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:c92fdd8effab",
+      "title": "How Diplomats See the World",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2ad653dffea3",
+      "title": "I found re-used images in Alzheimer's papers",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:672f85fba041",
+      "title": "The abc conjecture [pdf]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:05e71a1c0e21",
+      "title": "The extended Riemann hypothesis",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dd8257127485",
+      "title": "Cat Petting Simulator",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3b0b58cb76cb",
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b802c9540d92",
+      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eaec5629e3fc",
+      "title": "As medical bills crush Americans, healthcare CEOs take home $4.3B",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ffcfcddb1297",
+      "title": "Acorn Computers co-founder Chris Curry dies aged 80",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b934ff30cfa4",
+      "title": "Memory safe C and C++, checked at compile time",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:04d485a3739b",
+      "title": "Critical security update in Home Assistant 2026.12.2",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:40e34f264d16",
+      "title": "Installing PWA just became way easier",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c52bdd6fb0d1",
+      "title": "Disappearing White Christmas",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:291323e13ec4",
+      "title": "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:6a77f46806fe",
+      "title": "Why JRR Tolkien never goes out of date",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0cbc633c7781",
+      "title": "S-Transistors Reports 99.86% Pilot-Line Wafer Yield for Graphene Transistors",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9ff235c7f76e",
+      "title": "Apple's password reset is offline with error 503",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c2d1c84be267",
+      "title": "First Steps on a New Server",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:604068ff8b98",
+      "title": "Engineered fabric cools skin by up to 12°C in extreme heat",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
