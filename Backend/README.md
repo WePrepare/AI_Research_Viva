@@ -30,10 +30,10 @@ The card writer is `ExtractiveWriter`: it builds each part from the source's own
 | `labs.py`, `planner.py` (profiles, evidence grades, session plans) | built |
 | `bank.py` (item contract, shelf life, approval gate) | built; **the bank is empty** (no reviewer named) |
 | `verify.py` (estimates with units and tolerance, derivations with sympy) | built |
-| `evidence.py` (a critique must cite a span) | the rule only; Appendix A's detectors are not ported |
+| `evidence.py` | Selected methodology checks cite exact spans in the student's project description |
 | `talk.py` (Talk about it: accuracy, clarity, view) | built, with deterministic checks; M13 is not the scorer yet |
 | Saved points, reads, takedown, erase, Rovix opt-in, weight re-fit with review | built |
-| The viva room (`/sessions`), the report | M06 runs the conversation. M09 reports round completion and verified estimates and derivations. |
+| The viva room (`/sessions`), the report | M06 runs the conversation. M09 reports round completion, verifies estimates and derivations, and shows evidenced M13 feedback for reviewed questions. |
 
 ### Run a viva
 
@@ -41,15 +41,28 @@ Run M06 with its `/v1/ai-vivas` route and set the same `M09_M06_SERVICE_KEY`
 on both APIs. Set `M06_BASE_URL` on M09 if M06 listens somewhere other than
 `http://127.0.0.1:8106`. The frontend's candidate ID must be the UUID M06 knows.
 
-Put human-approved item JSON in `Backend/data/bank/`, set `approved_by` to
-the actual reviewer, and restart M09. Use the item's `round` field to assign
-it to P, F, D, R, C or L. A session requires approved, unexpired questions for
-every round in its profile and duration. The report rechecks approval before
-showing verifier results. Other answers appear without assessment.
+The 12 drafts in `review/question-bank-draft.json` cover all six rounds and
+domains A–L. From `Backend/`, a reviewer can inspect a single draft, check its
+sources, key points and verifier targets, then publish the revision they read.
 
-The 12-item draft in `Backend/review/question-bank-draft.json` covers the six
-round types and domains A–L. It stays outside the runtime bank until a human
-reviewer checks the wording, sources, key points and verifier targets.
+```powershell
+python -m backend_M09_AI_Research_Viva.review_bank m09-draft-a-01
+python -m backend_M09_AI_Research_Viva.review_bank m09-draft-a-01 --reviewer "<reviewer-name>" --approve-revision "<printed-sha256>"
+```
+
+The command publishes to `$M09_DATA_DIR/bank` when configured, or
+`Backend/data/bank` by default. Deploy that reviewed bank and restart M09.
+Each planned round needs an approved, unexpired question. An item removed
+from the deployed bank or changed after a session cannot be scored in that
+session's report.
+
+For viva scoring, set `M13_BASE_URL` on M09, `M09_BASE_URL` on M13, and the
+same `M09_M13_SERVICE_KEY` on both. M13 needs an evaluator provider. Set
+`M04_BASE_URL` on M09 to read existing practice consent at session start.
+With that consent, M13 uses its existing M04 observation outbox. Graph
+ingestion requires the corresponding concepts in M04. The 89 proposed
+concepts and prerequisite edges are in `review/ai-ontology-draft.yaml` for
+faculty review before import.
 
 For model-assisted briefing cards, install the shared Platform_Core Python
 package, configure its extraction provider, and pass `--model` to the briefing
@@ -73,3 +86,8 @@ Shell Today card refresh the latest edition every minute while open.
 For offline use, `M09_EDITIONS_DIR` can point to a local editions directory
 that loads at startup. SQLite and the reviewed bank live under `M09_DATA_DIR`
 (by default `Backend/data`). Edition sync does not read or update the bank.
+
+Set `M21_BASE_URL` and the shared platform `SERVICE_SECRET` on M09 to enable
+Rovix delivery. The worker sends the current day's edition from 08:00 IST,
+only to opted-in students. Retries use the same daily key in Rovix and
+successful deliveries are recorded locally.

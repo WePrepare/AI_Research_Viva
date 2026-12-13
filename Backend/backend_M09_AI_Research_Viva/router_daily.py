@@ -7,7 +7,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
 
-from . import service, talk
+from . import rovix, service, talk
 from .briefing.process import DEFAULT_WEIGHTS
 from .briefing.weights import propose
 from .identity import staff, student
@@ -317,18 +317,8 @@ def set_notifications(body: NotifyBody, request: Request, candidate: str = Depen
 @router.get("/notifications/due", dependencies=[Depends(staff)])
 def notifications_due(request: Request):
     """What M21 sends at 08:00 IST, one per student who opted in, keyed so a repeat is a no-op."""
-    edition = service.today_edition(_store(request))
-    if edition is None or not edition["cards"]:
-        return {"date": None, "notifications": []}
-    n, minutes = len(edition["cards"]), edition["reading_minutes"]
-    key_date = edition["date"]
-    return {
-        "date": key_date,
-        "notifications": [
-            {"candidate_id": cid, "key": f"m09:daily:{key_date}", "title": "Today in AI is ready", "body": f"{n} things, {minutes} minutes", "url": "/ai-research/today"}
-            for cid in _store(request).rovix_optins()
-        ],
-    }
+    store = _store(request)
+    return rovix.notifications(service.today_edition(store), store.rovix_optins())
 
 
 # ── Staff: load an edition, take an item down, review the ranking weights ────

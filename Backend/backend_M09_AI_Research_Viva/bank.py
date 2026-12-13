@@ -15,8 +15,10 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, date, datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 from typing import Literal
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -107,6 +109,15 @@ def scorable(item: AIItem) -> bool:
     return bool(item.approved_by and item.approved_by.strip())
 
 
+def revision(item: AIItem) -> str:
+    body = json.dumps(item.model_dump(mode="json", exclude={"approved_by"}), sort_keys=True)
+    return sha256(body.encode()).hexdigest()
+
+
+def scoring_id(item: AIItem) -> UUID:
+    return uuid5(NAMESPACE_URL, f"weprepare:m09:scoring:{item.id}:{revision(item)}")
+
+
 def active(items: list[AIItem], today: date) -> list[AIItem]:
     """What the planner may draw today: approved and unexpired."""
     return [i for i in items if scorable(i) and not is_expired(i, today)]
@@ -119,4 +130,6 @@ def load_bank(directory: Path) -> list[AIItem]:
     for file in sorted(directory.glob("*.json")):
         for raw in json.loads(file.read_text("utf-8")):
             items.append(AIItem.model_validate(raw))
+    if len({item.id for item in items}) != len(items):
+        raise ValueError("Duplicate question IDs in the bank")
     return items

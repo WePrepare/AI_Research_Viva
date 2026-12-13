@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS points (candidate_id TEXT, item_id TEXT, saved_at TEX
 CREATE TABLE IF NOT EXISTS reads (candidate_id TEXT, date TEXT, PRIMARY KEY (candidate_id, date));
 CREATE TABLE IF NOT EXISTS talks (id TEXT PRIMARY KEY, candidate_id TEXT, item_id TEXT, body TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS prefs (candidate_id TEXT PRIMARY KEY, rovix INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS rovix_delivery (candidate_id TEXT PRIMARY KEY, edition_date TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS observations (id INTEGER PRIMARY KEY AUTOINCREMENT, candidate_id TEXT, concept TEXT,
                                          body TEXT, created_at TEXT, sent INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS engagement (candidate_id TEXT, item_id TEXT, kind TEXT, at TEXT);
@@ -32,7 +33,7 @@ CREATE TABLE IF NOT EXISTS vivas (id TEXT PRIMARY KEY, candidate_id TEXT NOT NUL
 """
 
 #: Tables that hold a student's own rows. Erasing a student clears every one.
-CANDIDATE_TABLES = ("points", "reads", "talks", "prefs", "observations", "engagement", "vivas")
+CANDIDATE_TABLES = ("points", "reads", "talks", "prefs", "rovix_delivery", "observations", "engagement", "vivas")
 
 
 def now_iso() -> str:
@@ -148,6 +149,25 @@ class Store:
 
     def rovix_optins(self) -> list[str]:
         return [r["candidate_id"] for r in self._all("SELECT candidate_id FROM prefs WHERE rovix=1")]
+
+    def rovix_pending(self, edition_date: str) -> list[str]:
+        return [
+            row["candidate_id"]
+            for row in self._all(
+                """SELECT p.candidate_id FROM prefs p
+                   LEFT JOIN rovix_delivery d ON d.candidate_id=p.candidate_id
+                   WHERE p.rovix=1 AND (d.edition_date IS NULL OR d.edition_date < ?)""",
+                (edition_date,),
+            )
+        ]
+
+    def mark_rovix_delivered(self, candidate_id: str, edition_date: str) -> None:
+        self._run(
+            """INSERT INTO rovix_delivery
+               SELECT candidate_id, ? FROM prefs WHERE candidate_id=? AND rovix=1
+               ON CONFLICT(candidate_id) DO UPDATE SET edition_date=max(edition_date, excluded.edition_date)""",
+            (edition_date, candidate_id),
+        )
 
     def rovix_on(self, candidate_id: str) -> bool:
         row = self._one("SELECT rovix FROM prefs WHERE candidate_id=?", (candidate_id,))

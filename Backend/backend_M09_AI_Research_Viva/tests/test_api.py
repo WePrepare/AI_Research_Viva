@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import asyncio
 import copy
+import json
 from datetime import UTC, datetime
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from .. import service
+from .. import rovix, service
 from ..app import create_app
 from ..briefing.pipeline import build_edition
 from .helpers import NOW, varied_pool
@@ -213,6 +216,30 @@ def test_the_morning_notification_is_off_until_a_student_turns_it_on(client):
     assert client.get("/v1/ai-daily/notifications/due", headers=STAFF).json()["notifications"] == []
 
 
+def test_rovix_delivers_only_the_current_edition_after_eight_ist_and_retries(client):
+    store = client.app.state.store
+    store.set_rovix("cand-1", True)
+    day = datetime.fromisoformat(client.edition["date"]).replace(tzinfo=UTC)
+    calls = []
+
+    def send(request):
+        assert request.url.path == "/v1/rovix/notify"
+        calls.append(json.loads(request.content))
+        return httpx.Response(503 if len(calls) == 1 else 202, json={"id": "notice"})
+
+    async def run():
+        async with httpx.AsyncClient(base_url="http://rovix.test", transport=httpx.MockTransport(send)) as upstream:
+            await rovix.deliver(store, upstream, day.replace(hour=2, minute=29))
+            assert calls == []
+            for _ in range(3):
+                await rovix.deliver(store, upstream, day.replace(hour=2, minute=30))
+
+    asyncio.run(run())
+    assert len(calls) == 2 and calls[0] == calls[1]
+    assert calls[0]["subject"] == "cand-1"
+    assert calls[0]["key"] == f"m09:daily:{client.edition['date']}"
+
+
 # ── Re-fit with review (FR-9.16) ─────────────────────────────────────────────
 
 
@@ -289,7 +316,7 @@ def test_health_and_deps(client):
     assert client.get("/health").json()["status"] == "ok"
     deps = client.get("/v1/deps").json()
     assert deps["module"] == "M09"
-    assert {dep["module"] for dep in deps["dependencies"]} == {"M06", "M11"}
+    assert {dep["module"] for dep in deps["dependencies"]} == {"M04", "M06", "M11", "M13", "M21"}
     assert not any(dep["required"] for dep in deps["dependencies"])
 
 

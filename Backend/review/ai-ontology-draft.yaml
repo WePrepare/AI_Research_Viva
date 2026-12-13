@@ -1,0 +1,106 @@
+version: 'm09-draft-1'
+reviewed: false
+reviewed_by: null
+reviewed_at: null
+concepts:
+  # A · foundations
+  - {id: "ai.foundations.regularization", name: "Regularization in deep networks", domain: ml, level: intermediate, prerequisites: [{id: "concept:training_deep_networks"}]}
+  - {id: "ai.foundations.normalization", name: "Normalization in deep networks", domain: ml, level: intermediate, prerequisites: [{id: "concept:linear_algebra_for_ml"}]}
+  - {id: "ai.foundations.adaptive_updates", name: "Adaptive optimizer updates", domain: ml, level: intermediate, prerequisites: [{id: "concept:optimisers"}]}
+  - {id: "ai.foundations.learning_rate", name: "Learning rate schedules and warmup", domain: ml, level: intermediate, prerequisites: [{id: "ai.foundations.adaptive_updates"}]}
+  - {id: "ai.foundations.cross_entropy", name: "Softmax and cross-entropy gradients", domain: ml, level: intermediate, prerequisites: [{id: "concept:backpropagation"}]}
+  - {id: "ai.foundations.initialization", name: "Deep network initialization and gradient scale", domain: ml, level: intermediate, prerequisites: [{id: "concept:backpropagation"}]}
+  - {id: "ai.foundations.interpolation", name: "Generalization beyond the interpolation threshold", domain: ml, level: intermediate, prerequisites: [{id: "ai.foundations.regularization"}]}
+  - {id: "ai.foundations.residuals", name: "Residual connections and gradient flow", domain: ml, level: intermediate, prerequisites: [{id: "concept:backpropagation"}]}
+  # B · attention
+  - {id: "ai.attention.scaling", name: "Scaled dot-product attention", domain: ml, level: advanced, prerequisites: [{id: "concept:linear_algebra_for_ml"}]}
+  - {id: "ai.attention.masking", name: "Attention masks and causal training", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.scaling"}]}
+  - {id: "ai.attention.positions", name: "Relative positional encoding in attention", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.scaling"}]}
+  - {id: "ai.attention.heads", name: "Attention head and key-value sharing", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.scaling"}]}
+  - {id: "ai.attention.routing", name: "Sparse expert routing in transformers", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.heads"}]}
+  - {id: "ai.attention.state_space", name: "Selective state-space sequence models", domain: ml, level: advanced, prerequisites: [{id: "concept:sequence_models"}]}
+  - {id: "ai.attention.vision_backbones", name: "Vision transformer inductive biases", domain: ml, level: advanced, prerequisites: [{id: "concept:convolutional_networks"}]}
+  - {id: "ai.attention.long_context", name: "Local and global attention for long contexts", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.masking"}]}
+  # C · llm
+  - {id: "ai.llm.kv_cache", name: "Key-value cache sizing", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.heads"}]}
+  - {id: "ai.llm.prefill_decode", name: "LLM prefill and decoding cost", domain: ml, level: advanced, prerequisites: [{id: "ai.llm.kv_cache"}]}
+  - {id: "ai.llm.speculative_decode", name: "Speculative decoding acceptance", domain: ml, level: advanced, prerequisites: [{id: "ai.llm.prefill_decode"}]}
+  - {id: "ai.llm.sampling", name: "Temperature and nucleus sampling", domain: ml, level: advanced, prerequisites: [{id: "ai.foundations.cross_entropy"}]}
+  - {id: "ai.llm.tokenization", name: "Subword tokenization and vocabulary tradeoffs", domain: ml, level: advanced, prerequisites: [{id: "concept:embeddings"}]}
+  - {id: "ai.llm.scaling_laws", name: "LLM compute and data scaling laws", domain: ml, level: advanced, prerequisites: [{id: "concept:training_deep_networks"}]}
+  - {id: "ai.llm.retrieval", name: "Retrieval-augmented generation and grounding", domain: ml, level: advanced, prerequisites: [{id: "concept:embeddings"}]}
+  - {id: "ai.llm.retrieval_eval", name: "Retrieval and generation error decomposition", domain: ml, level: advanced, prerequisites: [{id: "ai.llm.retrieval"}]}
+  # D · post
+  - {id: "ai.post.supervised_tuning", name: "Supervised instruction tuning", domain: ml, level: advanced, prerequisites: [{id: "concept:large_language_models"}]}
+  - {id: "ai.post.preference_models", name: "Pairwise preference modeling", domain: ml, level: advanced, prerequisites: [{id: "ai.post.supervised_tuning"}]}
+  - {id: "ai.post.rlhf", name: "Human preference reinforcement learning", domain: ml, level: advanced, prerequisites: [{id: "ai.post.preference_models"}, {id: "ai.rl.ppo"}]}
+  - {id: "ai.post.reference_kl", name: "Reference-policy KL regularization", domain: ml, level: advanced, prerequisites: [{id: "ai.post.rlhf"}]}
+  - {id: "ai.post.dpo", name: "Direct preference optimization", domain: ml, level: advanced, prerequisites: [{id: "ai.post.preference_models"}, {id: "ai.post.reference_kl"}]}
+  - {id: "ai.post.verifiable_rewards", name: "Reinforcement learning with verifiable rewards", domain: ml, level: advanced, prerequisites: [{id: "ai.rl.policy_gradients"}]}
+  - {id: "ai.post.reward_hacking", name: "Reward proxy failures and evaluation", domain: ml, level: advanced, prerequisites: [{id: "ai.post.preference_models"}]}
+  - {id: "ai.post.mechanistic_probing", name: "Model probing and causal interventions", domain: ml, level: advanced, prerequisites: [{id: "concept:neural_network_basics"}]}
+  # E · gen
+  - {id: "ai.gen.vae", name: "Variational autoencoder objectives", domain: ml, level: advanced, prerequisites: [{id: "concept:neural_network_basics"}]}
+  - {id: "ai.gen.diffusion.denoising", name: "Diffusion denoising objectives", domain: ml, level: advanced, prerequisites: [{id: "concept:neural_network_basics"}]}
+  - {id: "ai.gen.diffusion.samplers", name: "Diffusion sampling and step tradeoffs", domain: ml, level: advanced, prerequisites: [{id: "ai.gen.diffusion.denoising"}]}
+  - {id: "ai.gen.diffusion.cfg", name: "Classifier-free guidance", domain: ml, level: advanced, prerequisites: [{id: "ai.gen.diffusion.denoising"}]}
+  - {id: "ai.gen.gan", name: "Adversarial generative training", domain: ml, level: advanced, prerequisites: [{id: "concept:neural_network_basics"}]}
+  - {id: "ai.gen.flow_matching", name: "Flow matching and probability paths", domain: ml, level: advanced, prerequisites: [{id: "ai.gen.diffusion.denoising"}]}
+  - {id: "ai.gen.latent_diffusion", name: "Latent-space diffusion", domain: ml, level: advanced, prerequisites: [{id: "ai.gen.vae"}, {id: "ai.gen.diffusion.denoising"}]}
+  # F · rl
+  - {id: "ai.rl.policy_gradients", name: "Policy gradients and baselines", domain: ml, level: advanced, prerequisites: [{id: "concept:markov_decision_processes"}]}
+  - {id: "ai.rl.ppo", name: "Proximal policy optimization", domain: ml, level: advanced, prerequisites: [{id: "ai.rl.policy_gradients"}]}
+  - {id: "ai.rl.actor_critic", name: "Actor-critic estimation", domain: ml, level: advanced, prerequisites: [{id: "ai.rl.policy_gradients"}, {id: "concept:temporal_difference_learning"}]}
+  - {id: "ai.rl.off_policy", name: "Off-policy learning and importance ratios", domain: ml, level: advanced, prerequisites: [{id: "concept:q_learning_and_sarsa"}]}
+  - {id: "ai.rl.offline", name: "Offline reinforcement learning and support mismatch", domain: ml, level: advanced, prerequisites: [{id: "ai.rl.off_policy"}]}
+  - {id: "ai.rl.sparse_exploration", name: "Exploration with sparse rewards", domain: ml, level: advanced, prerequisites: [{id: "concept:markov_decision_processes"}]}
+  - {id: "ai.rl.imitation", name: "Imitation learning and demonstration shift", domain: ml, level: advanced, prerequisites: [{id: "concept:markov_decision_processes"}]}
+  # G · agents
+  - {id: "ai.agents.tool_contracts", name: "Typed tool contracts and execution boundaries", domain: ml, level: advanced, prerequisites: [{id: "concept:large_language_models"}]}
+  - {id: "ai.agents.tool_evaluation", name: "Tool-using agent evaluation", domain: ml, level: advanced, prerequisites: [{id: "ai.agents.tool_contracts"}]}
+  - {id: "ai.agents.handoffs", name: "Multi-agent handoffs and error containment", domain: ml, level: advanced, prerequisites: [{id: "ai.agents.tool_contracts"}]}
+  - {id: "ai.agents.injection_boundary", name: "Untrusted tool-result isolation", domain: ml, level: advanced, prerequisites: [{id: "ai.agents.tool_contracts"}]}
+  - {id: "ai.agents.termination", name: "Agent budgets and loop termination", domain: ml, level: advanced, prerequisites: [{id: "ai.agents.tool_contracts"}]}
+  - {id: "ai.agents.workflow_selection", name: "Fixed workflows and agent tradeoffs", domain: ml, level: advanced, prerequisites: [{id: "ai.agents.tool_evaluation"}]}
+  - {id: "ai.agents.trace_diagnosis", name: "Agent trace attribution and regression", domain: ml, level: advanced, prerequisites: [{id: "ai.agents.tool_evaluation"}]}
+  # H · vision
+  - {id: "ai.vision.contrastive", name: "Contrastive representation objectives", domain: ml, level: advanced, prerequisites: [{id: "concept:embeddings"}]}
+  - {id: "ai.vision.clip", name: "Contrastive image-text pretraining", domain: ml, level: advanced, prerequisites: [{id: "ai.vision.contrastive"}]}
+  - {id: "ai.vision.vlm_bridge", name: "Vision-language modality adapters", domain: ml, level: advanced, prerequisites: [{id: "ai.vision.clip"}]}
+  - {id: "ai.vision.anomaly", name: "Visual anomaly detection with few defects", domain: ml, level: advanced, prerequisites: [{id: "concept:convolutional_networks"}]}
+  - {id: "ai.vision.localization", name: "Visual localization metrics and thresholds", domain: ml, level: advanced, prerequisites: [{id: "concept:convolutional_networks"}]}
+  - {id: "ai.vision.multimodal_eval", name: "Multimodal grounding evaluation", domain: ml, level: advanced, prerequisites: [{id: "ai.vision.vlm_bridge"}]}
+  - {id: "ai.vision.fusion", name: "Early and late multimodal fusion", domain: ml, level: advanced, prerequisites: [{id: "concept:embeddings"}]}
+  # I · trust
+  - {id: "ai.trust.calibration", name: "Probability calibration and reliability diagrams", domain: ml, level: advanced, prerequisites: [{id: "concept:probability_for_ml"}]}
+  - {id: "ai.trust.distribution_shift", name: "Distribution shift and out-of-distribution tests", domain: ml, level: advanced, prerequisites: [{id: "concept:probability_for_ml"}]}
+  - {id: "ai.trust.adversarial_robustness", name: "Adversarial robustness evaluation", domain: ml, level: advanced, prerequisites: [{id: "concept:neural_network_basics"}]}
+  - {id: "ai.trust.attribution", name: "Post-hoc attribution and faithfulness", domain: ml, level: advanced, prerequisites: [{id: "concept:neural_network_basics"}]}
+  - {id: "ai.trust.group_metrics", name: "Group fairness measurements and tradeoffs", domain: ml, level: advanced, prerequisites: [{id: "concept:probability_for_ml"}]}
+  - {id: "ai.trust.private_training", name: "Differentially private gradient training", domain: ml, level: advanced, prerequisites: [{id: "concept:optimisers"}]}
+  - {id: "ai.trust.reporting", name: "Model cards and responsible reporting", domain: ml, level: advanced, prerequisites: [{id: "ai.trust.distribution_shift"}]}
+  # J · efficiency
+  - {id: "ai.efficiency.low_rank", name: "Low-rank adaptation", domain: ml, level: advanced, prerequisites: [{id: "concept:linear_algebra_for_ml"}]}
+  - {id: "ai.efficiency.quantization_eval", name: "Quantized model quality and latency", domain: ml, level: advanced, prerequisites: [{id: "concept:ml_deployment_and_monitoring"}]}
+  - {id: "ai.efficiency.quantization_training", name: "Post-training and quantization-aware conversion", domain: ml, level: advanced, prerequisites: [{id: "ai.efficiency.quantization_eval"}]}
+  - {id: "ai.efficiency.distillation", name: "Teacher-student distillation", domain: ml, level: advanced, prerequisites: [{id: "ai.foundations.cross_entropy"}]}
+  - {id: "ai.efficiency.pruning", name: "Structural pruning and sparsity", domain: ml, level: advanced, prerequisites: [{id: "concept:ml_deployment_and_monitoring"}]}
+  - {id: "ai.efficiency.edge_budget", name: "On-device memory and operator budgets", domain: ml, level: advanced, prerequisites: [{id: "ai.efficiency.quantization_eval"}]}
+  - {id: "ai.efficiency.attention_io", name: "IO-aware exact attention", domain: ml, level: advanced, prerequisites: [{id: "ai.attention.scaling"}, {id: "ai.llm.prefill_decode"}]}
+  # K · research
+  - {id: "ai.research.baselines", name: "Compute-matched research baselines", domain: ml, level: intermediate, prerequisites: [{id: "concept:ml_problem_framing"}]}
+  - {id: "ai.research.ablations", name: "Ablation designs and confounds", domain: ml, level: intermediate, prerequisites: [{id: "ai.research.baselines"}]}
+  - {id: "ai.research.variance", name: "Seed variance and uncertainty estimates", domain: ml, level: intermediate, prerequisites: [{id: "concept:probability_for_ml"}]}
+  - {id: "ai.research.leakage", name: "Training and evaluation contamination", domain: ml, level: intermediate, prerequisites: [{id: "concept:ml_problem_framing"}]}
+  - {id: "ai.research.paper_reading", name: "Paper claims and evidence appraisal", domain: ml, level: intermediate, prerequisites: [{id: "ai.research.baselines"}]}
+  - {id: "ai.research.falsification", name: "Falsifiable hypotheses and stopping criteria", domain: ml, level: intermediate, prerequisites: [{id: "ai.research.baselines"}]}
+  - {id: "ai.research.proxy_experiment", name: "Small-scale experimental proxies", domain: ml, level: intermediate, prerequisites: [{id: "ai.research.falsification"}]}
+  - {id: "ai.current.discussion", name: "Source-grounded discussion of current AI", domain: ml, level: intermediate, prerequisites: [{id: "ai.research.paper_reading"}]}
+  # L · indic
+  - {id: "ai.indic.token_fertility", name: "Indic tokenizer fragmentation and fertility", domain: ml, level: advanced, prerequisites: [{id: "ai.llm.tokenization"}]}
+  - {id: "ai.indic.low_resource_transfer", name: "Cross-lingual transfer in low-resource settings", domain: ml, level: advanced, prerequisites: [{id: "concept:transfer_learning"}]}
+  - {id: "ai.indic.code_switching", name: "Code-switched language modeling", domain: ml, level: advanced, prerequisites: [{id: "ai.llm.tokenization"}]}
+  - {id: "ai.indic.speech_transfer", name: "Low-resource speech transfer", domain: ml, level: advanced, prerequisites: [{id: "ai.indic.low_resource_transfer"}]}
+  - {id: "ai.indic.speech_evaluation", name: "Speech recognition scoring across accents", domain: ml, level: advanced, prerequisites: [{id: "ai.indic.speech_transfer"}]}
+  - {id: "ai.indic.translated_benchmarks", name: "Translated benchmark validity", domain: ml, level: advanced, prerequisites: [{id: "ai.research.leakage"}]}
+  - {id: "ai.indic.multilingual_eval", name: "Multilingual evaluation across languages and slices", domain: ml, level: advanced, prerequisites: [{id: "ai.indic.translated_benchmarks"}, {id: "ai.indic.code_switching"}]}

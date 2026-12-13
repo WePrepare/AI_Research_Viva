@@ -8,13 +8,15 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime
 
+import httpx
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from .. import bank, planner, viva
+from .. import bank, evidence, planner, viva
 from ..app import create_app
 from ..bank import AIItem
+from ..review_bank import publish
 
 STUDENT = {"X-Role": "student", "X-Candidate-Id": "cand-1"}
 SID = "5403d04b-c83d-41fd-ab30-ec437eeb7a91"
@@ -219,3 +221,63 @@ def test_unapproved_answers_are_recorded_without_a_score(app_client):
     other = app_client.get(room + "/report", headers=STUDENT).json()["sections"][1]["items"]
     assert other and other[0]["mark"] == "recorded"
     assert "No verified assessment" in other[0]["body"]
+
+
+def test_only_the_reviewed_revision_can_be_published(tmp_path):
+    draft = make("draft", approved_by=None)
+    reviewed = bank.revision(draft)
+    changed = draft.model_copy(update={"stem": "A changed question"})
+    with pytest.raises(ValueError, match="exact draft revision"):
+        publish(changed, tmp_path, "fixture-reviewer", reviewed)
+    assert not bank.load_bank(tmp_path)
+    publish(draft, tmp_path, "fixture-reviewer", reviewed)
+    (approved,) = bank.load_bank(tmp_path)
+    assert approved.approved_by == "fixture-reviewer"
+    assert bank.revision(approved) == reviewed
+    with pytest.raises(ValueError, match="already contains"):
+        publish(draft, tmp_path, "fixture-reviewer", reviewed)
+
+
+def test_report_requests_the_reviewed_m13_package_and_shows_evidenced_feedback(app_client, monkeypatch):
+    monkeypatch.setenv("M09_M13_SERVICE_KEY", "fixture-key")
+    monkeypatch.setenv("M13_BASE_URL", "http://evaluation.test")
+    monkeypatch.setitem(STUDENT, "X-Candidate-Id", "aa079828-d50c-4046-b598-9a366b650d3e")
+    item = make("f1", kind="explain", estimate=None)
+    app_client.app.state.bank = [item, make("c1", "C")]
+    started = app_client.post(PATH, headers=STUDENT, json={"candidate_id": STUDENT["X-Candidate-Id"], "minutes": 15})
+    assert started.status_code == 200
+    room = f"{PATH}/{SID}"
+    app_client.post(room + "/answer", headers=STUDENT, json={"text": "Compute the bytes from the element sizes.", "question_turn_id": "turn"})
+    calls = []
+
+    def evaluate(url, *, headers, json, timeout):
+        calls.append(json)
+        package_url = f"/v1/ai-research/scoring-packages/{json['question_id']}"
+        assert app_client.get(package_url, headers=STUDENT).status_code == 403
+        package = app_client.get(package_url, headers=headers)
+        assert package.status_code == 200
+        assert package.json()["key_points"][0]["statement"] == "Compute the bytes"
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"status": "complete", "aggregated": [{"reasoning": "Explained the sizing calculation.", "evidence": [{"start": 0, "end": 17}]}]},
+        )
+
+    monkeypatch.setattr(viva.httpx, "post", evaluate)
+    report = app_client.get(room + "/report", headers=STUDENT).json()
+    assert report["sections"][1]["items"][0]["body"] == "Explained the sizing calculation."
+    app_client.get(room + "/report", headers=STUDENT)
+    assert calls[0]["turn_id"] == calls[1]["turn_id"]
+    app_client.app.state.bank = [item.model_copy(update={"stem": "Edited"}), make("c1", "C")]
+    report = app_client.get(room + "/report", headers=STUDENT).json()
+    assert "No verified assessment" in report["sections"][1]["items"][0]["body"]
+    assert len(calls) == 2
+
+
+def test_project_feedback_quotes_the_selected_description():
+    notes = evidence.project_notes("We tried several models.\nWe fine-tuned the model with one seed.")
+    assert notes[0]["explain"] == {
+        "label": "Project description, line 2",
+        "text": "fine-tuned the model with one seed",
+    }
+    assert evidence.project_notes("We did not evaluate on the training set.") == []

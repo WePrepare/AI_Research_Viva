@@ -17,7 +17,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from . import edition_sync, service
+from . import edition_sync, rovix, service
 from .bank import load_bank
 from .router_daily import router as daily_router
 from .router_research import deps_of
@@ -47,15 +47,22 @@ def create_app(data_dir: Path | None = None, module_json: Path | None = None) ->
             if problems:
                 log.warning("edition %s not loaded: %s", file.name, "; ".join(problems[:3]))
         token = os.environ.get("M09_EDITION_READ_TOKEN", "").strip()
-        sync = asyncio.create_task(edition_sync.watch(app.state.store, token)) if token else None
+        workers = []
+        if token:
+            workers.append(asyncio.create_task(edition_sync.watch(app.state.store, token)))
+        rovix_url = os.environ.get("M21_BASE_URL")
+        secret = os.environ.get("SERVICE_SECRET")
+        if rovix_url and secret:
+            workers.append(asyncio.create_task(rovix.watch(app.state.store, rovix_url, secret)))
         try:
             yield
         finally:
             try:
-                if sync is not None:
-                    sync.cancel()
+                for worker in workers:
+                    worker.cancel()
+                for worker in workers:
                     with suppress(asyncio.CancelledError):
-                        await sync
+                        await worker
             finally:
                 app.state.store.close()
 
