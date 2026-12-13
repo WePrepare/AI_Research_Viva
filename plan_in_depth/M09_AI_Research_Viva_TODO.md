@@ -1,8 +1,8 @@
 # M09 — TODO · AI Research Viva
 
-> **Completion: 74%** — 14 of 19 functional requirements' worth: 11 met, plus 6 partly met at half each, recounted 12 Dec 2026 after the M06-backed viva, the transcript report, automatic edition sync and the shell's Today card merged. Today in AI and Talk about it are usable by students now. The viva returns 409 until a human approves real questions (AC-9.2); that, and M13 scoring, are what stand between this and the rest.
+> **Implementation progress: 82%** in the current changes. The last merged count was 74%. The deployed viva still needs a human-reviewed bank (AC-9.2).
 >
-> _Method: `(met + ½ × partial) ÷ total` = (11 + 3) ÷ 19, counted from the spec's §8. The same measure as every other module, so they compare; it counts requirements, not screens or gates._
+> _Method: `(met + ½ × partial) ÷ total` = (12 + 3.5) ÷ 19, counted from the spec's §8._
 
 Task list for taking **M09 — AI Research Viva** to 100% of [M09_AI_Research_Viva.md](M09_AI_Research_Viva.md). Read the spec's §0 first: it says what changed and why.
 
@@ -99,6 +99,9 @@ Ideas from a review of the frontend and the spec, ordered by value. They sit bes
 ---
 
 ## Done
+
+- **13 Dec 2026 · review and scoring.** FR-9.14 moves to met in code with opted-in Rovix delivery and retry coverage. Local configuration and hosted delivery still need verification.
+  - **Partial (7):** FR-9.2 has a revision-bound operator approval workflow and 12 drafts awaiting reviewers. FR-9.3 has 89 mechanically validated concept drafts awaiting faculty review and import. FR-9.5 still needs approved questions for each planned round. FR-9.7 now cites exact spans for selected methodology checks on the project description, with repo and results-table analysis still pending. FR-9.12 still uses local Talk about it scoring. FR-9.13 still needs the general M06 AI-role planner integration. FR-9.18 has M13 scoring and can use M13's M04 outbox with practice consent, pending approved ontology and live ingestion verification.
 
 - **12 Dec 2026 · recount.** Counted against §8 from the merged code (PRs #4 and #5 here; Mock_Interview_Engine #26, Platform_Shell #42 and Platform_Core #15 as reported in `WEPREPARE_HANDOFF.md`, not re-verified from this repo):
   - **Met (11):** FR-9.1, 9.4, 9.6, 9.8, 9.9, 9.10, 9.11, 9.15, 9.16, 9.17, 9.19. Moved up since the 11 Dec count: 9.8 (a scheduled publisher run published a nine-card edition and the server imported it automatically) and 9.11 (the shell's Today card is mounted); 9.19 now erases viva sessions held in M06 too.

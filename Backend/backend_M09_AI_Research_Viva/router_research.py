@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
+from hmac import compare_digest
 from pathlib import Path
 from typing import Literal
+from uuid import UUID
 
 import httpx
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
@@ -87,6 +90,7 @@ def start_session(body: SessionStart, request: Request, candidate: str = Depends
         raise HTTPException(422, "Pick a known lab and 15, 30 or 45 minutes.")
     points = points_for_session(candidate, request)["points"] if any(r["key"] == "C" for r in plan["rounds"]) else []
     rounds, selected = viva.prepare(items, plan, {point["url"] for point in points}, today=_today())
+    consent_id = viva.practice_consent(request, candidate)
     state = viva.call(request, "POST", "/ai-vivas", {"candidate_id": candidate, "rounds": rounds})
     _store(request).save_viva(
         candidate,
@@ -95,6 +99,7 @@ def start_session(body: SessionStart, request: Request, candidate: str = Depends
             "plan": plan,
             "items": selected,
             "project": body.project_description,
+            "consent_id": consent_id,
             "question_counts": [len(segment["questions"]) for segment in rounds],
         },
     )
@@ -172,11 +177,13 @@ def get_report(session_id: str, request: Request, candidate: str = Depends(stude
     state = viva.call(request, "GET", viva.path_for(session_id))
     if state["status"] not in {"ended", "aborted"}:
         raise HTTPException(409, "The report opens after the session ends.")
-    return _completed_report(request, candidate, session_id, state, saved)
+    return _completed_report(request, candidate, session_id, state, saved, score=True)
 
 
-def _completed_report(request: Request, candidate: str, session_id: str, state: dict, saved: dict) -> dict:
-    report, observations = viva.report(state, saved, bank.active(request.app.state.bank, _today()))
+def _completed_report(request: Request, candidate: str, session_id: str, state: dict, saved: dict, *, score: bool = False) -> dict:
+    approved = bank.active(request.app.state.bank, _today())
+    scores = viva.score_answers(request, candidate, state, saved, approved) if score else None
+    report, observations = viva.report(state, saved, bank.active(request.app.state.bank, _today()), scores=scores)
     _store(request).save_viva_observations(candidate, session_id, observations)
     return report
 
@@ -186,6 +193,27 @@ def _today():
 
 
 # ── Staff: a bank item, with its key points ─────────────────────────────────
+
+
+@router.get("/scoring-packages/{question_id}")
+def scoring_package(question_id: UUID, request: Request, x_m09_m13_service_key: str = Header(default="")):
+    key = os.environ.get("M09_M13_SERVICE_KEY")
+    if not key or not compare_digest(x_m09_m13_service_key.encode(), key.encode()):
+        raise HTTPException(403, "Scoring service access required.")
+    for item in bank.active(request.app.state.bank, _today()):
+        if bank.scoring_id(item) == question_id:
+            return {
+                "question_id": question_id,
+                "stem": item.stem,
+                "reference_answer": "\n".join(point.text for point in item.key_points),
+                "key_points": [
+                    {"id": str(index), "statement": point.text, "weight": point.weight}
+                    for index, point in enumerate(item.key_points, start=1)
+                ],
+                "round_type": "ai_research_viva",
+                "concepts": {item.concept_id: 1.0},
+            }
+    raise HTTPException(404, "No approved scoring package for this revision.")
 
 
 @router.get("/items/{item_id}", dependencies=[Depends(staff)])
@@ -266,7 +294,8 @@ def deps_of(app) -> dict:
     for dep in module.get("depends_on", []):
         up = False
         try:
-            up = httpx.get(dep["base_url"].rstrip("/") + dep.get("health_path", "/health"), timeout=0.6).status_code < 500
+            url = os.environ.get(f"{dep['module']}_BASE_URL") or dep["base_url"]
+            up = httpx.get(url.rstrip("/") + dep.get("health_path", "/health"), timeout=0.6).is_success
         except httpx.HTTPError:
             up = False
         out.append({"module": dep["module"], "name": dep["name"], "required": dep.get("required", False), "up": up, "on_missing": dep.get("on_missing", "")})

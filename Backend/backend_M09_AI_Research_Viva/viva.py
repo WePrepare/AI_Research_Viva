@@ -3,18 +3,23 @@
 from __future__ import annotations
 
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 import httpx
 from fastapi import HTTPException, Request
 
-from . import bank, labs, verify
+from . import bank, evidence, labs, verify
+
+
+def _identity_headers(request: Request) -> dict[str, str]:
+    return {name: request.headers[name] for name in ("authorization", "x-candidate-id", "x-role") if name in request.headers}
 
 
 def call(request: Request, method: str, path: str, payload: dict | None = None) -> dict:
     base = os.environ.get("M06_BASE_URL", "http://127.0.0.1:8106").rstrip("/")
-    headers = {name: request.headers[name] for name in ("authorization", "x-candidate-id", "x-role") if name in request.headers}
+    headers = _identity_headers(request)
     if path.startswith("/ai-vivas"):
         key = os.environ.get("M09_M06_SERVICE_KEY")
         if not key:
@@ -32,6 +37,27 @@ def call(request: Request, method: str, path: str, payload: dict | None = None) 
             raise HTTPException(status, "The interview engine refused this session action.")
         raise HTTPException(503, "The interview engine could not complete this request.")
     return {} if response.status_code == 204 else response.json()
+
+
+def practice_consent(request: Request, candidate: str) -> str | None:
+    base = os.environ.get("M04_BASE_URL")
+    if not base:
+        return None
+    try:
+        candidate = str(UUID(candidate))
+        response = httpx.get(
+            f"{base.rstrip('/')}/v1/candidates/{candidate}/consent",
+            params={"purpose": "practice"},
+            headers=_identity_headers(request),
+            timeout=3,
+        )
+        response.raise_for_status()
+        for record in response.json():
+            if record.get("active") is True and record.get("purpose") == "practice" and record.get("candidate_id") == candidate:
+                return str(UUID(record["consent_id"]))
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return None
 
 
 def prepare(items: list[bank.AIItem], plan: dict, current_urls: set[str] | None = None, *, today: date) -> tuple[list[dict], dict]:
@@ -127,45 +153,112 @@ def checked_answer(item: bank.AIItem, answer: str):
     return None
 
 
-def report(state: dict, saved: dict, approved: list[bank.AIItem]) -> tuple[dict, list[dict]]:
-    approved_by_id = {item.id: item for item in approved}
-    answers: dict[str, str] = {}
-    question = None
+def _answers(state: dict, saved: dict) -> dict[str, tuple[dict, dict]]:
+    answers: dict[str, tuple[dict, dict]] = {}
+    question_turn = {}
     for turn in state["transcript"]:
         if turn["role"] == "interviewer":
-            question = turn.get("question_id")
-        elif turn["role"] == "candidate" and question in saved["items"] and turn["text"].strip():
-            answers.setdefault(question, turn["text"])
+            question_turn = turn
+        elif turn["role"] == "candidate" and turn["text"].strip():
+            question = question_turn.get("question_id")
+            if question in saved["items"]:
+                answers.setdefault(question, (question_turn, turn))
+    return answers
+
+
+def score_answers(request: Request, candidate: str, state: dict, saved: dict, approved: list[bank.AIItem]) -> dict[str, dict]:
+    base = os.environ.get("M13_BASE_URL")
+    key = os.environ.get("M09_M13_SERVICE_KEY")
+    if not base or not key:
+        return {}
+    try:
+        candidate = str(UUID(candidate))
+    except ValueError:
+        return {}
+    approved_by_id = {item.id: item for item in approved}
+    headers = _identity_headers(request)
+    headers["x-m09-m13-service-key"] = key
+
+    def score(entry: tuple[str, tuple[dict, dict]]) -> tuple[str, dict]:
+        question, (question_turn, answer) = entry
+        item = bank.AIItem.model_validate(saved["items"][question])
+        if item != approved_by_id.get(item.id) or not bank.scorable(item):
+            return question, {}
+        try:
+            checked = checked_answer(item, answer["text"])
+            if checked is not None and checked.ok is not True:
+                return question, {}
+            package = bank.scoring_id(item)
+            response = httpx.post(
+                f"{base.rstrip('/')}/v1/evaluations",
+                headers=headers,
+                json={
+                    "turn_id": answer.get("turn_id") or str(uuid5(NAMESPACE_URL, f"weprepare:m09:{state['id']}:{package}")),
+                    "session_id": state["id"],
+                    "candidate_id": candidate,
+                    "question_id": str(package),
+                    "consent_id": saved.get("consent_id"),
+                    "round_type": "ai_research_viva",
+                    "answer_text": answer["text"],
+                    "hint_level_used": max(question_turn.get("hint_level_used", 0), answer.get("hint_level_used", 0)),
+                },
+                timeout=15,
+            )
+            response.raise_for_status()
+            return question, response.json()
+        except (httpx.HTTPError, ValueError):
+            return question, {}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return dict(pool.map(score, _answers(state, saved).items()))
+
+
+def report(state: dict, saved: dict, approved: list[bank.AIItem], *, scores: dict[str, dict] | None = None) -> tuple[dict, list[dict]]:
+    approved_by_id = {item.id: item for item in approved}
+    answers = _answers(state, saved)
     recorded = []
     confirmed = []
     observations = []
-    for key, answer in answers.items():
+    for key, (_, answer) in answers.items():
         item = bank.AIItem.model_validate(saved["items"][key])
         result = None
         if item == approved_by_id.get(item.id) and bank.scorable(item):
             try:
-                result = checked_answer(item, answer)
+                result = checked_answer(item, answer["text"])
             except ValueError:
                 pass
         if result is not None and result.ok is not None:
             observations.append({"session_id": state["id"], "item_id": item.id, "concept_id": item.concept_id, "verified": result.ok})
+        assessment = (scores or {}).get(key, {}) if item == approved_by_id.get(item.id) else {}
+        feedback = ""
+        if assessment.get("status") == "complete":
+            notes = [dimension["reasoning"] for dimension in assessment.get("aggregated", []) if dimension.get("evidence") and dimension.get("reasoning")]
+            feedback = " ".join(dict.fromkeys(notes))
+        elif assessment.get("status") == "needs_human_review":
+            feedback = "The rubric assessment needs human review."
         if result and result.ok:
-            confirmed.append({"mark": "good", "title": item.stem, "body": result.reason})
+            confirmed.append({"mark": "good", "title": item.stem, "body": " ".join(filter(None, (result.reason, feedback)))})
         elif result and result.ok is False:
             recorded.append({"mark": "warn", "title": item.stem, "body": result.reason, "explain": {"label": "Review the explanation", "text": item.teach_on_fail}})
         else:
-            recorded.append({"mark": "recorded", "title": item.stem, "body": result.reason if result else "Answer recorded. No verified assessment is available."})
+            note = feedback or (result.reason if result else "Answer recorded. No verified assessment is available.")
+            recorded.append({"mark": "recorded", "title": item.stem, "body": note})
     seen = {t["segment_index"] for t in state["transcript"] if t.get("question_id") in answers}
     plan = saved["plan"]
+    sections = [
+        {"key": "defended", "label": "Verified answers", "ready": True, "items": confirmed},
+        {"key": "missed", "label": "Other answers", "ready": True, "items": recorded},
+    ]
+    if saved.get("project") and any(segment["key"] == "P" and index in seen for index, segment in enumerate(plan["rounds"])):
+        notes = evidence.project_notes(saved["project"])
+        if notes:
+            sections.append({"key": "project", "label": "Project methods", "ready": True, "items": notes})
     return {
         "session_id": state["id"],
         "finding": "Your viva notes",
         "lead": f"You answered {len(answers)} of {len(saved['items'])} planned questions.",
         "ended_early": len(answers) < len(saved["items"]),
-        "sections": [
-            {"key": "defended", "label": "Verified answers", "ready": True, "items": confirmed},
-            {"key": "missed", "label": "Other answers", "ready": True, "items": recorded},
-        ],
+        "sections": sections,
         "one_thing": None,
         "actions": [{"label": "Back to the viva", "to": "/ai-research", "main": True}],
         "rounds": [

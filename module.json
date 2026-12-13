@@ -32,6 +32,36 @@
       "required": false
     },
     {
+      "module": "M04",
+      "name": "Skill Graph & MNEMOS Memory",
+      "repo": "https://github.com/WePrepare/Memory",
+      "reason": "supplies practice consent and receives eligible viva observations from M13",
+      "on_missing": "Viva feedback remains available without forwarding observations.",
+      "base_url": "http://127.0.0.1:8104",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M13",
+      "name": "Evaluation Engine",
+      "repo": "https://github.com/WePrepare/Evaluation_Engine",
+      "reason": "scores responses against approved viva question revisions",
+      "on_missing": "The report retains transcripts and deterministic verifier results.",
+      "base_url": "http://127.0.0.1:8113",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M21",
+      "name": "Rovix",
+      "repo": "https://github.com/WePrepare/Rovix",
+      "reason": "delivers the morning briefing to opted-in students",
+      "on_missing": "The edition remains available in Today in AI.",
+      "base_url": "http://127.0.0.1:8121",
+      "health_path": "/health",
+      "required": false
+    },
+    {
       "module": "M11",
       "name": "Voice & Conversation Engine",
       "repo": "https://github.com/WePrepare/Voice_Engine",
