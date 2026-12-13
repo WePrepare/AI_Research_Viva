@@ -231,7 +231,7 @@ def test_only_the_reviewed_revision_can_be_published(tmp_path):
         publish(changed, tmp_path, "fixture-reviewer", reviewed)
     assert not bank.load_bank(tmp_path)
     publish(draft, tmp_path, "fixture-reviewer", reviewed)
-    approved, = bank.load_bank(tmp_path)
+    (approved,) = bank.load_bank(tmp_path)
     assert approved.approved_by == "fixture-reviewer"
     assert bank.revision(approved) == reviewed
     with pytest.raises(ValueError, match="already contains"):

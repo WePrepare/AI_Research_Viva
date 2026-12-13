@@ -206,10 +206,7 @@ def scoring_package(question_id: UUID, request: Request, x_m09_m13_service_key: 
                 "question_id": question_id,
                 "stem": item.stem,
                 "reference_answer": "\n".join(point.text for point in item.key_points),
-                "key_points": [
-                    {"id": str(index), "statement": point.text, "weight": point.weight}
-                    for index, point in enumerate(item.key_points, start=1)
-                ],
+                "key_points": [{"id": str(index), "statement": point.text, "weight": point.weight} for index, point in enumerate(item.key_points, start=1)],
                 "round_type": "ai_research_viva",
                 "concepts": {item.concept_id: 1.0},
             }

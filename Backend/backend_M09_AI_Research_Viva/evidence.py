@@ -83,18 +83,36 @@ def clean_span(text: str) -> str:
 # Match explicit descriptions of a method. Missing details alone cannot
 # establish how an experiment was conducted.
 _METHODS = (
-    (r"\b(?:evaluated|tested) (?:the model )?on (?:the )?(?:same |our )?training (?:set|data)\b",
-     "Use a held-out evaluation set", "The description says the model was evaluated on its training data."),
-    (r"\b(?:fit|fitted) (?:the |our )?(?:scaler|tokenizer|vocabulary) on (?:the )?(?:full|entire) dataset before splitting\b",
-     "Fit preprocessing after the split", "Fitting preprocessing on the full dataset can leak held-out information."),
-    (r"\b(?:evaluated|tested) (?:on )?(?:the )?(?:same |our )?(?:fine-tuning|training) prompts\b",
-     "Evaluate on held-out prompts", "Reusing training prompts cannot measure generalization to unseen prompts."),
-    (r"\b(?:fine-tuned|fine-tuning ran) (?:the model )?(?:with|using) (?:a single|one) seed\b",
-     "Check variation across seeds", "A single fine-tuning seed gives no estimate of run-to-run variation."),
-    (r"\b(?:evaluated|compared) (?:the |our )?(?:RAG system|fine-tuned model) without (?:a |the )?(?:baseline|base model)\b",
-     "Add a baseline comparison", "The stated comparison does not isolate the improvement from the proposed change."),
-    (r"\b(?:used|relied on) (?:an? )?LLM(?:-as-a-judge| judge) without (?:any )?human (?:agreement|validation|labels)\b",
-     "Check the judge against human ratings", "The described judge was not checked against human judgments."),
+    (
+        r"\b(?:evaluated|tested) (?:the model )?on (?:the )?(?:same |our )?training (?:set|data)\b",
+        "Use a held-out evaluation set",
+        "The description says the model was evaluated on its training data.",
+    ),
+    (
+        r"\b(?:fit|fitted) (?:the |our )?(?:scaler|tokenizer|vocabulary) on (?:the )?(?:full|entire) dataset before splitting\b",
+        "Fit preprocessing after the split",
+        "Fitting preprocessing on the full dataset can leak held-out information.",
+    ),
+    (
+        r"\b(?:evaluated|tested) (?:on )?(?:the )?(?:same |our )?(?:fine-tuning|training) prompts\b",
+        "Evaluate on held-out prompts",
+        "Reusing training prompts cannot measure generalization to unseen prompts.",
+    ),
+    (
+        r"\b(?:fine-tuned|fine-tuning ran) (?:the model )?(?:with|using) (?:a single|one) seed\b",
+        "Check variation across seeds",
+        "A single fine-tuning seed gives no estimate of run-to-run variation.",
+    ),
+    (
+        r"\b(?:evaluated|compared) (?:the |our )?(?:RAG system|fine-tuned model) without (?:a |the )?(?:baseline|base model)\b",
+        "Add a baseline comparison",
+        "The stated comparison does not isolate the improvement from the proposed change.",
+    ),
+    (
+        r"\b(?:used|relied on) (?:an? )?LLM(?:-as-a-judge| judge) without (?:any )?human (?:agreement|validation|labels)\b",
+        "Check the judge against human ratings",
+        "The described judge was not checked against human judgments.",
+    ),
 )
 
 
@@ -103,7 +121,7 @@ def project_notes(description: str) -> list[dict]:
     titles = {}
     for expression, title, claim in _METHODS:
         match = re.search(expression, description, re.IGNORECASE)
-        if match and not re.search(r"\b(?:never|not|didn't)\s*$", description[max(0, match.start() - 20):match.start()], re.IGNORECASE):
+        if match and not re.search(r"\b(?:never|not|didn't)\s*$", description[max(0, match.start() - 20) : match.start()], re.IGNORECASE):
             finding = Finding(claim=claim, span=match[0])
             proposals.append(finding)
             titles[finding] = title
@@ -113,7 +131,7 @@ def project_notes(description: str) -> list[dict]:
             "mark": "warn",
             "title": titles[note.finding],
             "body": note.finding.claim,
-            "explain": {"label": f"Project description, line {note.line}", "text": description[note.start:note.end]},
+            "explain": {"label": f"Project description, line {note.line}", "text": description[note.start : note.end]},
         }
         for note in cited
     ]
