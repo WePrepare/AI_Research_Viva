@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-14",
+  "published_at": "2026-12-14T16:57:05.312644+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.17455",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.LG",
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Classifying and Explaining Treatment Access for Children with Visual Disability in India: A Machine Learning and Fairness Auditing Study",
+      "headline": "Classifying and Explaining Treatment Access for Children with Visual Disability in India: A Machine Learning and Fairness Auditing Study",
+      "url": "https://arxiv.org/abs/2612.17455",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "why": "Childhood visual disability is an important public health concern in India because limited access to treatment can affect education, development, and long term opportunities. This study examines whether treatment access is equitable among children with visual disability using individual level data from India's National Sample Survey (NSS) 76th Round (2018), restricted to children aged 18 years and under.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Childhood visual disability is an important public health concern in India because limited access to treatment can affect education, development, and long term opportunities. This study examines whether treatment access is equitable among children with visual disability using individual level data from India's National Sample Survey (NSS) 76th Round (2018), restricted to children aged 18 years and under. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Classifying and Explaining Treatment Access for Children with Visual Disability in India: A Machine Learning and Fairness Auditing Study. Childhood visual disability is an important public health concern in India because limited access to treatment can affect education, development, and long term opportunities. This study examines whether treatment access is equitable among children with visual disability using individual level data from India's National Sample Survey (NSS) 76th Round (2018), restricted to children aged 18 years and under. The study examines treatment receipt, its demographic and disability related predictors, gender differences in model reliability, and barriers among children who did not receive treatment. Among 1,364 children, 89.4 percent received treatment or support and 10.6 percent did not. Congenital disability status and gender were the strongest predictors of treatment receipt. A significant gender wealth interaction (p = 0.0072) showed that household wealth strongly influenced treatment receipt for girls but had little effect for boys, indicating that an additive model may overlook important intersectional effects. The fairness audit identified a 37.1 percentage point difference in recall between girls and boys at the final model with Youdens J optimal threshold (80.0 percent vs. 42.9 percent), although the difference was borderline statistically significant (Fishers exact p value = 0.060), reflecting the small number of untreated children. Among untreated children, barrier type was significantly associated with household wealth (p value = 0.001) and sector (p value = 0.004), but not with gender or congenital status. Overall, the findings suggest that inequity operates through different mechanisms: gender is associated with treatment receipt, while wealth and geography are associated with the type of barrier encountered when treatment is not received.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6576576576576576,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.17797",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "L",
+      "topic": "Indian-language AI",
+      "title": "IIT Patna at \"ICMI 2026 Grand Challenge on Cross-Cultural Misogynistic Meme Detection (CC-MMD)\"",
+      "headline": "IIT Patna at \"ICMI 2026 Grand Challenge on Cross-Cultural Misogynistic Meme Detection (CC-MMD)\"",
+      "url": "https://arxiv.org/abs/2612.17797",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "why": "Misogynistic memes convey harm through the interplay of image and text, and whether a meme is perceived as misogynistic depends on the cultural background of the viewer. The ICMI 2026 CC-MMD Grand Challenge evaluates this setting on Tamil, Malayalam, Chinese, and English memes annotated from Indian, Chinese, and Irish cultural perspectives.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Misogynistic memes convey harm through the interplay of image and text, and whether a meme is perceived as misogynistic depends on the cultural background of the viewer. The ICMI 2026 CC-MMD Grand Challenge evaluates this setting on Tamil, Malayalam, Chinese, and English memes annotated from Indian, Chinese, and Irish cultural perspectives. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "IIT Patna at \"ICMI 2026 Grand Challenge on Cross-Cultural Misogynistic Meme Detection (CC-MMD)\". Misogynistic memes convey harm through the interplay of image and text, and whether a meme is perceived as misogynistic depends on the cultural background of the viewer. The ICMI 2026 CC-MMD Grand Challenge evaluates this setting on Tamil, Malayalam, Chinese, and English memes annotated from Indian, Chinese, and Irish cultural perspectives. Task A evaluates single-culture prediction from one selected perspective, while Task B evaluates cross-cultural prediction of all available perspectives; both are ranked by Macro-F1. The challenge had 70 participating teams, of which 29 submitted 60 valid runs. IITP_CV ranked 1st on the Chinese-perspective Task A leaderboards for Tamil, Malayalam, and English, 4th of 6 on Chinese (original culture) with 0.886 Macro-F1, and its Task B entry IITP_CV11 ranked 8th of 17 on English with 0.717 Macro-F1. iitpcvgrp17 ranked 1st on the Chinese partition from the Indian perspective in Task A. This paper presents the methods of IITP_CV and iitpcvgrp17. IITP_CV11 and iitpcvgrp17 pair a CLIP image encoder with XLM-RoBERTa and fuse the two modalities with bidirectional cross-modal attention conditioned on a learned culture embedding, while the IITP_CV Task A model combines EfficientNet-B2 and XLM-RoBERTa through cross-attention and gated fusion. IITP_CV11 predicts all perspectives with three jointly trained heads, while iitpcvgrp17 adds R-Drop, weight averaging, and a cross-lingual proxy training set for the Chinese partition. The results show that culture-conditioned multimodal models with multilingual text encoders are effective for culture-aware misogyny detection.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.656441717791411,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.17751",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) Scientific Figures\"",
+      "headline": "IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) Scientific Figures\"",
+      "url": "https://arxiv.org/abs/2612.17751",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "why": "Scientific publications in materials science rely extensively on compound figures composed of diverse sub-figure panels to communicate experimental data. Automated classification of these individual panels into a structured, domain-specific taxonomy is a foundational prerequisite for downstream scholarly document understanding tasks, including structured data extraction, knowledge graph population, and scientific visual question answering.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Scientific publications in materials science rely extensively on compound figures composed of diverse sub-figure panels to communicate experimental data. Automated classification of these individual panels into a structured, domain-specific taxonomy is a foundational prerequisite for downstream scholarly document understanding tasks, including structured data extraction, knowledge graph population, and scientific visual question answering. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) Scientific Figures\". Scientific publications in materials science rely extensively on compound figures composed of diverse sub-figure panels to communicate experimental data. Automated classification of these individual panels into a structured, domain-specific taxonomy is a foundational prerequisite for downstream scholarly document understanding tasks, including structured data extraction, knowledge graph population, and scientific visual question answering. This paper presents a unified comparative study of three vision-language methodologies for Task 1 (Classification) of the Sci-ImageMiner Competition at ICDAR 2026, focusing on Atomic Layer Deposition and Etching (ALD/E) literature. We investigate two distinct paradigms: a discriminative framework that fuses visual embeddings with figure-caption text embeddings via a learnable gating mechanism;and two generative conditional text generation frameworksthat adapt the VLMs. Within the generative paradigm, we compare a streamlined, purely visual taxonomy-prompting approach against a diagnostic-driven approach that takes panel-level caption text in the prompt. On the official evaluation test set, the discriminative framework achieves a micro F1 score of 0.72 the caption-guided generative framework achieves a micro F1 score of 0.73, and the taxonomy-prompted generative framework achieves a micro F1 score of 0.77.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6213592233009708,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.18252",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "DartMoQP: A Unified Framework for Mixed-Precision Quantization and Pruning of Mixture-of-Experts Models",
+      "headline": "DartMoQP: A Unified Framework for Mixed-Precision Quantization and Pruning of Mixture-of-Experts Models",
+      "url": "https://arxiv.org/abs/2612.18252",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "why": "The massive parameter count of Mixture-of-Experts (MoE) models makes compression essential, yet existing methods either treat quantization and pruning as disjoint objectives or unify them through weight-space surrogates that break down under rotation and vector quantization, causing catastrophic. At ultra-low bit widths, which units to prune and how many bits the remaining units receive are one allocation question, not two.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "The massive parameter count of Mixture-of-Experts (MoE) models makes compression essential, yet existing methods either treat quantization and pruning as disjoint objectives or unify them through weight-space surrogates that break down under rotation and vector quantization, causing catastrophic. At ultra-low bit widths, which units to prune and how many bits the remaining units receive are one allocation question, not two. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "DartMoQP: A Unified Framework for Mixed-Precision Quantization and Pruning of Mixture-of-Experts Models. The massive parameter count of Mixture-of-Experts (MoE) models makes compression essential, yet existing methods either treat quantization and pruning as disjoint objectives or unify them through weight-space surrogates that break down under rotation and vector quantization, causing catastrophic accuracy degradation. At ultra-low bit widths, which units to prune and how many bits the remaining units receive are one allocation question, not two. Pruning has no independent identity because its cost is a reconstruction error like any other: the error of replacing a unit's weights with zero. We propose DartMoQP, a unified mixed-precision quantization and structured pruning framework at micro-expert granularity: 0-bit enters the candidate set as a regular bitwidth priced in the same proxy-loss space as quantization, and an exact dynamic program allocates the bit budget across micro-experts. The 0-bit price can be measured directly by zeroing or extrapolated from an approximation of the quantization loss; the framework is robust to this choice. Further designs include quantizer-matched sensitivity metrics; as a side benefit, mixed-precision allocation reduces seed-induced PPL variation under TurboQuant's random rotation. Evaluated on five MoE models across 0.5-3 bpw (raw weight bits), DartMoQP achieves state-of-the-art performance; at 1 bpw, average downstream task scores rise from 0.30+ to 0.50+ on multiple models. Code is available at https://github.com/zzningxp/DartMoQ",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.7011494252873562,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:a0beaac744c1",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Introducing GPT‑6.3 Astra",
+      "headline": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-11T19:00:00+00:00",
+      "why": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Introducing GPT‑6.3 Astra. We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.7073170731707317,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    }
+  ],
+  "reading_minutes": 3,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1361
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1587
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 1377
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 968
+    },
+    {
+      "label": "Picked for today",
+      "count": 5
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:e7d93eb0202b",
+      "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:1f8e1fd86fa0",
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:4ce359c16313",
+      "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e10e49d05efc",
+      "title": "HashiCorp HCP Terraform is still down after the weekend",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:64ce207dcb95",
+      "title": "Algorithmic Wage Experiments Destabilize Nursing",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2f9b8050dd9d",
+      "title": "Advent of NT4",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8d930c901fd0",
+      "title": "Service Degradation on Microsoft 365",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a482e3502e61",
+      "title": "GPUI Kit 1.0",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cbcbf5576f1b",
+      "title": "Radio ga ga replaces screens with analog dials and e-ink display for AI audio",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bd9a9f45b0e3",
+      "title": "If Lisp and C made a super-baby",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7ca84078edc6",
+      "title": "DeepSeek v4.1 Flash 1214 after an hour of use",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:913b53917beb",
+      "title": "Microsoft says \"Windows runs on WinUI\" and shows off Apple's apps",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e0d6f135380c",
+      "title": "AI Wealth Is Transforming Philanthropy",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:31b4a02f7a22",
+      "title": "Recalculating How We Use WebAssembly",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a0812c896b4a",
+      "title": "Rails-formal: TLA+ models of concurrent designs in Ruby on Rails",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
