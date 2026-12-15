@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-16",
+  "published_at": "2026-12-15T21:17:01.963023+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.22396",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "headline": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "url": "https://arxiv.org/abs/2612.22396",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "why": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely \\textbf{HiDream-O1-Video} and \\textbf{HiDream-A1}, as complementary paths toward this objective.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely \\textbf{HiDream-O1-Video} and \\textbf{HiDream-A1}, as complementary paths toward this objective. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds. Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely \\textbf{HiDream-O1-Video} and \\textbf{HiDream-A1}, as complementary paths toward this objective. HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text--video--audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards. It supports content-adaptive 5--20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds. A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity. We specifically construct a new \\textbf{API World Bench} to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5240957019060464,
+        "novelty": 0.6271186440677966,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.22942",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "headline": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "url": "https://arxiv.org/abs/2612.22942",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "why": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these motion latents at task-relevant points to predict a complete sequence of robot poses.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these motion latents at task-relevant points to predict a complete sequence of robot poses. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy. We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these motion latents at task-relevant points to predict a complete sequence of robot poses and gripper commands. Trained only on synthetic data, TAM transfers zero-shot to real-world tasks with occlusion, distractors, and pouring, outperforming a video-generation pipeline and a simulation-trained VLM-based policy. With ten demonstrations, it learns new tasks and adapts to layouts where all baselines fail. Keeping dense track supervision during action learning improves both forecasting accuracy and task success.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5360166714750833,
+        "novelty": 0.5771428571428572,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.21487",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "K",
+      "topic": "Research method",
+      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "headline": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "url": "https://arxiv.org/abs/2612.21487",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "why": "Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Thanks for Failing: Better Test-Time Search from Wrong Attempts. Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning. For rollout generation, TTS methods often comprise two primitives: independent sampling from a shared context, and sequential sampling conditioned on previous attempts. Recent work finds that independent sampling often outperforms sequential sampling, yet we observe that these two primitives have competing strengths. Independent sampling explores more diverse solutions, but cannot leverage prior failures. Sequential revision depends on prior failures, but becomes less diverse and is often trapped by failed reasoning. We systematically study four methods to combine the predictions of independent and sequential sampling strategies. We propose Failure Logit Extrapolation (FLEx), a simple, training-free, contrastive decoding algorithm that extrapolates the difference between token-level logits generated independently and sequentially. Across six math, coding, and instruction-following benchmarks, and eight models ranging from 4B to 235B parameters, FLEx improves solve@8 over independent sampling by 3.3pp and 11.5pp over sequential sampling on average. On the four mathematics benchmarks, it also increases answer diversity, measured by the fraction of unique answers, by 5.9pp; on problems that all three methods fail to solve, this diversity advantage grows to 7.3pp. Its gains consistently increase as more failed attempts are retained in its context and as more sampling budget is provided. Finally, FLEx directly benefits post-training pipelines. When used for rejection sampling, FLEx-collected trajectories result in higher downstream accuracy than independently sampled trajectories. Project page: https://zwcolin.github.io/flex/",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.473640911341094,
+        "novelty": 0.6190476190476191,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.19797",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "B",
+      "topic": "Architectures",
+      "title": "SIGMA: Self-supervised Isotropic-Gaussian-regularized Mamba Architecture for Spectral-Spatial Hyperspectral Image Classification with Adaptive Gated Fusion",
+      "headline": "SIGMA: Self-supervised Isotropic-Gaussian-regularized Mamba Architecture for Spectral-Spatial Hyperspectral Image Classification with Adaptive Gated Fusion",
+      "url": "https://arxiv.org/abs/2612.19797",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "why": "Hyperspectral image classification (HSIC) is limited by the scarcity and cost of pixel-level labels, despite the high dimensionality and spectral redundancy of the data. Yet recent CNN-based, transformer-based, and Mamba-based advances remain predominantly supervised.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Hyperspectral image classification (HSIC) is limited by the scarcity and cost of pixel-level labels, despite the high dimensionality and spectral redundancy of the data. Yet recent CNN-based, transformer-based, and Mamba-based advances remain predominantly supervised. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "SIGMA: Self-supervised Isotropic-Gaussian-regularized Mamba Architecture for Spectral-Spatial Hyperspectral Image Classification with Adaptive Gated Fusion. Hyperspectral image classification (HSIC) is limited by the scarcity and cost of pixel-level labels, despite the high dimensionality and spectral redundancy of the data. Yet recent CNN-based, transformer-based, and Mamba-based advances remain predominantly supervised. We introduce SIGMA, a self-supervised dual-branch spectral-spatial Mamba encoder that decouples spatial and spectral tokenization and hierarchically fuses both streams using learnable gates within each encoder block and at final fusion. SIGMA is pretrained end-to-end using LeJEPA, with SIGReg regularizing embeddings toward a standard isotropic Gaussian through random-projection characteristic-function matching. This avoids reliance on teacher networks, stop-gradient asymmetries, or negative-pair mining for collapse prevention and uses a single interpretable trade-off coefficient, $\\lambda$. An online MLP probe, trained on stop-gradient embeddings, monitors classification quality during pretraining without updating the encoder. Under an identical stratified 30\\%/70\\% train-test protocol, we compare SIGMA with five supervised baselines: SVM, HybridSN, FactoFormer, S$^2$Mamba, and STNet, spanning classical, CNN, transformer, and Mamba approaches. SIGMA achieves the highest overall accuracy on Indian Pines (98.26\\%, versus 97.95\\% for the strongest supervised baseline) and remains within 1.2 percentage points of the best baseline on Salinas and Pavia University, where all methods exceed 95\\% OA. We also ablate the number of joint Mamba blocks and the SIGReg-invariance trade-off $\\lambda$ on Indian Pines. These results demonstrate the competitiveness of self-supervised, SIGReg-regularized pretraining for HSIC, particularly where labeled training data are limited.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6903765690376569,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:6276ecf02783",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "headline": "AI use is accelerating. So is the gap between companies",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-15T06:00:00+00:00",
+      "why": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "AI use is accelerating. So is the gap between companies.. Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6507936507936508,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:263a017c80a5",
+      "rank": 6,
+      "kind": "release",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "headline": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "url": "https://microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists",
+      "publisher": "Microsoft Research",
+      "code_available": false,
+      "published_at": "2026-12-14T17:01:03+00:00",
+      "why": "The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the existing approaches tested.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the existing approaches tested. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Small model edits can remove AI refusal behavior, but a training-based defense persists. The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the existing approaches tested. The results point to AI safeguards that can remain resilient even when refusal fails. The post Small model edits can remove AI refusal behavior, but a training-based defense persists appeared first on Microsoft Research .",
+      "_features": {
+        "authority": 0.85,
+        "community": 0.0,
+        "novelty": 0.7058823529411764,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Microsoft Research"
+    },
+    {
+      "item_id": "u:ef287b396fa4",
+      "rank": 7,
+      "kind": "industry",
+      "category": null,
+      "domain": "K",
+      "topic": "Research method",
+      "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "headline": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better",
+      "publisher": "NVIDIA",
+      "code_available": false,
+      "published_at": "2026-12-14T17:00:57+00:00",
+      "why": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots […].",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots […]. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "What Should Companies Invest in When AI Models Keep Getting Better?. Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots […]",
+      "_features": {
+        "authority": 0.7,
+        "community": 0.0,
+        "novelty": 0.625668449197861,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "NVIDIA"
+    },
+    {
+      "item_id": "u:5f4e45db5303",
+      "rank": 8,
+      "kind": "open_source",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "v2.21.0",
+      "headline": "v2.21.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-14T20:12:18+00:00",
+      "why": "Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude. In the SDK libraries, for beta callers: the errors and details types for plugin_name_taken, registration_pending, scan_failed, scan_pending, skill_name_taken and unsupported_charset lose their Beta prefix and move out of the beta namespace.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude. In the SDK libraries, for beta callers: the errors and details types for plugin_name_taken, registration_pending, scan_failed, scan_pending, skill_name_taken and unsupported_charset lose their Beta prefix and move out of the beta namespace. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "v2.21.0. Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude Meetings to the product filter of the usage and cost reports api: add named resource IDs such as session_id to webhook event data and deprecate data.id api: add read-only repositories to Claude Tag Bundles api: add support for plugins and plugin marketplaces outside beta The beta plugins methods and commands no longer send the ce-plugins-2026-09-01 beta header, which the API no longer needs. In the SDK libraries, for beta callers: the errors and details types for plugin_name_taken, registration_pending, scan_failed, scan_pending, skill_name_taken and unsupported_charset lose their Beta prefix and move out of the beta namespace. Plugin types that were nested under each use are now shared named types. An installation setting's target no longer has an organization_member variant. Names for the gitlab marketplace source and the cli component type now follow each language's spelling of GitLab and CLI. content_scan.reason is now an enum, and its values change from kebab-case to snake_case: credential-exposure becomes credential_exposure. Code that compares the old strings stops matching, with no error. In the SDK libraries and the CLI, the beta method and command that write a plugin's installation setting are renamed from set to update, the name they have outside beta. Names with the word sha now follow each language's spelling of SHA: commit_sha and last_sync_read_sha on plugin marketplaces, and sha on the beta Managed Agents commit checkout. api: add telemetry_destination_id to the telemetry destination delete response and deprecate id api: add the mcp_server_name_invalid error code api: filter the API key list by type and principal, list Admin API keys, and add key_type api: read, update and delete Admin API keys api: report automatic approvals of spend-limit increases client: add the refusal category to OpenTelemetry spans types: accept a plain map for a custom tool's input schema Bug Fixes api: accept null traces when creating telemetry destinations api: document the storage_quota_exceeded error on Skills uploads aws: fall back to the AWS profile's region in AnthropicAWS and AnthropicBedrockMantle With no aws_region argument and no AWS_REGION or AWS_DEFAULT_REGION variable, AnthropicAWS , AnthropicBedrockMantle and their async clients now use the region of the AWS profile ( aws_profile , AWS_PROFILE or the default profile), as AnthropicBedrock already does. They used to raise No AWS region was provided , and still do when the profile has no region or doesn't exist. The lookup needs boto3 . A client that needs no region, such as one with an API key and its own base_url , doesn't read the profile. bedrock: convert streams to SSE on clients that have middleware files: stop modifying the headers passed in a file tuple parsing: accept cache_control , container , inference_geo , user_profile_id and workspace_id in messages.parse() parsing: accept a JSON schema whose type is a list of types transform_schema() , and so messages.parse() and output_format , raised AssertionError on a schema such as {\"type\": [\"string\", \"null\"]} . The list is now sent as written, and the schema's other keywords are handled as they are for each type in the list. A type name the SDK doesn't know is also sent as written, for the API to reject, where it used to raise AssertionError . tools: say which arguments are invalid when a function tool rejects its input When Claude calls a beta_tool or beta_async_tool function with input that doesn't fit the function's signature, the error now names each argument and what is wrong with it, for example Invalid arguments for function get_weather: location: Missing required argument; units: Input should be 'c' or 'f' . The tool runner sends that text to Claude in the is_error tool result, so Claude can correct the call. It used to read only Invalid arguments for function get_weather . Pydantic's copy of the rejected input is left out. Performance Improvements threads: spend less time checking system and tools on each turn An object that reports dict as its class without being one, such as a wrapping or lazy proxy, is now compared as a mapping, so an equal one passed on a later turn continues the thread instead of being refused. Chores api: deprecate three delivery_health fields on telemetry destinations docs: clarify when thinking deltas include estimated_tokens docs: note deprecated fields in doc comments and help text internal: change how the dev container sets TLS for Node.js internal: keep sq out of the dev container internal: read boolean client options from the environment in one way internal: rename tracing internals internal: say which files of the Bedrock client are generated internal: tidy imports and layout of generated code internal: use newer TLS settings in the dev container Documentation tools: correct the examples in the abstract memory tools' docstrings",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.19999999999999996,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:c89a305ded37",
+      "rank": 9,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "headline": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-15T18:01:30+00:00",
+      "why": "Lyria 4: Evolving music generation into co-production.",
+      "ask": "What would you want to know before you relied on this?",
+      "say": "I read the title, Lyria 4: Evolving music generation into co-production, and I would want the details before I said more.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Lyria 4: Evolving music generation into co-production.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6379310344827587,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    }
+  ],
+  "reading_minutes": 5,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 2929
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1598
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 18
+    },
+    {
+      "label": "From the last three days",
+      "count": 2981
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 2140
+    },
+    {
+      "label": "Picked for today",
+      "count": 9
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:f5e94a339d7a",
+      "title": "Researcher releases iOS zero-day after no response from Apple",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7049e2b368d2",
+      "title": "Principles of Loop Engineering",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:687dd7f3b688",
+      "title": "OpenPilot 1.0",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ee80c8b267d0",
+      "title": "Go Contributions in the LLM Era",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:97e2baf4b8a6",
+      "title": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fb3a44555b3f",
+      "title": "ZRuby: A Ruby Implementation in Zig",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:453b492768ee",
+      "title": "Polish Diacritics: How To?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e00d58b743aa",
+      "title": "Owl Attacks Persist Outside Boston, Despite Capture of Top Suspect",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c469347ed234",
+      "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cb6abc3bd12f",
+      "title": "ChatGPT: Chat, Work and Codex now share usage limits",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9a048984816e",
+      "title": "Fibmalloc, the new fastest general-purpose memory allocator",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a94d4a0b38ae",
+      "title": "This Weight Does Not Spark Joy",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b6d78612078b",
+      "title": "Sprites 2",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c287a3135498",
+      "title": "Beal's Conjecture has been solved by OpenAI [pdf]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7270c7dcba70",
+      "title": "SoundSource 6.3 and New macOS Permissions",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "arxiv:2612.19018",
+      "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
