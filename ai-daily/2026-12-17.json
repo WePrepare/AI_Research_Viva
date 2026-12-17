@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-17",
+  "published_at": "2026-12-17T08:06:41.470145+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.25958",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+      "headline": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+      "url": "https://arxiv.org/abs/2612.25958",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "why": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation. We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models. PixVerse Omni-One, our multimodal architecture, runs on the OmniCore computational engine. For spatiotemporal contexts exceeding one million tokens, Flow-Adaptive Sparse Attention controls which tokens exchange information, while Pix-MoE selects experts for each visual token. A dual-branch design preserves local detail and global coherence at up to 99% video attention sparsity. Progressive multimodal training improves compositional control, perceptual fidelity, and preference alignment. A co-designed inference stack integrates hardware-native sparse kernels, statistically calibrated NVFP4 expert execution, and overlapped sequence parallelism, reducing serving compute cost by approximately 60% relative to the full-precision baseline while maintaining audiovisual quality. PixVerse-Omni supports up to 40 shots with sub-second temporal control and accepts up to 30 images, 5 video clips, and 5 audio clips as references. These controls combine detailed instruction following, character and product consistency, text rendering, and joint audiovisual generation with multilingual speech for cinematic and commercial creation. On the December 15, 2026 Artificial Analysis leaderboards, PixVerse-Omni, listed as PixVerse V7, ranks first in both text-to-video tracks and in the top two across all four video tracks. We introduce V-Pitfalls to evaluate physical plausibility and causal event progression. PixVerse-Omni ranks first on all six V-Pitfalls dimensions under the three-judge aggregate and achieves the highest overall score in the reported RBench comparison.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5893186067378976,
+        "novelty": 0.6352941176470588,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.23625",
+      "rank": 2,
+      "kind": "paper",
+      "category": null,
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "Finding scientific opportunities for artificial intelligence",
+      "headline": "Finding scientific opportunities for artificial intelligence",
+      "url": "https://arxiv.org/abs/2612.23625",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "why": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Finding scientific opportunities for artificial intelligence. Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. Across 24,349 question records in 24 fields, most research plans prioritized establishing conditions for learning and validation. Among 5,261 records that met our AI readiness criteria and showed limited AI progress, 47.2% showed substantial progress when all scientific methods were considered. Most literature-supported proposals for AI addressed specific scientific subgoals. Task-specific evidence assembled by AI Science Navigator improved ratings of model-generated research plans. Studies of four questions selected from its candidate list yielded measurable performance gains. Our approach makes scientific target selection a systematic, evidence-informed step in AI-driven discovery.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5112200738910161,
+        "novelty": 0.6363636363636364,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.26075",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "headline": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "url": "https://arxiv.org/abs/2612.26075",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "why": "Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation. Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory. We revisit this issue and uncover an intrinsic conflict between past and present: retaining visual history improves long-term recall but interferes with real-time perception. Through systematic analysis, we find that compact clip captions effectively distill past event semantics without diluting attention, while raw recent frames preserve fine-grained visual cues for present perception. Such complementary input representations naturally provide two orthogonal sources of privileged information for self-improvement. To harmonize past and present, we introduce StreamDuo, a complementary on-policy self-distillation framework for streaming video understanding. Specifically, StreamDuo constructs two views of privileged information: a History teacher conditioned on compact semantic captions for explicit past recall, and a Realtime teacher conditioned on recent frames for focused present perception. We then distill their specialized guidance into a unified student via evidence-based routing. Experiments demonstrate that StreamDuo substantially outperforms state-of-the-art recent-frame baselines, streaming memory models, and online video agents on OVO-Bench and StreamingBench.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.46494368645807616,
+        "novelty": 0.6309523809523809,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.26491",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.LG",
+      "domain": "C",
+      "topic": "LLMs",
+      "title": "Hierarchical Encoders Outperform Large Language Models on Speaker and Role Attribution in Court Judgments",
+      "headline": "Hierarchical Encoders Outperform Large Language Models on Speaker and Role Attribution in Court Judgments",
+      "url": "https://arxiv.org/abs/2612.26491",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "why": "Standard chunk-based legal RAG indexes court judgments without separating who is speaking from what legal role each sentence performs. Scoring all 2,581,578 digitized Indian court and tribunal judgments (247.18M sentences across 12 forums) reveals that 55.89% of judicial sentences are not spoken in the deciding court's own voice, consisting instead of counsel submissions (18.63%), quoted precedents (12.87%).",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Standard chunk-based legal RAG indexes court judgments without separating who is speaking from what legal role each sentence performs. Scoring all 2,581,578 digitized Indian court and tribunal judgments (247.18M sentences across 12 forums) reveals that 55.89% of judicial sentences are not spoken in the deciding court's own voice, consisting instead of counsel submissions (18.63%), quoted precedents (12.87%). I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Hierarchical Encoders Outperform Large Language Models on Speaker and Role Attribution in Court Judgments. Standard chunk-based legal RAG indexes court judgments without separating who is speaking from what legal role each sentence performs. Scoring all 2,581,578 digitized Indian court and tribunal judgments (247.18M sentences across 12 forums) reveals that 55.89% of judicial sentences are not spoken in the deciding court's own voice, consisting instead of counsel submissions (18.63%), quoted precedents (12.87%), headers (8.07%), lower-court orders (7.13%), exhibits (6.13%), and statutory extracts (3.05%), while 28.65% reside in long judgments exceeding 250 sentences. We introduce Cassie-Juris-400M, a 395M-parameter hierarchical tagger combining an 8,192-token domain-adapted ModernBERT-large encoder, a 2-layer document Transformer, dual Linear-Chain CRFs (6 Roles, 7 Speakers, 4 Parties) with an asymmetric Argument-to-Court leakage penalty, and a zero-parameter Verbatim-Paraphrase Discourse Guard (VP-Guard). Across a 200-judgment blind multi-forum benchmark (31,993 sentences across 8 court and tribunal categories, $\\kappa = 0.9542$), Cassie-Juris-400M outperforms frontier LLMs on India's empirical 2.58M-case distribution (87.30% Role-6 and 88.15% Core-4 F1 vs. 85.15% and 83.38% for Claude Sonnet 5.5) and on unweighted Core-4 F1 (84.41% vs. 83.28% Claude Sonnet 5.5, 82.33% Gemini 3.5 Flash, and 82.30% Gemini 3.8 Flash), with 0.97% outcome leakage, 60-262x higher throughput (1,916 sentences/s), and under USD 50 total corpus compute.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.616580310880829,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:6b47347d51fb",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Is insurance the answer?",
+      "headline": "Is insurance the answer?",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-14T18:00:00+00:00",
+      "why": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Is insurance the answer?. Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.632183908045977,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:486cd75f8f63",
+      "rank": 6,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "headline": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-16T16:00:35+00:00",
+      "why": "Advancing frontier cyber defense with Gemini Titanium.",
+      "ask": "What would you want to know before you relied on this?",
+      "say": "I read the title, Advancing frontier cyber defense with Gemini Titanium, and I would want the details before I said more.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Advancing frontier cyber defense with Gemini Titanium.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6761904761904762,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    },
+    {
+      "item_id": "u:5f4e45db5303",
+      "rank": 7,
+      "kind": "open_source",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "v2.21.0",
+      "headline": "v2.21.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-14T20:12:18+00:00",
+      "why": "Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude. In the SDK libraries, for beta callers: the errors and details types for plugin_name_taken, registration_pending, scan_failed, scan_pending, skill_name_taken and unsupported_charset lose their Beta prefix and move out of the beta namespace.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude. In the SDK libraries, for beta callers: the errors and details types for plugin_name_taken, registration_pending, scan_failed, scan_pending, skill_name_taken and unsupported_charset lose their Beta prefix and move out of the beta namespace. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "v2.21.0. Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude Meetings to the product filter of the usage and cost reports api: add named resource IDs such as session_id to webhook event data and deprecate data.id api: add read-only repositories to Claude Tag Bundles api: add support for plugins and plugin marketplaces outside beta The beta plugins methods and commands no longer send the ce-plugins-2026-09-01 beta header, which the API no longer needs. In the SDK libraries, for beta callers: the errors and details types for plugin_name_taken, registration_pending, scan_failed, scan_pending, skill_name_taken and unsupported_charset lose their Beta prefix and move out of the beta namespace. Plugin types that were nested under each use are now shared named types. An installation setting's target no longer has an organization_member variant. Names for the gitlab marketplace source and the cli component type now follow each language's spelling of GitLab and CLI. content_scan.reason is now an enum, and its values change from kebab-case to snake_case: credential-exposure becomes credential_exposure. Code that compares the old strings stops matching, with no error. In the SDK libraries and the CLI, the beta method and command that write a plugin's installation setting are renamed from set to update, the name they have outside beta. Names with the word sha now follow each language's spelling of SHA: commit_sha and last_sync_read_sha on plugin marketplaces, and sha on the beta Managed Agents commit checkout. api: add telemetry_destination_id to the telemetry destination delete response and deprecate id api: add the mcp_server_name_invalid error code api: filter the API key list by type and principal, list Admin API keys, and add key_type api: read, update and delete Admin API keys api: report automatic approvals of spend-limit increases client: add the refusal category to OpenTelemetry spans types: accept a plain map for a custom tool's input schema Bug Fixes api: accept null traces when creating telemetry destinations api: document the storage_quota_exceeded error on Skills uploads aws: fall back to the AWS profile's region in AnthropicAWS and AnthropicBedrockMantle With no aws_region argument and no AWS_REGION or AWS_DEFAULT_REGION variable, AnthropicAWS , AnthropicBedrockMantle and their async clients now use the region of the AWS profile ( aws_profile , AWS_PROFILE or the default profile), as AnthropicBedrock already does. They used to raise No AWS region was provided , and still do when the profile has no region or doesn't exist. The lookup needs boto3 . A client that needs no region, such as one with an API key and its own base_url , doesn't read the profile. bedrock: convert streams to SSE on clients that have middleware files: stop modifying the headers passed in a file tuple parsing: accept cache_control , container , inference_geo , user_profile_id and workspace_id in messages.parse() parsing: accept a JSON schema whose type is a list of types transform_schema() , and so messages.parse() and output_format , raised AssertionError on a schema such as {\"type\": [\"string\", \"null\"]} . The list is now sent as written, and the schema's other keywords are handled as they are for each type in the list. A type name the SDK doesn't know is also sent as written, for the API to reject, where it used to raise AssertionError . tools: say which arguments are invalid when a function tool rejects its input When Claude calls a beta_tool or beta_async_tool function with input that doesn't fit the function's signature, the error now names each argument and what is wrong with it, for example Invalid arguments for function get_weather: location: Missing required argument; units: Input should be 'c' or 'f' . The tool runner sends that text to Claude in the is_error tool result, so Claude can correct the call. It used to read only Invalid arguments for function get_weather . Pydantic's copy of the rejected input is left out. Performance Improvements threads: spend less time checking system and tools on each turn An object that reports dict as its class without being one, such as a wrapping or lazy proxy, is now compared as a mapping, so an equal one passed on a later turn continues the thread instead of being refused. Chores api: deprecate three delivery_health fields on telemetry destinations docs: clarify when thinking deltas include estimated_tokens docs: note deprecated fields in doc comments and help text internal: change how the dev container sets TLS for Node.js internal: keep sq out of the dev container internal: read boolean client options from the environment in one way internal: rename tracing internals internal: say which files of the Bedrock client are generated internal: tidy imports and layout of generated code internal: use newer TLS settings in the dev container Documentation tools: correct the examples in the abstract memory tools' docstrings",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:263a017c80a5",
+      "rank": 8,
+      "kind": "release",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "headline": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "url": "https://microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists",
+      "publisher": "Microsoft Research",
+      "code_available": false,
+      "published_at": "2026-12-14T17:01:03+00:00",
+      "why": "The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the existing approaches tested.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the existing approaches tested. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Small model edits can remove AI refusal behavior, but a training-based defense persists. The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the existing approaches tested. The results point to AI safeguards that can remain resilient even when refusal fails. The post Small model edits can remove AI refusal behavior, but a training-based defense persists appeared first on Microsoft Research .",
+      "_features": {
+        "authority": 0.85,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Microsoft Research"
+    },
+    {
+      "item_id": "u:ef287b396fa4",
+      "rank": 9,
+      "kind": "industry",
+      "category": null,
+      "domain": "K",
+      "topic": "Research method",
+      "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "headline": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better",
+      "publisher": "NVIDIA",
+      "code_available": false,
+      "published_at": "2026-12-14T17:00:57+00:00",
+      "why": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots […].",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots […]. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "What Should Companies Invest in When AI Models Keep Getting Better?. Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots […]",
+      "_features": {
+        "authority": 0.7,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "NVIDIA"
+    }
+  ],
+  "reading_minutes": 5,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1427
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1600
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 1492
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1054
+    },
+    {
+      "label": "Picked for today",
+      "count": 9
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:9d4497b24d3e",
+      "title": "The end of Anna's Archive",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5f3d43427512",
+      "title": "Own Your Phone",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:49d14c1f92e5",
+      "title": "Gemini Titanium",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:07fc61cf5d9f",
+      "title": "Opensky – Open-source alternative to OpenAI Skydive",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bc9e82c2ed0c",
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a86a87e2bac1",
+      "title": "AI undermines decades of research on effective problem solving",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c89dfd47ced5",
+      "title": "Micron and Apple expand partnership with American-made memory",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b3f891b7a46d",
+      "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c9db9385ff1f",
+      "title": "Windscribe Is Leaving Canada",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b5bd8a025f35",
+      "title": "Linux privilege escalation on every kernel from v4.20",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0dca4f8a1bee",
+      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:05865f2fd7b5",
+      "title": "Gemini Live 1 and Gemini Live Duplex 1",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7ae2946bb0aa",
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a495c873ee90",
+      "title": "Upcoming Critical PHP Security Release",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:1345cb6fc985",
+      "title": "What's using all my System Data on iOS?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a71bd5054116",
+      "title": "Muse Ember 1.1",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0ec7b7a90b01",
+      "title": "Xorg-Server 26.1.0",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c2d84007833d",
+      "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dcbe77c527a1",
+      "title": "PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
