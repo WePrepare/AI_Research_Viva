@@ -1,36 +1,44 @@
-"""Who is asking, in the platform's dev-header convention.
+"""Who is asking: Platform_Core's identity, in the two or three shapes M09's routes need.
 
-Platform_Core's `ai_core.guard` reads `X-Role` and `X-Candidate-Id` (a dev header
-until a real resolver replaces it) and a student may touch only their own rows.
-This module does the same in the few lines M09 needs, so the backend runs without
-Platform_Core installed. When M09 moves onto Core (spec TODO Day 1), these two
-functions are replaced by `candidate_guard()` and `require_role()`; the routes do
-not change, because they only ever call `student()` and `staff()`.
+`principal_from_headers` is Core's single answer. Behind the shell it believes only the
+signed `X-Identity` the shell adds (`ai_core.signed_identity`, installed at startup from
+`IDENTITY_SECRET`); on a laptop with no secret it still reads `X-Role` and `X-Candidate-Id`.
+The routes only ever call `student()` and `staff()`, so they did not change when M09 moved
+off its own copy of that header convention (Deployment_Analysis FINDINGS B2).
+
+Staff here are Core's `admin` and `reviewer`. There is no `staff` role: the shell never
+issues one, and Core has none.
 """
 
 from __future__ import annotations
 
-from fastapi import Header, HTTPException
+from ai_core.identity import Principal, Role, principal_from_headers
+from fastapi import HTTPException, Request
 
-STAFF_ROLES = {"staff", "admin", "reviewer"}
+STAFF_ROLES = frozenset({Role.admin, Role.reviewer})
 
 
-def student(x_candidate_id: str | None = Header(default=None), x_role: str | None = Header(default=None)) -> str:
-    """The calling student's id. A staff caller must name the student in the path or query instead."""
-    if not x_candidate_id:
+def who(request: Request) -> Principal:
+    """The caller, or 401. Never trusts a header Core did not resolve."""
+    principal = principal_from_headers(dict(request.headers))
+    if principal is None:
         raise HTTPException(401, "Sign in to use this.")
-    if x_role and x_role not in {"student", *STAFF_ROLES}:
-        raise HTTPException(403, "That role cannot use this.")
-    return x_candidate_id
+    return principal
 
 
-def staff(x_role: str | None = Header(default=None), x_candidate_id: str | None = Header(default=None)) -> str:
+def student(request: Request) -> str:
+    """The calling student's id. A staff caller must name the student in the path or query instead."""
+    return who(request).subject
+
+
+def staff(request: Request) -> str:
     """A staff caller; returns who, for the audit trail of a takedown or an approval."""
-    if x_role not in STAFF_ROLES:
-        raise HTTPException(403, "Staff only.")
-    return x_candidate_id or x_role
+    principal = principal_from_headers(dict(request.headers))
+    if principal is None or principal.role not in STAFF_ROLES:
+        raise HTTPException(403, "Staff only.")  # 403 for nobody too: M09's answer before Core
+    return principal.subject
 
 
-def may_act_for(caller_role: str | None, caller_id: str | None, candidate_id: str) -> bool:
+def may_act_for(principal: Principal, candidate_id: str) -> bool:
     """A student acts only for themselves; staff may act for anyone (the erase request, a data subject's right)."""
-    return caller_role in STAFF_ROLES or caller_id == candidate_id
+    return principal.role in STAFF_ROLES or principal.subject == candidate_id

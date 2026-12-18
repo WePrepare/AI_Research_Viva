@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from . import bank, labs, planner, verify, viva
 from .domain import DOMAINS
-from .identity import STAFF_ROLES, may_act_for, staff, student
+from .identity import may_act_for, staff, student, who
 from .router_daily import points_for_session
 
 router = APIRouter(prefix="/v1/ai-research", tags=["AI Research Viva"])
@@ -265,16 +265,9 @@ def observations(request: Request, candidate_id: str | None = None):
 
 
 @router.delete("/candidate/{candidate_id}", tags=["rights"])
-def erase_candidate(
-    candidate_id: str,
-    request: Request,
-    x_candidate_id: str | None = Header(default=None),
-    x_role: str | None = Header(default=None),
-):
+def erase_candidate(candidate_id: str, request: Request):
     """Remove everything this student created here: saved points, reading, practices, observations."""
-    if x_candidate_id is None and x_role not in STAFF_ROLES:
-        raise HTTPException(401, "Sign in to use this.")
-    if not may_act_for(x_role, x_candidate_id, candidate_id):
+    if not may_act_for(who(request), candidate_id):
         raise HTTPException(403, "You can only erase your own data.")
     for session_id in _store(request).vivas(candidate_id):
         viva.call(request, "DELETE", f"/ai-vivas/{session_id}")

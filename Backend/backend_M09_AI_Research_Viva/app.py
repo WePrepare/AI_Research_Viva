@@ -15,6 +15,7 @@ import os
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
+from ai_core.signed_identity import install_from_env
 from fastapi import FastAPI
 
 from . import edition_sync, rovix, service
@@ -35,6 +36,10 @@ def create_app(data_dir: Path | None = None, module_json: Path | None = None) ->
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        # With IDENTITY_SECRET set (the shell's), only the shell's signed X-Identity names a person;
+        # X-Role and X-Candidate-Id no longer do (FINDINGS B2). A deployment sets
+        # AI_REQUIRE_SIGNED_IDENTITY=1 so a missing secret stops the boot, here, loudly.
+        install_from_env()
         app.state.store = Store(data / "m09.db")
         app.state.bank = load_bank(data / "bank")
         for file in sorted(editions.glob("*.json")):
