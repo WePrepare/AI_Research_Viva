@@ -169,7 +169,7 @@ def test_the_report_shows_a_verified_result_only_while_the_item_is_approved_and_
     # Approval withdrawn after the session: no verifier result, and the observation goes too.
     app_client.app.state.bank = [f1.model_copy(update={"approved_by": None}), c1]
     assert verified(app_client, room) == []
-    assert app_client.get("/v1/ai-research/observations", headers={"X-Role": "staff", "X-Candidate-Id": "s"}).json() == []
+    assert app_client.get("/v1/ai-research/observations", headers={"X-Role": "admin", "X-Candidate-Id": "s"}).json() == []
 
     # Approved again: it comes back.
     app_client.app.state.bank = [f1, c1]
@@ -184,7 +184,7 @@ def test_the_report_hides_a_verified_result_once_the_item_has_expired(app_client
     # ...and read after it has expired in India (00:30 IST on the 13th is still the 12th in UTC).
     monkeypatch.setattr(bank, "utc_now", lambda: datetime(2026, 12, 12, 19, 0, tzinfo=UTC))
     assert verified(app_client, room) == []
-    assert app_client.get("/v1/ai-research/observations", headers={"X-Role": "staff", "X-Candidate-Id": "s"}).json() == []
+    assert app_client.get("/v1/ai-research/observations", headers={"X-Role": "admin", "X-Candidate-Id": "s"}).json() == []
 
 
 def test_an_item_edited_after_the_session_is_not_scored_against_its_old_target(app_client):

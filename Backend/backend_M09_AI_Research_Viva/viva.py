@@ -14,7 +14,7 @@ from . import bank, evidence, labs, verify
 
 
 def _identity_headers(request: Request) -> dict[str, str]:
-    return {name: request.headers[name] for name in ("authorization", "x-candidate-id", "x-role") if name in request.headers}
+    return {name: request.headers[name] for name in ("authorization", "x-identity", "x-candidate-id", "x-role") if name in request.headers}
 
 
 def call(request: Request, method: str, path: str, payload: dict | None = None) -> dict:

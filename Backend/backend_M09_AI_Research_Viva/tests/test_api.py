@@ -18,7 +18,7 @@ from .helpers import NOW, varied_pool
 
 STUDENT = {"X-Role": "student", "X-Candidate-Id": "cand-1"}
 OTHER = {"X-Role": "student", "X-Candidate-Id": "cand-2"}
-STAFF = {"X-Role": "staff", "X-Candidate-Id": "staff-1"}
+STAFF = {"X-Role": "admin", "X-Candidate-Id": "staff-1"}
 
 
 @pytest.fixture()
