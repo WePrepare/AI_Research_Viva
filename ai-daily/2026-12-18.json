@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-18",
+  "published_at": "2026-12-18T07:48:53.385017+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.27404",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.RO",
+      "domain": "K",
+      "topic": "Research method",
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "headline": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "url": "https://arxiv.org/abs/2612.27404",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "why": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks. Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. We develop an adaptive human partner that integrates a vision-language model (VLM) with a custom-built state engine to facilitate dynamic collaboration. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, as well as vision-language-action (VLA) models, show that, on average, human-robot teams perform worse than humans working alone in both simulation and the real world. These robot failures do not arise from a single capability bottleneck but rather from the compounding effects of imprecise manipulation, insufficient planning, and high inference latency, which collectively obstruct shared workspaces and require human recovery. Our metrics capture episode completion, team efficiency, human burden, human delayed time, robot contribution, and robot response, providing a comprehensive assessment of collaborative performance.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5933912160640493,
+        "novelty": 0.6322869955156951,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.29072",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.RO",
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "headline": "PEAR-Go: Learning to Use Robots Efficiently",
+      "url": "https://arxiv.org/abs/2612.29072",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "why": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "PEAR-Go: Learning to Use Robots Efficiently. Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5624463742131421,
+        "novelty": 0.6124031007751938,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.29238",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+      "headline": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+      "url": "https://arxiv.org/abs/2612.29238",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "why": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence. World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.6012395763069346,
+        "novelty": 0.5602094240837696,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.13565",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "L",
+      "topic": "Indian-language AI",
+      "title": "W\\\"uNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization",
+      "headline": "W\\\"uNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization",
+      "url": "https://arxiv.org/abs/2612.13565",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "why": "We present our submission to the COILD-INDIC-MT 2026 shared task, which focuses on direct translation across six pairs of Indian languages, facilitating machine translation for under-resourced Indian languages. Specifically, we participate in the unconstrained track, which permits fine-tuning of pretrained models.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "We present our submission to the COILD-INDIC-MT 2026 shared task, which focuses on direct translation across six pairs of Indian languages, facilitating machine translation for under-resourced Indian languages. Specifically, we participate in the unconstrained track, which permits fine-tuning of pretrained models. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "W\\\"uNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization. We present our submission to the COILD-INDIC-MT 2026 shared task, which focuses on direct translation across six pairs of Indian languages, facilitating machine translation for under-resourced Indian languages. Specifically, we participate in the unconstrained track, which permits fine-tuning of pretrained models. Within this setting, we evaluate open-source decoder-only large language models (LLMs) using zero-shot and few-shot prompting, as well as LoRA-based fine-tuning approaches. Our submitted systems are based on Sarvam-30B and Gemma-3-12B, fine-tuned jointly across 12 translation directions using native scripts. Our team, W\\\"uNLP, secured first place in the unconstrained track, achieving the best performance across all 12 translation directions. The code for our experiments is publicly available at https://github.com/formallinguist/Icon_2026.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6125,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:3234257a61f6",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "The judgement bubble",
+      "headline": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-15T18:00:00+00:00",
+      "why": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "The judgement bubble. Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.7222222222222222,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:baf7193e75c1",
+      "rank": 6,
+      "kind": "industry",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "headline": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+      "publisher": "NVIDIA",
+      "code_available": false,
+      "published_at": "2026-12-17T17:00:35+00:00",
+      "why": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents. Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through […]",
+      "_features": {
+        "authority": 0.7,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "NVIDIA"
+    },
+    {
+      "item_id": "u:00eba729b167",
+      "rank": 7,
+      "kind": "open_source",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "v2.22.0",
+      "headline": "v2.22.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-16T16:42:17+00:00",
+      "why": "Features api: add IAM user and root user caller types for Amazon Bedrock api: add plugin IDs to organization plugin analytics api: add support for telemetry destinations outside beta api: remove deprecated fields from beta telemetry destinations The. Read last_error , last_error_at and last_success_at under delivery_health.traces instead of directly under delivery_health .",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Features api: add IAM user and root user caller types for Amazon Bedrock api: add plugin IDs to organization plugin analytics api: add support for telemetry destinations outside beta api: remove deprecated fields from beta telemetry destinations The. Read last_error , last_error_at and last_success_at under delivery_health.traces instead of directly under delivery_health . I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "v2.22.0. Features api: add IAM user and root user caller types for Amazon Bedrock api: add plugin IDs to organization plugin analytics api: add support for telemetry destinations outside beta api: remove deprecated fields from beta telemetry destinations The beta telemetry destinations resource no longer sends a beta value by default and has the same fields as the generally available API. Read last_error , last_error_at and last_success_at under delivery_health.traces instead of directly under delivery_health . The API's response to a delete has telemetry_destination_id instead of id . bedrock: support token counting on the Bedrock client Bug Fixes client: correct the token usage reported for server-side and streamed fallbacks, including on OpenTelemetry spans client: count a fallback during a stream as a resend on OpenTelemetry spans client: trim the API key and keep it out of header errors An API key or auth token that starts or ends with a line break, or ends in a space, now works. For one with a line break inside, the traceback of the APIConnectionError no longer contains the key. Chores docs: clarify when Compliance Access Keys are accepted docs: describe plugin retry codes, scan findings and rate limits docs: name flat fees as a case where the Analytics API model field is null docs: update field descriptions for Amazon Bedrock docs: use us-east-1 in the External Storage region examples internal: generate the platform clients internal: keep a blank credential header when trimming internal: load the platform clients' modules in lib with the package internal: set up the dev container's TLS before its features internal: stop two random failures of the session tool runner property tests internal: update code owners internal: use newer TLS settings for Python in the dev container Documentation api: clarify compaction block descriptions",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.19999999999999996,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    }
+  ],
+  "reading_minutes": 4,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1668
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1502
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 1731
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1204
+    },
+    {
+      "label": "Picked for today",
+      "count": 7
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:73d138c7e0a2",
+      "title": "Internet Friends",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5f3d43427512",
+      "title": "Own Your Phone",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:45a93c46fa75",
+      "title": "Bill C-22's passage is a generational mistake",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ec20de4376ee",
+      "title": "Mistral 5 Nano and Flash",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:883d468a9108",
+      "title": "Goodbye Electron: Native desktop and web on Rune",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:247363c2e219",
+      "title": "Unshredding the Epstein Files",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:98485e87b11c",
+      "title": "Claude Conjectures",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fc4e8e19a6cb",
+      "title": "Google Search now forcing login after 30 results",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ea1cc6005f36",
+      "title": "1Password autofill leaked name, email and partial card numbers",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b2038f33b676",
+      "title": "Keycloak authentication bypass/account takeover vulnerability",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0c408eb57745",
+      "title": "UK House of Lords to be scrapped in Burnham's 10-year plan",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2956c199b1d8",
+      "title": "Magnolia, a free post-quantum CA operated in Europe",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:19e7f1c48a3a",
+      "title": "Gmail \"Send as\" for third-party accounts is staying",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:867f4f31e36a",
+      "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:29fb05998b75",
+      "title": "Evolving a Coding Font for Astigmatism",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:33c883f1b4af",
+      "title": "The Hacker News community in your city",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b2935d86292c",
+      "title": "Go 1.28 Release Candidate is released",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d8bbd0a9f934",
+      "title": "BX3D Engine for NES",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c55bd63f68de",
+      "title": "Mojo v1.3.0",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
