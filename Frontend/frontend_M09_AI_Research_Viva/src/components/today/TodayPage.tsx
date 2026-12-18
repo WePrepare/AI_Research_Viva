@@ -33,6 +33,7 @@ export function TodayPage() {
 
   if (edition.isPending) return <Loading label="Loading today's ten" />;
   if (edition.isError) return <Failed what="Today in AI can't be loaded." onRetry={() => edition.refetch()} />;
+  if (!edition.data) return <Notice>The first AI briefing has not been published yet. Check back later.</Notice>;
   return <EditionView edition={edition.data} asked={date} />;
 }
 
