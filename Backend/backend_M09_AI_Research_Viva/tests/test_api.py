@@ -272,6 +272,8 @@ def test_labs_plan_standing_and_the_honest_refusal_to_start_a_room(client):
     assert st["first"] is True and all(r["band"] == "untested" for r in st["rows"])
     r = client.post("/v1/ai-research/sessions", json={"candidate_id": "cand-1"}, headers=STUDENT)
     assert r.status_code == 409 and "reviewed questions" in r.json()["detail"]
+    assert "none are approved yet" in r.json()["detail"]
+    assert "work now" not in r.json()["detail"]
     assert client.get("/v1/ai-research/items/x", headers=STUDENT).status_code == 403
 
 

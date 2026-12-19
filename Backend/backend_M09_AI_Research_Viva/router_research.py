@@ -83,7 +83,7 @@ def start_session(body: SessionStart, request: Request, candidate: str = Depends
     if not items:
         raise HTTPException(
             409,
-            "The viva needs reviewed questions, and none are approved yet. Today in AI and Talk about it work now.",
+            "The viva needs reviewed questions, and none are approved yet. Check back after review.",
         )
     plan = planner.plan(body.lab_id, body.minutes, has_project=bool(body.project_description))
     if plan is None:

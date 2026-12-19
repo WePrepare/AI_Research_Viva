@@ -16,10 +16,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { Icon } from "@ai/core";
+import { ApiError, Icon } from "@ai/core";
 
 import { useEdition, useLabs, useLiveSessions, usePlan, useStanding, useStartViva } from "../../api";
 import { countWord } from "../../lib/format";
+import { vivaConflictMessage } from "../../lib/vivaConflict";
 import { paths } from "../../lib/paths";
 import {
   Chip,
@@ -190,7 +191,9 @@ function Home({ labs }: { labs: Lab[] }) {
           </div>
           {start.isError && (
             <p role="alert" className="mt-3 text-[14px] text-reported">
-              The viva couldn't be started. Practice may be unavailable right now; try again in a minute.
+              {start.error instanceof ApiError && start.error.status === 409
+                ? vivaConflictMessage(start.error.detail)
+                : "The viva couldn't be started. Try again later."}
             </p>
           )}
         </div>
