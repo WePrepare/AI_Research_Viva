@@ -11,7 +11,7 @@
     "dev:fixtures": "npm run dev:fixtures --workspace @ai/m09-ai-research-viva",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "tsc --noEmit -p frontend_M09_AI_Research_Viva/tsconfig.json",
-    "test": "npm run typecheck",
+    "test": "npm run typecheck && node --experimental-strip-types --test tests/vivaConflict.test.mjs",
     "test:smoke": "python tests/smoke.py"
   },
   "dependencies": {

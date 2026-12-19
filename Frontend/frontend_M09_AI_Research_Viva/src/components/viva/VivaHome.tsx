@@ -20,6 +20,7 @@ import { ApiError, Icon } from "@ai/core";
 
 import { useEdition, useLabs, useLiveSessions, usePlan, useStanding, useStartViva } from "../../api";
 import { countWord } from "../../lib/format";
+import { vivaConflictMessage } from "../../lib/vivaConflict";
 import { paths } from "../../lib/paths";
 import {
   Chip,
@@ -191,9 +192,7 @@ function Home({ labs }: { labs: Lab[] }) {
           {start.isError && (
             <p role="alert" className="mt-3 text-[14px] text-reported">
               {start.error instanceof ApiError && start.error.status === 409
-                ? /approved|reviewed questions/i.test(start.error.detail)
-                  ? "This viva needs approved questions for each round. Check back after the questions have been reviewed."
-                  : "This session has changed. Refresh the page before starting again."
+                ? vivaConflictMessage(start.error.detail)
                 : "The viva couldn't be started. Try again later."}
             </p>
           )}
