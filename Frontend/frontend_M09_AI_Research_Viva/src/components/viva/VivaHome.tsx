@@ -16,7 +16,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { Icon } from "@ai/core";
+import { ApiError, Icon } from "@ai/core";
 
 import { useEdition, useLabs, useLiveSessions, usePlan, useStanding, useStartViva } from "../../api";
 import { countWord } from "../../lib/format";
@@ -190,7 +190,11 @@ function Home({ labs }: { labs: Lab[] }) {
           </div>
           {start.isError && (
             <p role="alert" className="mt-3 text-[14px] text-reported">
-              The viva couldn't be started. Practice may be unavailable right now; try again in a minute.
+              {start.error instanceof ApiError && start.error.status === 409
+                ? /approved|reviewed questions/i.test(start.error.detail)
+                  ? "This viva needs approved questions for each round. Check back after the questions have been reviewed."
+                  : "This session has changed. Refresh the page before starting again."
+                : "The viva couldn't be started. Try again later."}
             </p>
           )}
         </div>
