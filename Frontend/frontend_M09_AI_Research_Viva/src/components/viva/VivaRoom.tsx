@@ -40,7 +40,7 @@ export function VivaRoom() {
 
   if (room.isPending) {
     return (
-      <div className="fixed inset-0 grid place-items-center bg-canvas">
+      <div className="fixed inset-x-0 bottom-0 top-[var(--shell-room-top,0px)] grid place-items-center bg-canvas">
         <p role="status" className="text-sm text-ink-faint">
           Opening the room…
         </p>
@@ -49,7 +49,7 @@ export function VivaRoom() {
   }
   if (room.isError) {
     return (
-      <div className="fixed inset-0 grid place-items-center bg-canvas px-6">
+      <div className="fixed inset-x-0 bottom-0 top-[var(--shell-room-top,0px)] grid place-items-center bg-canvas px-6">
         <div className="max-w-[34rem] text-center">
           <p className="text-[17px] text-ink">This viva can't be opened.</p>
           <p className="mt-2 text-[14px] text-ink-soft">It may have been someone else's, or the service isn't answering.</p>
@@ -168,7 +168,7 @@ function Room({ state }: { state: RoomState }) {
   );
 
   return (
-    <div className="fixed inset-0 z-30 flex flex-col bg-canvas">
+    <div className="fixed inset-x-0 bottom-0 top-[var(--shell-room-top,0px)] z-30 flex flex-col bg-canvas">
       {/* ── RoomBar ── */}
       <header className="flex h-14 flex-none items-center gap-3.5 border-b border-line bg-surface px-7">
         <div className="flex items-center gap-2.5 text-[14.5px]">
