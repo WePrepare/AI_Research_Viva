@@ -40,6 +40,13 @@ def first_card(c):
 # ── The edition, archive and search (FR-9.11) ────────────────────────────────
 
 
+def test_today_can_report_no_edition_without_an_http_error(tmp_path):
+    with TestClient(create_app(data_dir=tmp_path)) as c:
+        assert c.get("/v1/ai-daily/today").status_code == 404
+        result = c.get("/v1/ai-daily/today?allow_empty=true")
+        assert result.status_code == 200 and result.json() is None
+
+
 def test_today_serves_ranked_cards_without_internals(client):
     body = client.get("/v1/ai-daily/today").json()
     assert 0 < len(body["cards"]) <= 10 and body["is_latest"] is True and body["previous"] is None

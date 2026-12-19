@@ -358,7 +358,7 @@ export function Failed({ what, onRetry }: { what: string; onRetry?: () => void }
         {what}
       </p>
       <p className="mt-1.5 text-[14px] text-ink-soft">
-        The AI research service isn't answering. Start it on port 8109, or run <code className="font-mono text-[13.5px]">npm run dev:fixtures</code> to see the screens with sample data.
+        The AI research service isn't answering. Wait a moment and try again.
       </p>
       {onRetry && (
         <TextButton className="mt-3" onClick={onRetry}>

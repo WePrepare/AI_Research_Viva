@@ -25,9 +25,9 @@ def _store(request: Request):
 
 
 @router.get("/today")
-def today(request: Request):
+def today(request: Request, allow_empty: bool = False):
     edition = service.today_edition(_store(request))
-    if edition is None:
+    if edition is None and not allow_empty:
         raise HTTPException(404, "There is no edition yet.")
     return edition
 

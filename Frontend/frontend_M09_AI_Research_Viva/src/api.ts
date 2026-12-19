@@ -53,7 +53,7 @@ export const keys = {
 export function useEdition(date: string | null) {
   return useQuery({
     queryKey: keys.edition(date),
-    queryFn: () => api.get<Edition>(date ? `${DAILY}/editions/${date}` : `${DAILY}/today`),
+    queryFn: () => api.get<Edition | null>(date ? `${DAILY}/editions/${date}` : `${DAILY}/today?allow_empty=true`),
     refetchInterval: date === null ? 60_000 : false,
     refetchOnWindowFocus: date === null,
   });
