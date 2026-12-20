@@ -49,6 +49,17 @@ def get_plan(lab_id: str = "general", minutes: int = 30, has_project: bool = Tru
     return result
 
 
+@router.get("/questions")
+def questions_ready(request: Request):
+    """How many reviewed questions the viva may ask today (AC-9.2: only approved ones).
+
+    The home page reads it before the student picks a lab, so a server whose
+    bank is not reviewed yet says so up front, not after planning a session
+    (e2e 2026-12-20, finding 33). A count, never the questions.
+    """
+    return {"approved": len(bank.active(request.app.state.bank, _today()))}
+
+
 @router.get("/standing")
 def standing(_candidate: str = Depends(student)):
     """Where the student stands per domain. That is M04's answer, and M04 is not wired,

@@ -284,6 +284,28 @@ def test_labs_plan_standing_and_the_honest_refusal_to_start_a_room(client):
     assert client.get("/v1/ai-research/items/x", headers=STUDENT).status_code == 403
 
 
+def test_the_home_page_can_tell_before_planning_that_no_question_is_approved(client):
+    from ..bank import AIItem
+
+    assert client.get("/v1/ai-research/questions", headers=STUDENT).json() == {"approved": 0}
+    item = AIItem.model_validate(
+        {
+            "id": "q1",
+            "domain": "A",
+            "concept_id": "c",
+            "kind": "explain",
+            "stem": "Why?",
+            "round": "F",
+            "key_points": [{"text": "Because"}],
+            "band": "core",
+            "teach_on_fail": "Because.",
+            "sources": [{"title": "Notes"}],
+        }
+    )
+    client.app.state.bank = [item, item.model_copy(update={"id": "q2", "approved_by": "reviewer-1"})]
+    assert client.get("/v1/ai-research/questions", headers=STUDENT).json() == {"approved": 1}
+
+
 def test_verify_route_checks_numbers_and_expressions(client):
     est = {"kind": "estimate", "answer": "131072 bytes", "value": 128, "unit": "KiB", "tolerance": "exact", "formula": "f"}
     assert client.post("/v1/ai-research/verify", json=est, headers=STUDENT).json()["ok"] is True

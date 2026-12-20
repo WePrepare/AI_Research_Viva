@@ -39,6 +39,7 @@ Under `dev:fixtures` every page carries a "Sample data" line, so a screenshot ca
 | `GET /v1/ai-daily/talk/{id}/feedback` | **addition** | `TalkFeedback`: checks, the compare, the one fix, counts |
 | `GET /v1/ai-research/labs` | §10 | `Lab[]` (`few_sources`, `featured`) |
 | `GET /v1/ai-research/plan?lab_id=&minutes=` | **addition** | `SessionPlan`: the rounds shown before starting |
+| `GET /v1/ai-research/questions` | **addition** | `{approved}`: how many reviewed questions the viva may ask today; 0 shows "isn't open yet" before planning |
 | `GET /v1/ai-research/standing` | **addition** | `Standing`: "Where you stand", from M04 |
 | `GET /v1/ai-research/sessions?status=live` | **addition** | `LiveSessionSummary[]`: "Continue · 12 min left" |
 | `POST /v1/ai-research/sessions` | §10 | `{ id }` |
