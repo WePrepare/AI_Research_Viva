@@ -290,9 +290,16 @@ def test_the_home_page_can_tell_before_planning_that_no_question_is_approved(cli
     assert client.get("/v1/ai-research/questions", headers=STUDENT).json() == {"approved": 0}
     item = AIItem.model_validate(
         {
-            "id": "q1", "domain": "A", "concept_id": "c", "kind": "explain", "stem": "Why?",
-            "round": "F", "key_points": [{"text": "Because"}], "band": "core",
-            "teach_on_fail": "Because.", "sources": [{"title": "Notes"}],
+            "id": "q1",
+            "domain": "A",
+            "concept_id": "c",
+            "kind": "explain",
+            "stem": "Why?",
+            "round": "F",
+            "key_points": [{"text": "Because"}],
+            "band": "core",
+            "teach_on_fail": "Because.",
+            "sources": [{"title": "Notes"}],
         }
     )
     client.app.state.bank = [item, item.model_copy(update={"id": "q2", "approved_by": "reviewer-1"})]
