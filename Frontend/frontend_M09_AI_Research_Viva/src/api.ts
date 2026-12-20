@@ -41,6 +41,7 @@ export const keys = {
   feedback: (id: string) => ["m09", "feedback", id] as const,
   labs: ["m09", "labs"] as const,
   plan: (lab: string, minutes: number) => ["m09", "plan", lab, minutes] as const,
+  questions: ["m09", "questions"] as const,
   standing: ["m09", "standing"] as const,
   live: ["m09", "live-sessions"] as const,
   room: (id: string) => ["m09", "room", id] as const,
@@ -178,6 +179,14 @@ export function usePlan(labId: string | null, minutes: number) {
     queryFn: () => api.get<SessionPlan>(`${VIVA}/plan?lab_id=${encodeURIComponent(labId ?? "")}&minutes=${minutes}`),
     enabled: !!labId,
     placeholderData: (previous) => previous,
+  });
+}
+
+/** How many reviewed questions the viva may ask today. Addition: `GET /v1/ai-research/questions`. */
+export function useQuestionsReady() {
+  return useQuery({
+    queryKey: keys.questions,
+    queryFn: () => api.get<{ approved: number }>(`${VIVA}/questions`),
   });
 }
 

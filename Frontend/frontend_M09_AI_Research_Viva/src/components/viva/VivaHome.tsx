@@ -18,7 +18,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { ApiError, Icon } from "@ai/core";
 
-import { useEdition, useLabs, useLiveSessions, usePlan, useStanding, useStartViva } from "../../api";
+import { useEdition, useLabs, useLiveSessions, usePlan, useQuestionsReady, useStanding, useStartViva } from "../../api";
 import { countWord } from "../../lib/format";
 import { vivaConflictMessage } from "../../lib/vivaConflict";
 import { paths } from "../../lib/paths";
@@ -83,6 +83,11 @@ function Home({ labs }: { labs: Lab[] }) {
   const start = useStartViva();
   const live = useLiveSessions();
   const edition = useEdition(null);
+  // A server whose bank is not reviewed yet says so before the student plans
+  // a session, not after (e2e 2026-12-20, finding 33). Unknown counts as open:
+  // the start itself still refuses with the same words.
+  const questions = useQuestionsReady();
+  const closed = questions.data?.approved === 0;
 
   useEffect(() => keep(LAB_KEY, labId), [labId]);
   useEffect(() => keep(MINUTES_KEY, String(minutes)), [minutes]);
@@ -112,6 +117,15 @@ function Home({ labs }: { labs: Lab[] }) {
       />
 
       <WithAside asideTop="pt-7" aside={<HomeAside />}>
+        {closed && (
+          <div role="status" className="mt-7 flex items-start gap-4 border-y border-line py-4">
+            <Icon name="clock" size={18} className="mt-0.5 text-brand" />
+            <p className="min-w-0 flex-1 text-[15px] text-ink">
+              The viva isn't open yet: its questions are still being reviewed.
+              <span className="text-ink-soft"> You can look at the labs and the rounds now; Today in AI works already.</span>
+            </p>
+          </div>
+        )}
         {live.data && live.data.length > 0 && (
           <div className="mt-7 flex items-center gap-4 border-y border-line py-4">
             <Icon name="clock" size={18} className="text-brand" />
@@ -184,10 +198,12 @@ function Home({ labs }: { labs: Lab[] }) {
             </ol>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <Pill variant="main" size="lg" icon="mic" disabled={!plan.data || start.isPending} onClick={begin}>
+            <Pill variant="main" size="lg" icon="mic" disabled={!plan.data || start.isPending || closed} onClick={begin}>
               {start.isPending ? "Starting…" : `Start the viva · ${minutes} min`}
             </Pill>
-            <span className="text-[13.5px] text-ink-faint">Voice or typing · notes after every round</span>
+            <span className="text-[13.5px] text-ink-faint">
+              {closed ? "Opens once its questions are reviewed" : "Voice or typing · notes after every round"}
+            </span>
           </div>
           {start.isError && (
             <p role="alert" className="mt-3 text-[14px] text-reported">
