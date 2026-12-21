@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-21",
+  "published_at": "2026-12-21T03:23:53.612005+00:00",
+  "cards": [
+    {
+      "item_id": "u:7937d54a3be5",
+      "rank": 1,
+      "kind": "release",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "headline": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-18T11:30:00+00:00",
+      "why": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Staying in the loop: Measuring human oversight of agent-mediated AI research. OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6054421768707483,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:e05c5016c966",
+      "rank": 2,
+      "kind": "open_source",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "v2.23.0",
+      "headline": "v2.23.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-18T18:43:12+00:00",
+      "why": "Features api: add Claude Science to the product filter of the usage and cost reports api: add connector file upload and download counts to user analytics api: add each user's tagged request count to the analytics users report. In the beta types, the items of mcp_tool_result content are now text or image blocks, so code that assumes text needs to check each item's type. api: add none to Workspace safeguards_storage for zero data retention api: add.",
+      "ask": "What is the main idea here, and what would make you doubt it?",
+      "say": "Features api: add Claude Science to the product filter of the usage and cost reports api: add connector file upload and download counts to user analytics api: add each user's tagged request count to the analytics users report. In the beta types, the items of mcp_tool_result content are now text or image blocks, so code that assumes text needs to check each item's type. api: add none to Workspace safeguards_storage for zero data retention api: add. I think the interesting part is what this lets people try next, and I would want to see how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "v2.23.0. Features api: add Claude Science to the product filter of the usage and cost reports api: add connector file upload and download counts to user analytics api: add each user's tagged request count to the analytics users report api: add images in MCP tool results Send mcp-client-2026-11-21 in place of earlier MCP beta headers. In the beta types, the items of mcp_tool_result content are now text or image blocks, so code that assumes text needs to check each item's type. api: add none to Workspace safeguards_storage for zero data retention api: add organization_mcp_servers_disabled and organization_media_urls_disabled error codes api: add resource-named ID fields to Claude Tag delete responses and deprecate id api: add the schema_compilation_rate_limit_exceeded error code Bug Fixes api: declare organization_mcp_servers_disabled and organization_media_urls_disabled as 403 errors bedrock: send betas, including those set for the whole client, in the request body client: raise when middleware sets a header to None deps: require truststore 0.10.5 for TLS fixes on macOS and Windows With truststore 0.10.5, threads that share a client do TLS handshakes one at a time. foundry: don't print the token when the token provider returns the wrong type tools: keep the agent toolset's file tools in their directories while symlinks change read , write , edit , glob and grep now refuse a path through an absolute symlink, or with control or text-direction characters. Relative symlinks that stay inside workdir , or inside one of allowed_roots , still work. write and edit replace a file instead of changing it in place, so it then belongs to the process's user, and the files and directories that write creates are private to the user. resolve_path is deprecated. The shell of bash starts with PWD set to workdir , and the environment worker no longer lists memory folders inside workdir in allowed_roots . tools: keep the installation of skills inside the working directory A skill must be a zip archive that unpacks to at most 1 GiB and 10,000 files and directories, and its name must be one file name. The installed files are now readable only by their owner. A skills directory that is an absolute symlink, or leads out of the working directory, is refused. tools: keep the memory tool and the memory sync inside their folders Both now refuse absolute symlinks and names with control or text-direction characters, and the errors of the memory tool for existing files and paths outside /memories have a new text. The memory tool also raises ToolError if its directory cannot be created. Memory files with a backslash in their name now sync. tools: run ripgrep in the grep tool with a time limit and without the process's environment rg is stopped after 60 seconds. It gets only the locale, TZ and TMPDIR from the environment. On Windows, grep always uses its built-in search. tools: run the bash tool's shell through the internal process module A timeout, a cancellation or a close also stops jobs in a process group of their own. The output loses control characters such as \\r , and stdout and stderr are capped at 8 MiB each. Relative entries of PATH and the loader's variables are dropped. A shell that can't start raises AnthropicError . BashSession.exec raises RuntimeError if close is called meanwhile and ValueError for a timeout of 0, less or more than 24 days, and its exit_code is -1 for a shell that a signal ended. A long output is saved in TMPDIR or /tmp . BashSession() takes other arguments, so use BashSession.start() . tools: use the internal file system module in the glob tool and the browser file policy glob no longer enters a symlinked directory that a wildcard matches (name it in the pattern or in path instead), and leaves out absolute symlinks. A pattern that ends in ** lists files too on every Python version. BetaLocalFilePolicy and beta_check_upload_path refuse a path through an absolute symlink, through a symlink from one root into another, or with control or text-direction characters. An upload root must be a directory, and an uploaded file must exist. With strict_roots=False , beta_check_upload_path now also refuses .. and a path that reaches a root through a symlink outside it. BetaLocalFilePolicy raises ToolsetConfigError if download_dir is set and it or an upload root can't be resolved, as in a symlink loop. Chores api: remove deprecated beta header values Delete message-batches-2024-09-24 , prompt-caching-2024-07-31 , pdfs-2024-09-25 , token-counting-2024-11-01 , token-efficient-tools-2025-02-19 , extended-cache-ttl-2025-04-11 , cache-diagnosis-2026-04-07 and ce-user-management-2026-07-13 from your requests. files-api-2025-04-14 and skills-2025-10-02 select the beta response shapes, so pass them as strings until you have followed the Files API and Skills migration guides. docs: clarify sandbox, skill and S3 descriptions on Amazon Bedrock docs: reword the transcripts_storage_required error description internal: add file system and process modules internal: remove unreleased code internal: update the generator's config internal: use newer TLS and SSH settings in the dev container Documentation api: attaching safeguards storage turns retention on with zero data retention improve the documentation of the messages helper methods Refactors credentials: read credential and config files through the internal file system module A profile name may now contain any character that a file name may, such as a leading dot, and a credentials or config file may be a symlink to any place. A credentials or config file is now refused if it belongs to another user who is not root, and so is an active_config that other users can change. A credentials file that cannot be written raises CredentialsError . The errors for a file that cannot be read no longer have an OSError as their cause.",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.19999999999999996,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    }
+  ],
+  "reading_minutes": 1,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 0
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1609
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 18
+    },
+    {
+      "label": "From the last three days",
+      "count": 19
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 4
+    },
+    {
+      "label": "Picked for today",
+      "count": 2
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:293a93e68933",
+      "title": "Block Anthropic traffic from your websites",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a0e914825c36",
+      "title": "I got a live feed of everyone's Gemini chat titles",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a219fa2fe888",
+      "title": "Mistral 5 Architecture Notes",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a93e991505fd",
+      "title": "Goodbye, Anthropic",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dc955f0de454",
+      "title": "3FS: High Performance Distributed Filesystem",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:4bf78a3d9943",
+      "title": "40C3 – Schedule Calendar",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:708d1046f034",
+      "title": "Anthropic's developer backlash has officially broken a GitHub record",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:bc8a75898d9a",
+      "title": "A 17 year old macOS bug",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eac6358bcb59",
+      "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:347baf0a7e17",
+      "title": "Hacks went exponential in 2026 – CVEs hit a 32x pace",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ee019a4af338",
+      "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eeec5d9c8556",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:476b9539a955",
+      "title": "Lode Runner 2099 (now with online vs/coop play)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:1ac4be8efeb7",
+      "title": "Japan's smartphone act at one year: app fees fall, 4% switched browser or search",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ff6305513465",
+      "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
