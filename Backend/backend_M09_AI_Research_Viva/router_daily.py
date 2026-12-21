@@ -242,7 +242,9 @@ def _finish(store, candidate: str, talk_id: str, state: dict) -> None:
     # The first answer is the practice; the follow-up is read with it, because a
     # claim made in the follow-up is still a claim (FR-9.12: claims are checked).
     full = f"{first['text']} {follow['text']}" if len(state["answers"]) > 1 else first["text"]
-    seconds = sum(a["duration_ms"] for a in state["answers"]) / 1000
+    # Only speech has a length in seconds: a typed answer's time is how long the box was open, and
+    # the feedback said "you spoke for 3 seconds" of one (21 Dec live run, #138).
+    seconds = sum(a["duration_ms"] for a in state["answers"] if a["spoken"]) / 1000
     result = talk.evaluate(
         full,
         source,
@@ -260,7 +262,7 @@ def _finish(store, candidate: str, talk_id: str, state: dict) -> None:
         "duration_s": round(seconds),
         "attempt_no": state["attempt_no"],
         "counts_toward": [
-            {"topic": "Talking about current AI", "detail": "ai.current.discussion"},
+            {"topic": "Talking about current AI", "detail": "every card you talk about"},
             {"topic": domain_topic, "detail": "this card's topic"},
         ],
         **result,

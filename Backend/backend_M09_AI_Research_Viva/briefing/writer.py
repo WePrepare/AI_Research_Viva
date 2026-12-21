@@ -40,6 +40,23 @@ def _trim(sentence: str, words: int = 38) -> str:
     return " ".join(tokens[:words]).rstrip(",;:") + "."
 
 
+#: The question an interviewer would put about each kind of item. One sentence
+#: for every card was the same "main idea" question on all ten, and the talk's
+#: follow-up repeated it (21 Dec live run, #44, #137). Keyed on the briefing's
+#: own kinds (`domain.DailyKind`), so a new kind falls back to the paper's.
+ASK_BY_KIND: dict[str, str] = {
+    "paper": "What does it claim, and what evidence would you want before you believed it?",
+    "release": "What can people do with this that they couldn't before, and what would you check first?",
+    "open_source": "What would you use this for, and what would you test before relying on it?",
+    "policy": "Who does this affect, and how would anyone know whether it is working?",
+    "industry": "What problem is this solving, and what could stop it from working?",
+    "india": "Who does this help here, and what would decide whether it reaches them?",
+}
+
+#: About 30 seconds said aloud at ~150 words a minute, with room to breathe.
+SAY_WORDS = 70
+
+
 class ExtractiveWriter:
     """Headline, why, ask and say, all from the source's own words."""
 
@@ -57,8 +74,11 @@ class ExtractiveWriter:
         first = _trim(body[0])
         second = _trim(body[1]) if len(body) > 1 else ""
         why = f"{first} {second}".strip()
-        ask = "What is the main idea here, and what would make you doubt it?"
-        say = f"{first} {second + ' ' if second else ''}I think the interesting part is what this lets people try next, and I would want to see how well it holds up."
+        ask = ASK_BY_KIND.get(cand.kind, ASK_BY_KIND["paper"])
+        # Thirty seconds, not the abstract: two 38-word sentences and a closing line came to ~95
+        # words, read as the abstract pasted in (21 Dec live run, #44).
+        close = "What I'd want to know is how well it holds up."
+        say = f"{_trim(body[0], SAY_WORDS - len(close.split()))} {close}"
         return CardText(headline=cand.title.rstrip("."), why=why, ask=ask, say=say)
 
 
