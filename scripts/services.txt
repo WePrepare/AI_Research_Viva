@@ -18,8 +18,12 @@
 #  Ports come from PORTS.txt: M09 is API 8109, web 5209.
 #
 #  Install the backend into Backend/.venv before launching.
+#  Today in AI: m09-api pulls published editions from GitHub only with
+#  M09_EDITION_READ_TOKEN set (the repo is private). Left unset, it borrows the
+#  signed-in GitHub CLI's token for that run (`gh auth token`), never written to
+#  a file; without the CLI it stays unset and the page waits, as before.
 #==============================================================================
 
 # id      | label   | cwd      | requires                 | command                                                                                    | url                                  | health
-m09-api   | M09 API | Backend  | .venv\Scripts\python.exe | .venv\Scripts\python.exe -m uvicorn backend_M09_AI_Research_Viva.app:app --reload --port 8109 | http://127.0.0.1:8109                | /health
+m09-api   | M09 API | Backend  | .venv\Scripts\python.exe | (if not defined M09_EDITION_READ_TOKEN for /f %t in ('gh auth token 2^>nul') do @set M09_EDITION_READ_TOKEN=%t) & .venv\Scripts\python.exe -m uvicorn backend_M09_AI_Research_Viva.app:app --reload --port 8109 | http://127.0.0.1:8109                | /health
 m09-web   | M09 Web | Frontend | package.json             | (if not exist node_modules call npm install) & npm run dev                        | http://localhost:5209/ai-research/today |
