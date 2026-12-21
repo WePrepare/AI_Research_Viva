@@ -155,7 +155,8 @@ def test_a_talk_runs_from_opening_to_feedback_and_records_an_observation(client)
     fb = client.get(f"/v1/ai-daily/talk/{tid}/feedback", headers=STUDENT).json()
     assert fb["status"] == "done" and fb["answered_follow_up"] and not fb["too_short"]
     assert {c["key"] for c in fb["checks"]} == {"accuracy", "clarity", "view"}
-    assert fb["counts_toward"][0]["detail"] == "ai.current.discussion"
+    # The student reads words; the id stays in the observation (21 Dec live run, #138).
+    assert "." not in fb["counts_toward"][0]["detail"]
     obs = client.get("/v1/ai-research/observations?candidate_id=cand-1", headers=STAFF).json()
     assert obs[0]["concept"] == "ai.current.discussion" and obs[0]["body"]["item_id"] == card["item_id"]
 
@@ -409,3 +410,15 @@ def test_reviewed_viva_report_and_revocation(client, monkeypatch):
     assert client.get(room + "/report", headers=STUDENT).json()["sections"][0]["items"] == []
     assert client.delete("/v1/ai-research/candidate/cand-1", headers=STUDENT).status_code == 200
     assert client.get(room, headers=STUDENT).status_code == 404
+
+
+def test_a_typed_talk_is_not_said_to_have_been_spoken(client):
+    """ "you spoke for 3 seconds" of a typed answer (21 Dec live run, #138)."""
+    card = first_card(client)
+    start = client.post("/v1/ai-daily/talk", json={"item_id": card["item_id"]}, headers=STUDENT)
+    tid = start.json()["id"]
+    client.post(f"/v1/ai-daily/talk/{tid}/answer", json={"text": LONG, "duration_ms": 3000}, headers=STUDENT)
+    client.post(f"/v1/ai-daily/talk/{tid}/answer", json={"text": "Because small samples mislead.", "duration_ms": 2000}, headers=STUDENT)
+    fb = client.get(f"/v1/ai-daily/talk/{tid}/feedback", headers=STUDENT).json()
+    assert fb["duration_s"] == 0, "typed: no length in seconds"
+    assert not fb["too_short"], "a typed answer is judged by its words"

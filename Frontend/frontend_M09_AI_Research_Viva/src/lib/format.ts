@@ -105,3 +105,15 @@ export function practisedWords(n: number): string {
   if (n === 2) return "practised twice";
   return `practised ${n} times`;
 }
+
+/**
+ * The button back to the edition before `date`. "Yesterday" only when it IS the day before: there is
+ * no weekend edition, and on a Monday "Yesterday" opened Friday (21 Dec live run, #45).
+ */
+export function previousLabel(date: string, previous: string, past: boolean): string {
+  const before = new Date(`${date}T00:00:00Z`);
+  before.setUTCDate(before.getUTCDate() - 1);
+  if (before.toISOString().slice(0, 10) === previous) return past ? "Day before" : "Yesterday";
+  const d = new Date(`${previous}T00:00:00Z`);
+  return d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+}

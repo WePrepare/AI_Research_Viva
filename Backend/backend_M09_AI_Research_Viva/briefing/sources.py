@@ -133,6 +133,10 @@ def arxiv_id_of(text: str) -> str | None:
     return match.group(1) if match else None
 
 
+#: "v2.23.0", "1.9.0rc1": a release named by its version and nothing else.
+_BARE_VERSION = re.compile(r"^v?\d+(?:\.\d+)+[\w.+-]*$", re.IGNORECASE)
+
+
 def parse_feed(body: str, source: Source, now: datetime) -> list[Candidate]:
     """RSS 2.0 and Atom, which is what arXiv and the lab blogs publish."""
     root = ET.fromstring(body)
@@ -151,6 +155,10 @@ def parse_feed(body: str, source: Source, now: datetime) -> list[Candidate]:
         title = _clean(fields.get("title"))
         if not title or not link:
             continue
+        if source.kind == "open_source" and _BARE_VERSION.match(title):
+            # A release feed titles an entry by its tag alone: the card read "v2.23.0" and said
+            # nothing of what was released (21 Dec live run, #43).
+            title = f"{source.name} {title}"
         abstract = _clean(fields.get("description") or fields.get("summary") or fields.get("content"))
         # arXiv's RSS prefixes the abstract: "arXiv:2412.01234 Announce Type: new Abstract: ..."
         abstract = re.sub(r"^arXiv:\S+\s+Announce Type:\s*\S+\s+Abstract:\s*", "", abstract)

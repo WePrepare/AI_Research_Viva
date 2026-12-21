@@ -16,7 +16,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { useEdition, useMarkRead, useReads, useTalkingPoints } from "../../api";
-import { KIND_TABS, capitalise, countWord, istToday, longDay } from "../../lib/format";
+import { KIND_TABS, capitalise, countWord, istToday, longDay, previousLabel } from "../../lib/format";
 import { paths } from "../../lib/paths";
 import { Failed, Loading, Notice, PageHead, SampleDataLine, Tabs, WithAside, pillClass } from "../../ui/kit";
 import { Icon } from "@ai/core";
@@ -75,7 +75,9 @@ function EditionView({ edition, asked }: { edition: Edition; asked: string | nul
   const reading = `about ${edition.reading_minutes} minute${edition.reading_minutes === 1 ? "" : "s"} to read`;
   // A past edition has its date as the h1 already.
   let meta = isPast ? capitalise(reading) : `${longDay(edition.date)} · ${reading}`;
-  if (!isPast && !edition.is_latest && !edition.late) meta = `Yesterday's ${n === 10 ? "ten" : countWord(n)}. Today's arrive at 7:00`;
+  if (!isPast && !edition.is_latest && !edition.late) {
+    meta = `${previousLabel(today, edition.date, false)}'s ${n === 10 ? "ten" : countWord(n)}. Today's arrive at 7:00`;
+  }
   if (n < 10 && n > 0) meta += ` · a quiet day: ${countWord(n)} passed the check`;
 
   return (
@@ -95,7 +97,7 @@ function EditionView({ edition, asked }: { edition: Edition; asked: string | nul
             {edition.previous && (
               <Link to={paths.today(edition.previous)} className={pillClass("line", "sm")}>
                 <Icon name="arrowLeft" size={16} />
-                {isPast ? "Day before" : "Yesterday"}
+                {previousLabel(edition.date, edition.previous, isPast)}
               </Link>
             )}
             {isPast && (

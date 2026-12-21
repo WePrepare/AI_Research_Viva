@@ -190,3 +190,22 @@ def test_arxiv_is_asked_no_faster_than_one_request_in_three_seconds():
 
 def test_every_source_has_an_owner_and_a_review_date():
     assert all(s.owner and s.reviewed_on for s in SOURCES)
+
+
+def test_a_release_named_only_by_its_version_says_whose_it_is():
+    """A release feed titles an entry "v2.23.0" and nothing else (21 Dec live run, #43)."""
+    feed = ATOM.replace("Halden Labs releases Halden-30", "v2.23.0")
+    got = parse_feed(feed, Source("sdk", "Halden SDK", "GitHub releases", "https://t.example/r", "feed", "open_source", 0.5, "E1", "2026-12-11"), NOW)
+    assert got[0].title == "Halden SDK v2.23.0"
+    named = parse_feed(ATOM, _src("feed", "open_source"), NOW)
+    assert named[0].title == "Halden Labs releases Halden-30", "a real title is left alone"
+
+
+def test_the_writer_asks_by_kind_and_says_it_in_thirty_seconds():
+    """Every card asked "what is the main idea", and "say it in 30 seconds" was ~95 words of
+    abstract (21 Dec live run, #44)."""
+    long_abstract = " ".join(["The method trains a small model on checkable rewards and"] * 8) + ". It works."
+    paper = ExtractiveWriter()(cand(1, abstract=long_abstract))
+    release = ExtractiveWriter()(cand(2, kind="release"))
+    assert paper.ask != release.ask
+    assert len(paper.say.split()) <= 70
