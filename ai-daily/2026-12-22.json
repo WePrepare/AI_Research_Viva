@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T08:31:59.672415+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.34550",
+      "rank": 1,
+      "kind": "paper",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Ichnia: From General to Medical Deep Research",
+      "headline": "Ichnia: From General to Medical Deep Research",
+      "url": "https://arxiv.org/abs/2612.34550",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "why": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Ichnia: From General to Medical Deep Research. Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations. We introduce Ichnia, a family of 35B-A3B agents for general (Ichnia-base) and medical (Ichnia-med) deep research. To preserve key information across context compression, both agents maintain a structured research state that records candidate answers, supporting and conflicting evidence, and open questions. Each state update is checked against tool outputs to maintain consistency and source traceability. Training combines supervised fine-tuning and reinforcement learning on multi-step research tasks, with trajectories selected for factual accuracy, evidence support, and search quality. Ichnia-med additionally draws on medical literature curated for relevance and timeliness and receives specialized training in medical evidence synthesis. Ichnia-base led agents below 40B parameters across six general benchmarks, scoring 88.1% on BrowseComp and 63.5% on the text-only subset of Humanity's Last Exam with tools. Ichnia-med scored 52.4/100 on MedProbeBench for guideline generation and 20.8/100 on GuideEvo-Bench for guideline revision, leading compact agents and outperforming two of three larger open-weight models on each benchmark. Analysis of execution traces showed that Ichnia reformulated queries in response to new clues and adjusted the balance between search and reading across tasks. We will open-source Ichnia-base and release a subset of our training data to support further research on medical evidence synthesis and guideline updates, helping connect emerging medical evidence with clinical practice.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5240957019060464,
+        "novelty": 0.5798319327731092,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.34577",
+      "rank": 2,
+      "kind": "paper",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "headline": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "url": "https://arxiv.org/abs/2612.34577",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "why": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans. We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++. For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release. Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4245173792102921,
+        "novelty": 0.6470588235294117,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.34071",
+      "rank": 3,
+      "kind": "paper",
+      "category": null,
+      "domain": "H",
+      "topic": "Vision",
+      "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+      "headline": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+      "url": "https://arxiv.org/abs/2612.34071",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "why": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation. Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a simulation system that combines physical fidelity with photorealistic rendering. A vision-language agent writes code to construct a 3D scene from a visual observation of the real world. A physics engine simulates robot-object interactions, which we render as physical proxy videos using simplified geometry and materials. To make these proxy videos photorealistic, we curate 3,944 paired real and simulated episodes to train and evaluate an autoregressive video diffusion renderer. On the test set of 191 episodes, CoSiT outperforms all four baselines on all six metrics for autoregressive rollouts. In our ablation, including robot-object interactions in the physical proxy improves video prediction fidelity, reducing LPIPS by 10.4% relative to a proxy that shows only robot motion. To test whether experience gained in CoSiT improves real-robot execution, we deploy the same fixed policy on four tasks with and without its simulation trial record. Using the record reduced the total number of action segments by 62.0% and total active execution time by 39.7%.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5416614427925303,
+        "novelty": 0.4970059880239521,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.33569",
+      "rank": 4,
+      "kind": "paper",
+      "category": null,
+      "domain": "K",
+      "topic": "Research method",
+      "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "headline": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "url": "https://arxiv.org/abs/2612.33569",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-20T00:00:00+00:00",
+      "why": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation. Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refines it with feedback from independent critics, and can later edit it into harder variants. Using Embodied Studio, we construct RoboCha-40, a benchmark of 40 tasks at three difficulty levels that tests reasoning and precision as well as dynamic manipulation and heterogeneous multi-robot cooperation, two capabilities seldom found in prior benchmarks. We evaluate 10 configurations from five MLLM families on a public leaderboard, where the strongest succeeds in only 55.0% of episodes overall and 30.0% on cooperation tasks. Together, Embodied Studio and RoboCha-40 provide a benchmark that can grow alongside the policies it evaluates.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.22299858452958235,
+        "novelty": 0.5757575757575757,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:8afb29c53cba",
+      "rank": 5,
+      "kind": "open_source",
+      "category": null,
+      "domain": "D",
+      "topic": "Post-training",
+      "title": "Anthropic Python SDK v2.24.0",
+      "headline": "Anthropic Python SDK v2.24.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-21T19:31:37+00:00",
+      "why": "Features api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) api: add resource-named ID fields to more delete responses and deprecate id api: add support for Academy enrollments api: add the cmek_not_approved error code to.",
+      "ask": "What would you use this for, and what would you test before relying on it?",
+      "say": "Features api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) api: add resource-named ID fields to more delete responses and deprecate id api: add support for Academy enrollments api: add the cmek_not_approved error code to message creation api: remove the endpoint that deletes Admin API keys client: accept webhook_key on the Google Cloud client Chores internal. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Anthropic Python SDK v2.24.0. Features api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) api: add resource-named ID fields to more delete responses and deprecate id api: add support for Academy enrollments api: add the cmek_not_approved error code to message creation api: remove the endpoint that deletes Admin API keys client: accept webhook_key on the Google Cloud client Chores internal: check every resource that the Vertex and Bedrock Mantle clients lack Documentation api: note that adjacent AI research can trigger frontier_llm refusals api: say which credentials can read a compliance review item api: update the frontier_llm refusal category description",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.6444444444444444,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:161319e6b534",
+      "rank": 6,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "headline": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-21T06:00:00+00:00",
+      "why": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "GPT-Ada helps physicists make progress on decades-old problems. In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6695652173913044,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    }
+  ],
+  "reading_minutes": 4,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 0
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1615
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 32
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 14
+    },
+    {
+      "label": "Picked for today",
+      "count": 6
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:93b81fb35a5e",
+      "title": "\"I can't give you that tokenizer\"",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:945597f48594",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:4377390698f3",
+      "title": "Pi Roam",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:27cc86e273ba",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:139e0500aea2",
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:05b5b6349a62",
+      "title": "Kimi K3.2 Flash",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:89df51f99ff6",
+      "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:f30b2c5f055d",
+      "title": "Google Antigravity on Android and iOS",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8afd950883a7",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c20d3e997716",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b2b0f38674dc",
+      "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:67bc54ac341a",
+      "title": "Git 2.98",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ccc439177718",
+      "title": "Apple Container (2025)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d1ffaede8117",
+      "title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5b4a6bc07f51",
+      "title": "macOS Golden Gate 27.3.1 Released",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:433a2deb9b90",
+      "title": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:62b59ab55422",
+      "title": "GNM – Google's new open-source 3D digital human head engine",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c195794ec2eb",
+      "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
