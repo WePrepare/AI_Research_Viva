@@ -1,0 +1,365 @@
+{
+  "date": "2026-12-23",
+  "published_at": "2026-12-23T08:24:16.581824+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.36899",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "headline": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "url": "https://arxiv.org/abs/2612.36899",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "why": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "WorkX: A Privacy-first and Cost-efficient AI Assistant. As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizon tasks often require the complementary capabilities of local and cloud models. We present WorkX, a desktop agent that integrates on-device and cloud inference. At each turn, WorkX selects a model based on reasoning complexity and anticipated tool use. WorkX maintains model-specific working contexts over a shared execution history, enabling incremental context updates across model switches under different token budgets. Building on this shared history, the desktop client provides a unified view of tool calls and generated artifacts, allowing users to steer ongoing tasks in real time. To sustain efficient inference within the computational and thermal limits of consumer devices, WorkX combines mixed-precision quantization, speculative decoding, hierarchical state caching, and adaptive thermal control. We compare hybrid and cloud-only inference across nine simulated multi-turn conversations. Hybrid inference reduces cloud token consumption by 42.61% and estimated API charges by 38.05%, while the mean composite score decreases from 95.53 to 86.44. In separate on-device tests, our optimizations yield decoding speedups of 2.83x on LFM3-1.7B and 3.40x on MiniCPM-V-4.7-35B-A3B over their respective BF16 baselines. These results suggest that local-cloud collaboration can help desktop agents balance task performance and inference efficiency.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.6966394958706764,
+        "novelty": 0.6302521008403361,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.35593",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "headline": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "url": "https://arxiv.org/abs/2612.35593",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "why": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction. Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.6664624811387858,
+        "novelty": 0.5714285714285714,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.35428",
+      "rank": 3,
+      "kind": "paper",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Intellect-4",
+      "headline": "Intellect-4",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "why": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Intellect-4. How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5672485062228365,
+        "novelty": 0.6470588235294117,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.29724",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "C",
+      "topic": "LLMs",
+      "title": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy",
+      "headline": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy",
+      "url": "https://arxiv.org/abs/2612.29724",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "why": "Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes suffer cross-state welfare collisions, invert statutory supersession chains. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes suffer cross-state welfare collisions, invert statutory supersession chains, and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform or shallow-tail. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy. Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes suffer cross-state welfare collisions, invert statutory supersession chains, and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform or shallow-tail thresholds fail under script anisotropy and sibling saturation. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes 3--4), and hybrid $G_{\\mathrm{esc}}$ cascades (Mode 5). From one embedding, Mode 1 probes HNSW indexes over tool exemplars and entity slots, resolves $1{:}N$ splits, $M{:}1$ merges, and $1{:}0$ omissions via two-way disambiguation $\\mathcal{D}(\\mathbf{z}, s_0)$ with reverse precedent chaining, and bounds false dispatch via locally-studentized and deep-quantile conformal calibration. Across 24 languages (Tier-1 Param-2), a 5,640-record national catalog (4,693 myScheme schemes in 37 jurisdictions, 358 BNS sections, 589 Supreme Court judgments), 31 biomedical tools, and 821 live-DB queries on 11 graphs (8.64M elements), we achieve 96.43--100.0% 24-language dispatch in 1.489 ms, 78.47% Hit@1 and 100.0% state validity (118M + graph beating 568M flat by +9.72 pp), 96.67% open-set F1 rescuing 40.82% tail collapse, and 67.76% live-DB accuracy in 23.29 ms (68.33% under 4-graph merging).",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6693548387096775,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:c0efd3bb69fc",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "headline": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-22T12:00:00+00:00",
+      "why": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "OpenAI uses safety cases to decide when to start or pause a training run. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "An update on OpenAI’s approach to safety cases. OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.5555555555555556,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:f3e7113f70ed",
+      "rank": 6,
+      "kind": "release",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Bringing real-time security oversight to AI agents",
+      "headline": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-22T14:02:46+00:00",
+      "why": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "An early assessment of Google DeepMind’s built-in security oversight agent. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Bringing real-time security oversight to AI agents. An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.5357142857142857,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    },
+    {
+      "item_id": "u:984859558f53",
+      "rank": 7,
+      "kind": "open_source",
+      "category": null,
+      "domain": "F",
+      "topic": "Reinforcement learning",
+      "title": "Anthropic Python SDK v2.25.0",
+      "headline": "Anthropic Python SDK v2.25.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-22T18:33:11+00:00",
+      "why": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send. In the beta types, stop_details is now a union, so check its type before reading a refusal's fields. middleware: add BetaAutoResumeMiddleware streaming: handle incomplete blocks and replayed output The content_block of the beta content_block_stop event can now also.",
+      "ask": "What would you use this for, and what would you test before relying on it?",
+      "say": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the server. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Anthropic Python SDK v2.25.0. Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the server works on a request. In the beta types, stop_details is now a union, so check its type before reading a refusal's fields. middleware: add BetaAutoResumeMiddleware streaming: handle incomplete blocks and replayed output The content_block of the beta content_block_stop event can now also be a BetaIncompleteContentBlock , which it is when a block was cut off with resumption enabled. threads: resume a turn from its token Bug Fixes client: always send raw requests from the cloud platform clients client: correct recent regressions in local file handling client: hide the methods that a cloud platform lacks from its client tools: continue a paused turn before a new tool runner sends tool changes or a compaction vertex: send raw requests for /v1/ paths to the right URL Chores docs: describe how analytics reports round date ranges Documentation api: describe who can set Workspace safeguards_storage to none api: say when analytics reports withhold a former member's email address examples: use Claude Opus 5.6 and Sonnet 5.6",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.038461538461538436,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    }
+  ],
+  "reading_minutes": 4,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1694
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1618
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 17
+    },
+    {
+      "label": "From the last three days",
+      "count": 1754
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1234
+    },
+    {
+      "label": "Picked for today",
+      "count": 7
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:5ac4b853eee3",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:4016960f435f",
+      "title": "Starship Caught",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ca51326d986c",
+      "title": "Clint Eastwood has died",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c38f326ed670",
+      "title": "The Blood programming language",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7110e2e5b741",
+      "title": "Verified ZDR",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a1a229d1a96d",
+      "title": "New York governor vetoes threat to the open web",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5bc965fbf3e5",
+      "title": "Google got Gemini back to the frontier",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a6e8715b5822",
+      "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e3459f7714b3",
+      "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bb9f69ed0fd2",
+      "title": "VioletOS: Smartphone operating system built on the seL4 microkernel",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:49092e16c902",
+      "title": "The bitter lesson is still upon us",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b3db24d3d368",
+      "title": "A woman who mapped the moon",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:24d75d9760ce",
+      "title": "Andreessen Horowitz has invested in 'nudify' apps and sex chatbots",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:921f33a44e66",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:6e480cd9ce56",
+      "title": "Tiny Hat Linux – the new distro for old computers",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:81992ab89843",
+      "title": "We're probably looking at the end of running “stable versions”",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c5d2bc958a30",
+      "title": "I love you, William Morris",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
