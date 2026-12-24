@@ -76,10 +76,11 @@ the model's card fails the source check.
 ## Scheduled editions
 
 The `Publish Today in AI` workflow runs daily at 07:30 IST and writes
-`ai-daily/YYYY-MM-DD.json` on the `ai-daily-data` branch. Set
-`M09_EDITION_READ_TOKEN` in the **M09 API process environment** to a GitHub
-credential with Contents read access to `WePrepare/AI_Research_Viva`. M09 checks
-the branch on startup and every five minutes, validates new editions, and keeps
+`ai-daily/YYYY-MM-DD.json` on the `ai-daily-data` branch. The repository is
+public, so M09 needs no credential: it checks the branch on startup and every
+30 minutes. With `M09_EDITION_READ_TOKEN` (Contents read access to
+`WePrepare/AI_Research_Viva`) in its environment it checks every five minutes.
+`M09_EDITION_SYNC=off` turns this off. It validates new editions, and keeps
 serving the last valid edition if GitHub is unavailable. The briefing page and
 Shell Today card refresh the latest edition every minute while open.
 

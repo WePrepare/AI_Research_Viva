@@ -53,7 +53,8 @@ def create_app(data_dir: Path | None = None, module_json: Path | None = None) ->
                 log.warning("edition %s not loaded: %s", file.name, "; ".join(problems[:3]))
         token = os.environ.get("M09_EDITION_READ_TOKEN", "").strip()
         workers = []
-        if token:
+        # On by default: with no token set, Today in AI stayed empty on the live site (24 Dec trial check).
+        if os.environ.get("M09_EDITION_SYNC", "on").strip().lower() not in ("off", "0", "false"):
             workers.append(asyncio.create_task(edition_sync.watch(app.state.store, token)))
         rovix_url = os.environ.get("M21_BASE_URL")
         secret = os.environ.get("SERVICE_SECRET")

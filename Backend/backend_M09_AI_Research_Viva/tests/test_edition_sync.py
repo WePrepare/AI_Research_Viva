@@ -10,10 +10,15 @@ import httpx
 import pytest
 
 from ..briefing.pipeline import build_edition
-from ..edition_sync import sync_once
+from ..edition_sync import request_headers, sync_once
 from ..service import today_edition
 from ..store import Store
 from .helpers import NOW, varied_pool
+
+
+def test_a_public_read_sends_no_authorization():
+    assert "Authorization" not in request_headers("")
+    assert request_headers("abc")["Authorization"] == "Bearer abc"
 
 
 def test_imports_new_editions_and_keeps_last_good_edition():

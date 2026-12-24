@@ -15,6 +15,8 @@ from .store import Store
 
 API_ROOT = "https://api.github.com/repos/WePrepare/AI_Research_Viva/git"
 POLL_SECONDS = 300
+# Without a token GitHub allows 60 requests an hour per address, shared with whatever else runs on the server.
+PUBLIC_POLL_SECONDS = 1800
 _EDITION_PATH = re.compile(r"ai-daily/(\d{4}-\d{2}-\d{2})\.json")
 _BLOB_SHA = re.compile(r"[0-9a-f]{40}")
 log = logging.getLogger(__name__)
@@ -62,13 +64,21 @@ async def sync_once(store: Store, client: httpx.AsyncClient, etag: str | None = 
     return response.headers.get("etag")
 
 
-async def watch(store: Store, token: str) -> None:
+def request_headers(token: str) -> dict[str, str]:
+    """The repository is public, so a token is optional; a blank one must not be sent (GitHub answers 401)."""
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+async def watch(store: Store, token: str = "") -> None:
     """Start immediately and preserve the last good editions on upstream errors."""
     etag = None
-    async with httpx.AsyncClient(headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, timeout=15) as client:
+    async with httpx.AsyncClient(headers=request_headers(token), timeout=15) as client:
         while True:
             try:
                 etag = await sync_once(store, client, etag)
             except (httpx.HTTPError, ValueError) as exc:
                 log.warning("Today in AI sync will retry: %s", exc)
-            await asyncio.sleep(POLL_SECONDS)
+            await asyncio.sleep(POLL_SECONDS if token else PUBLIC_POLL_SECONDS)
