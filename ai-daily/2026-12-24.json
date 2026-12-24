@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-24",
+  "published_at": "2026-12-24T08:22:33.021724+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.39625",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "headline": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T05:00:00+00:00",
+      "why": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence. As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.6227193661558071,
+        "novelty": 0.589041095890411,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.36271",
+      "rank": 2,
+      "kind": "paper",
+      "category": null,
+      "domain": "H",
+      "topic": "Vision",
+      "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+      "headline": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+      "url": "https://arxiv.org/abs/2612.36271",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "why": "Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. Here, the kernel alone determines how LR features are aggregated, making it a key component in universal feature upsampling.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss. Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. Here, the kernel alone determines how LR features are aggregated, making it a key component in universal feature upsampling. However, existing methods supervise the kernel only by proxy through an output-level reconstruction. This leaves room for shortcuts such as RGB appearance or spatial proximity. In constrast, we find that a desirable kernel that aggregates LR features by semantic coherence is already available: a kernel directly built from the HR-LR feature affinity. We refer to this as the oracle kernel and show that, oracle kernels already outperform recent state-of-the-art learned feature upsamplers, even without any training. Inspired by this, we propose Reconstruction without Reconstruction loss (RwR), which directly supervises the predicted kernel with oracle kernels. As a result, RwR learns kernels that transfers across VFMs, significantly outperforming prior universal upsamplers; and also favor semantically coherent regions rather than low-level shortcuts.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5360166714750833,
+        "novelty": 0.5609756097560976,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.38455",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+      "headline": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+      "url": "https://arxiv.org/abs/2612.38455",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T05:00:00+00:00",
+      "why": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS. Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify minor cross-view depth errors into double surfaces, floaters, and out-of-memory failures, whereas dense self-attention in latent NVS suffers quadratic slowdown and attention dilution. Existing compression strategies either rely on fixed anchor budgets and clean camera poses or rebuild target-aware merge trees for each query camera, limiting adaptability to varying scene coverage and pose noise while preventing reusable global 3DGS construction. To address these limitations, we present ZPressor++, a pose-free and query-agnostic view compression framework applicable to both explicit 3DGS and latent NVS. Operating solely on encoded visual features, ZPressor++ constructs a multi-scale spherical RBF similarity matrix and determines the required anchor count from its exponential spectral entropy. Using the same kernel, it selects anchors via deterministic maximum coverage and links each anchor to a bounded overlapping neighborhood of visually similar support views. Cross-view features are then fused with log-affinity attention bias through compression-ratio-conditioned AdaLN-Zero blocks and a zero-initialized residual gate. Across six explicit 3DGS and latent NVS backbones on DL3DV-10K, RealEstate10K, and zero-shot ACID up to 120 input views, a single checkpoint per backbone eliminates memory exhaustion and adapts anchor capacity automatically without retuning. It also substantially accelerates dense latent NVS rendering while consistently improving reconstruction fidelity. Video results, code, and pretrained checkpoints are available at https://lhmd.top/zpressorpp/.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.46494368645807616,
+        "novelty": 0.6484848484848484,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2607.03740",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "Triple-Phase Multimodal Knowledge Aggregation for Bacterial and Fungal Keratitis Classification: Performance and Geographic Confounding",
+      "headline": "Triple-Phase Multimodal Knowledge Aggregation for Bacterial and Fungal Keratitis Classification: Performance and Geographic Confounding",
+      "url": "https://arxiv.org/abs/2607.03740",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T05:00:00+00:00",
+      "why": "Purpose: To characterize and mitigate geographic performance disparities in bacterial-versus-fungal keratitis classification across populations with opposing organism prevalences, and to evaluate triple-phase multimodal knowledge aggregation (TPMKA). Design: Retrospective multicenter study of 1,645 patients (1,172 India, 1 hospital; 473 US, 4 hospitals) contributing 17,158 blue-light, sclerotic-scatter, and white-light slit-lamp photographs.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Purpose: To characterize and mitigate geographic performance disparities in bacterial-versus-fungal keratitis classification across populations with opposing organism prevalences, and to evaluate triple-phase multimodal knowledge aggregation (TPMKA). What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Triple-Phase Multimodal Knowledge Aggregation for Bacterial and Fungal Keratitis Classification: Performance and Geographic Confounding. Purpose: To characterize and mitigate geographic performance disparities in bacterial-versus-fungal keratitis classification across populations with opposing organism prevalences, and to evaluate triple-phase multimodal knowledge aggregation (TPMKA). Design: Retrospective multicenter study of 1,645 patients (1,172 India, 1 hospital; 473 US, 4 hospitals) contributing 17,158 blue-light, sclerotic-scatter, and white-light slit-lamp photographs. Methods: TPMKA combined cross-modality contrastive pretraining, modality-specific fine-tuning with 7 clinical variables, and missing-modality-tolerant MLP feature fusion. TPMKA and 5 comparators (ResNet-50, DenseNet-121, SwinV2-T, adapted DeepIK, PVT_v2_b1) shared 5 stratified patient-disjoint outer folds with inner validation. Geographic disparities were evaluated using within-country metrics and a country-only reference, and mitigated with resampling, Group DRO, and their combination. Ablations and lab-positive subgroup analyses (n=961) were included. Results: TPMKA's overall AUROC (89.42%; SD 1.58%) masked lower within-country AUROC (82.40% India; 66.73% US) and poor minority-class F1 (50.34% Indian bacterial; 37.32% US fungal). A country-only reference achieved 81.88% accuracy and 78.18% AUROC overall despite 50.00% within-country AUROC. TPMKA achieved the highest overall macro-F1 (83.47%; SD 1.42%) and accuracy (84.80%; SD 1.27%), exceeding PVT_v2_b1 by +1.65 pp (95% CI, 0.16 to 3.16) and +0.97 pp (-0.36 to 2.31). Mitigation partially raised minority F1 (45.91% US fungal, Group DRO; 53.18% Indian bacterial, combined; overall macro-F1, 82.64% to 82.98%). Conclusions: Pooled multicountry metrics concealed under-recognition of locally uncommon organisms, underscoring the need for within-population reporting and external validation. Code: https://github.com/yqwang01/TPMKA",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6076923076923078,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:11af01232ac1",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "A Sonnet for Another Machine",
+      "headline": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "why": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "A Sonnet for Another Machine. OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.5777777777777777,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    },
+    {
+      "item_id": "u:984859558f53",
+      "rank": 6,
+      "kind": "open_source",
+      "category": null,
+      "domain": "F",
+      "topic": "Reinforcement learning",
+      "title": "Anthropic Python SDK v2.25.0",
+      "headline": "Anthropic Python SDK v2.25.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-22T18:33:11+00:00",
+      "why": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send. In the beta types, stop_details is now a union, so check its type before reading a refusal's fields. middleware: add BetaAutoResumeMiddleware streaming: handle incomplete blocks and replayed output The content_block of the beta content_block_stop event can now also.",
+      "ask": "What would you use this for, and what would you test before relying on it?",
+      "say": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the server. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Anthropic Python SDK v2.25.0. Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the server works on a request. In the beta types, stop_details is now a union, so check its type before reading a refusal's fields. middleware: add BetaAutoResumeMiddleware streaming: handle incomplete blocks and replayed output The content_block of the beta content_block_stop event can now also be a BetaIncompleteContentBlock , which it is when a block was cut off with resumption enabled. threads: resume a turn from its token Bug Fixes client: always send raw requests from the cloud platform clients client: correct recent regressions in local file handling client: hide the methods that a cloud platform lacks from its client tools: continue a paused turn before a new tool runner sends tool changes or a compaction vertex: send raw requests for /v1/ paths to the right URL Chores docs: describe how analytics reports round date ranges Documentation api: describe who can set Workspace safeguards_storage to none api: say when analytics reports withhold a former member's email address examples: use Claude Opus 5.6 and Sonnet 5.6",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:f3e7113f70ed",
+      "rank": 7,
+      "kind": "release",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Bringing real-time security oversight to AI agents",
+      "headline": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-22T14:02:46+00:00",
+      "why": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "An early assessment of Google DeepMind’s built-in security oversight agent. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Bringing real-time security oversight to AI agents. An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    }
+  ],
+  "reading_minutes": 4,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1607
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 1666
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1151
+    },
+    {
+      "label": "Picked for today",
+      "count": 7
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:0157219599a9",
+      "title": "Shellvetica",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e5f811cdf98a",
+      "title": "We are entering the software singularity",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8190fc6149ec",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2dddb68f8580",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7857054aa29a",
+      "title": "A sonnet for another machine",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:56452d72f11b",
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:6c91f7592eaf",
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c6aedf67deb0",
+      "title": "Paged Out Issue #10 [pdf]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b54de68aeb69",
+      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d2821c789fc9",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d4358d66df50",
+      "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e2f4c2f7ddb3",
+      "title": "What happened to SkyMall's IP addresses?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3ac06279d1ef",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3d6b7570d320",
+      "title": "The PalmPilot was a software wonderland–no app store required",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0caaf9054e5e",
+      "title": "Exercise does not cause atrial fibrillation in men, new research suggests",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cdd6bdd70462",
+      "title": "The Tragedy of WebRTC",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ca1f60f2fe74",
+      "title": "Integer Factorization Reduces to Finding Nash Equilibrium",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ac82966bed0d",
+      "title": "Did OpenAI just ban Codex from composing music through code?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eff1e3cd2885",
+      "title": "Ono-Sendai Model 7",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
