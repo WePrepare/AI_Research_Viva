@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-26",
+  "published_at": "2026-12-25T23:58:13.367172+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.41291",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "headline": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "url": "https://arxiv.org/abs/2612.41291",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-25T05:00:00+00:00",
+      "why": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Coding agents can now turn natural language descriptions into playable 3D games. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements. Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.737535466155793,
+        "novelty": 0.6209150326797386,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.41443",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "E",
+      "topic": "Generative models",
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "headline": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-25T05:00:00+00:00",
+      "why": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "PixRenderer: VAE-Free Streaming Generative Reference Rendering. Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5177866785393516,
+        "novelty": 0.552,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.39608",
+      "rank": 3,
+      "kind": "paper",
+      "category": null,
+      "domain": "C",
+      "topic": "LLMs",
+      "title": "Polyphase Looped Language Models",
+      "headline": "Polyphase Looped Language Models",
+      "url": "https://arxiv.org/abs/2612.39608",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "why": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Polyphase Looped Language Models. A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state that its loop has reached with a sinusoidal embedding of a phase, and computes K states in this neighborhood side by side in one forward pass. It predicts with the average of their next-token distributions and is trained on the negative log-likelihood of this average. From 140M to 1.3B parameters, polyphase models reach a lower validation loss and a higher LAMBADA accuracy and CORE than the looped language model Parcae with the same parameters and training tokens, and their training remains stable without any of the techniques that prior looped language models rely on. A model that decodes one state under the same training is comparable to Parcae. Polyphase models also reach the final loss of Parcae with fewer training tokens and generate tokens faster. Directly after pretraining, they score higher than Parcae on ARC, HellaSwag, PIQA and BBH at every size. After the same post-training on math problems, they solve more problems of GSM8K and MATH-500 at 370M parameters and above.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4245173792102921,
+        "novelty": 0.6333333333333333,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.41394",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "Every Sign Counts: Human-in-the-Loop Mining for Sign Spotting in News Videos",
+      "headline": "Every Sign Counts: Human-in-the-Loop Mining for Sign Spotting in News Videos",
+      "url": "https://arxiv.org/abs/2612.41394",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-25T05:00:00+00:00",
+      "why": "Progress in sign language translation has been driven by large corpora of subtitled continuous signing, most prominently for British Sign Language (BSL), where sign-spotting has further turned subtitles into sign-level annotations. Such co-articulated annotations, needed to train large-vocabulary sign recognition and shown to improve translation, do not exist for Indian Sign Language (ISL).",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Progress in sign language translation has been driven by large corpora of subtitled continuous signing, most prominently for British Sign Language (BSL), where sign-spotting has further turned subtitles into sign-level annotations. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Every Sign Counts: Human-in-the-Loop Mining for Sign Spotting in News Videos. Progress in sign language translation has been driven by large corpora of subtitled continuous signing, most prominently for British Sign Language (BSL), where sign-spotting has further turned subtitles into sign-level annotations. Such co-articulated annotations, needed to train large-vocabulary sign recognition and shown to improve translation, do not exist for Indian Sign Language (ISL). We build the first, mining a subtitled news channel over several rounds. In each round, a backbone, initially pretrained on BSL, proposes candidate exemplars of every sign in a sign bank from subtitle cues, by similarity to its dictionary clip. An annotator verifies them, accepted ones join the sign's reference set, and the backbone is finetuned on them for the next round. This works as (i) the BSL backbone bootstraps the loop without any ISL training, and (ii) in-domain exemplars improve proposals. We collect ISL-5K, 33.5K verified exemplars over 5.5K signs, and release two benchmarks. ISL-Spot provides the first dense sign-level annotations of ISL, for sign-spotting, isolated recognition of co-articulated signs, continuous recognition, and gloss-to-English translation. ISL-Live is a set of isolated signs recorded in the wild. On ISL-Spot, adding the collected exemplars as references improves sign-spotting by +9.4 pp. We provide baselines and release data to stimulate future research. Project page: https://vrroom.github.io/everysigncounts/",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.5900621118012422,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:47c8b3394061",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Animating worlds",
+      "headline": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "why": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "A deeper preview of how artists can use AI to create and refine fully editable animations. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Animating worlds. A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6119402985074627,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    }
+  ],
+  "reading_minutes": 3,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1453
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1520
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 18
+    },
+    {
+      "label": "From the last three days",
+      "count": 1505
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1032
+    },
+    {
+      "label": "Picked for today",
+      "count": 5
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:ed76c0b96ecd",
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:eb119aff021b",
+      "title": "Freenet 1.0",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ff7027e9247b",
+      "title": "The Grug Brained Developer (2022)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c61199643eed",
+      "title": "Found a backdoor on my NixOS laptop",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b6e88a239882",
+      "title": "Inference Cooperative",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:df397f7f5b0a",
+      "title": "Jev 1.16",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:62eea42033cc",
+      "title": "Ladybird 2026.52.0 (alpha); password manager improvements, among others",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9d43953e1118",
+      "title": "Challenging projects every programmer should try (2019)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cdae5f3da266",
+      "title": "C-Portify: USB-B to USB-C conversion kit",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2b362ec4f711",
+      "title": "Hy4.1 Flash",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9eeccbcb000b",
+      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e06f5204c3ed",
+      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:1a5be9077a24",
+      "title": "A proposal for a new KDE design system",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:361828ce9fee",
+      "title": "Post-Millennium Problem 1",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:441f6bbde9c8",
+      "title": "I Built a Ruby Compiler",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b4d02b51c327",
+      "title": "Show HN: Rejigged - New Designs from Technic sets you already own",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bed53c0ca9ce",
+      "title": "/visualize (open-source skill to visualize anything)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dee40b7f206d",
+      "title": "End of an Era",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
