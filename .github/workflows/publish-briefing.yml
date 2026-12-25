@@ -2,7 +2,14 @@ name: Publish Today in AI
 
 on:
   schedule:
-    - cron: '0 2 * * *'
+    # Meant for the morning in India. GitHub starts scheduled runs late: the single 02:00 UTC
+    # (07:30 IST) run began at about 08:20 UTC every day, so the edition came at 14:00 IST.
+    # So it is asked for several times, early; the first run publishes and the rest find the
+    # day's file and stop. All of these are after midnight in India, so the day is the same.
+    - cron: '13 20 * * *'
+    - cron: '43 21 * * *'
+    - cron: '13 23 * * *'
+    - cron: '13 2 * * *'
   workflow_dispatch:
 
 permissions:

@@ -298,6 +298,7 @@ function room(s: Session): RoomState {
       text: q.text,
       ask: q.ask,
       hint: s.hints.has(s.index) ? q.hint : null,
+      hint_available: !s.hints.has(s.index),
       kind: q.kind,
     },
     working: s.working,

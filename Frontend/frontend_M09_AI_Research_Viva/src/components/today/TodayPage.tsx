@@ -5,7 +5,7 @@
  * week: they should leave with one thing they can say out loud.
  *
  * States, as the design lists them:
- * - before 07:00 IST the newest edition is yesterday's, and says so;
+ * - before the morning's edition is out the newest is an earlier day's, and says so;
  * - fewer than ten passed the check: the number that passed, never padded;
  * - a withdrawn card stays in place, greyed, with when and why (FR-9.15);
  * - the pipeline failed: the last edition, with one hairline notice above it;
@@ -75,8 +75,8 @@ function EditionView({ edition, asked }: { edition: Edition; asked: string | nul
   const reading = `about ${edition.reading_minutes} minute${edition.reading_minutes === 1 ? "" : "s"} to read`;
   // A past edition has its date as the h1 already.
   let meta = isPast ? capitalise(reading) : `${longDay(edition.date)} · ${reading}`;
-  if (!isPast && !edition.is_latest && !edition.late) {
-    meta = `${previousLabel(today, edition.date, false)}'s ${n === 10 ? "ten" : countWord(n)}. Today's arrive at 7:00`;
+  if (!isPast && edition.date < today && !edition.late) {
+    meta = `${longDay(edition.date)} · today's edition arrives in the morning`;
   }
   if (n < 10 && n > 0) meta += ` · a quiet day: ${countWord(n)} passed the check`;
 
@@ -123,7 +123,7 @@ function EditionView({ edition, asked }: { edition: Edition; asked: string | nul
         }
       >
         {edition.late && (
-          <Notice icon="clock">Today's edition is late, so these are yesterday's. It will appear here when it is ready.</Notice>
+          <Notice icon="clock">Today's edition is late, so these are from {longDay(edition.date)}. It will appear here when it is ready.</Notice>
         )}
         {n > 0 && (
           <Tabs<Filter>

@@ -35,17 +35,17 @@ def _scale(rounds: list[tuple[RoundKey, int]], minutes: int) -> list[tuple[Round
 def _round_text(key: RoundKey, lab: LabProfile) -> tuple[str, str]:
     leaning = " and ".join(top_domain_names(lab))
     if key == "P":
-        return "Your project", "Your resume's project: what's new in it, how you evaluated it, what you'd change."
+        return "Your project", "The project you described: what's new in it, how you evaluated it, what you'd change."
     if key == "F":
         if lab.id == "general":
-            return "Fundamentals", "An even spread of topics; your weakest topic gets one question."
-        return "Fundamentals", f"{leaning} first, where {lab.name}'s published work leans; your weakest topic gets one question."
+            return "Fundamentals", "An even spread of topics."
+        return "Fundamentals", f"{leaning} first, where {lab.name}'s published work leans."
     if key == "D":
         return "Design an AI system", "One open problem and how you'd know it works."
     if key == "R":
-        return "A paper", "Pick one of three recent papers from Today in AI, read the abstract, then discuss it."
+        return "A paper", "How you'd read a research paper: what it claims, how it was tested, and what you'd doubt."
     if key == "C":
-        return "Current AI", "What's happened in AI this week, starting from your saved talking points."
+        return "Current AI", "What's happened in AI lately, and what you make of it."
     return "Why this lab", "Which of their published work interests you, and why."
 
 
@@ -61,7 +61,7 @@ def plan(lab_id: str, minutes: int, *, has_project: bool = True) -> dict | None:
         if key == "P" and not has_project:
             entry.update(
                 title="A project you describe",
-                detail="There's no project on your resume yet, so tell us about one in a few lines.",
+                detail="Tell us about a project of yours in a few lines, and this round is about it.",
                 needs_project=True,
             )
         rounds.append(entry)

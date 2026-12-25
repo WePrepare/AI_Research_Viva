@@ -10,7 +10,7 @@ import { paths } from "../../lib/paths";
 import { Chip, Panel, PanelList, PanelRow, Small, TextLink } from "../../ui/kit";
 import type { FunnelStep, TalkingPoint } from "../../types";
 
-/** Saved cards with how often each was practised (FR-9.13 carries them into M06). */
+/** Saved cards with how often each was practised. M06 does not read them yet (FR-9.13), so nothing here says it does. */
 export function TalkingPoints() {
   const points = useTalkingPoints();
   const list = points.data ?? [];
@@ -25,7 +25,7 @@ export function TalkingPoints() {
         <p className="mt-3 text-[14px] text-ink-faint">Your saved cards can't be loaded right now.</p>
       ) : list.length === 0 ? (
         <p className="mt-3 text-[14px] leading-[1.55] text-ink-soft">
-          Nothing saved yet. Save a card you'd like to bring up, and it follows you into your mock interviews.
+          Nothing saved yet. Save a card you'd like to bring up, and practise saying it from here.
         </p>
       ) : (
         <>

@@ -19,7 +19,7 @@ import { Icon, type IconName } from "@ai/core";
 import { useEdition, useSavePoint, useTalkFeedback, useTalkingPoints } from "../../api";
 import { countWord, plural } from "../../lib/format";
 import { paths } from "../../lib/paths";
-import { BackLink, Chip, Failed, Loading, PageHead, Panel, PanelList, PanelRow, Pill, SampleDataLine, Small, WithAside } from "../../ui/kit";
+import { BackLink, Failed, Loading, PageHead, Panel, PanelList, PanelRow, Pill, SampleDataLine, Small, WithAside } from "../../ui/kit";
 import type { CheckKey, Segment, TalkCheck, TalkFeedback } from "../../types";
 
 const CHECK_LABEL: Record<CheckKey, string> = { accuracy: "Accuracy", clarity: "Clarity", view: "Your view" };
@@ -89,10 +89,10 @@ function Verdict({ feedback, from }: { feedback: TalkFeedback; from: string | nu
                 </Panel>
               )}
               {feedback.counts_toward.length > 0 && (
-                <Panel title="Counts toward">
+                <Panel title="What you practised">
                   <PanelList>
                     {feedback.counts_toward.map((c) => (
-                      <PanelRow key={c.topic} side={<Chip tone="brand">+1</Chip>}>
+                      <PanelRow key={c.topic}>
                         {c.topic}
                         <Small>{c.detail}</Small>
                       </PanelRow>

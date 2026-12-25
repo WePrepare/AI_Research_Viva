@@ -275,6 +275,8 @@ def test_labs_plan_standing_and_the_honest_refusal_to_start_a_room(client):
     assert client.get("/v1/ai-research/labs/nowhere").status_code == 404
     plan = client.get("/v1/ai-research/plan?lab_id=ibm-research-india&minutes=45").json()
     assert sum(r["minutes"] for r in plan["rounds"]) == 45
+    # M09 does not read the resume, so the project round asks for a project unless told there is one.
+    assert next(r for r in plan["rounds"] if r["key"] == "P")["needs_project"] is True
     assert client.get("/v1/ai-research/plan?minutes=20").status_code == 422
     st = client.get("/v1/ai-research/standing", headers=STUDENT).json()
     assert st["first"] is True and all(r["band"] == "untested" for r in st["rows"])
@@ -410,6 +412,19 @@ def test_reviewed_viva_report_and_revocation(client, monkeypatch):
     assert client.get(room + "/report", headers=STUDENT).json()["sections"][0]["items"] == []
     assert client.delete("/v1/ai-research/candidate/cand-1", headers=STUDENT).status_code == 200
     assert client.get(room, headers=STUDENT).status_code == 404
+
+
+def test_the_room_offers_a_hint_only_when_there_is_one_and_keeps_the_question_on_the_page():
+    from .. import viva
+
+    turn = {"role": "interviewer", "turn_id": "t1", "question_id": "q", "text": "Why cache keys?", "question_text": "Why cache keys?", "segment_index": 0}
+    state = {"id": "s", "status": "live", "current_segment": 0, "time_remaining_s": 60, "open_turn_id": "t1", "transcript": [turn]}
+    saved = {"plan": {"lab_name": "Any", "rounds": [{"key": "F", "title": "Fundamentals"}]}, "items": {"q": {"kind": "explain"}}, "project": None}
+    assert viva.room({**state, "hint": {"available": False}}, saved)["question"]["hint_available"] is False
+    assert viva.room({**state, "hint": {"available": True}}, saved)["question"]["hint_available"] is True
+    hint = {**turn, "turn_id": "t2", "text": "Think of the decoding loop.", "probe_move": "hint"}
+    question = viva.room({**state, "open_turn_id": "t2", "transcript": [turn, hint]}, saved)["question"]
+    assert question["text"] == "Why cache keys?" and question["hint"] == "Think of the decoding loop."
 
 
 def test_a_typed_talk_is_not_said_to_have_been_spoken(client):

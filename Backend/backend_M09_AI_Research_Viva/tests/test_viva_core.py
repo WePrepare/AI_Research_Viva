@@ -245,6 +245,23 @@ def test_an_invented_number_is_marked_down_hard_and_the_fix_changes_only_the_num
     )
 
 
+def test_the_fix_never_swaps_a_percentage_for_a_count_or_a_digit_inside_another_number():
+    source = "Halden 30B is a model. It was trained on 2,048 GPUs with 30B parameters."
+    r = talk.evaluate(GOOD.replace("61.4%", "81.4%"), source, duration_s=45, answered_follow_up=True)
+    assert "81.4%" in r["checks"][0]["reason"]
+    assert not any("2,048" in s["text"] for s in r["fixed"] or [])
+    fixed = talk._fix("The 30B model came from 3 labs.", talk.Findings(numbers=["3"]), "It has 30B parameters and 2 labs.")
+    assert "".join(s["text"] for s in fixed) == "The 30B model came from 2 labs."
+    marked = talk._segments_with_marks("The 30B model came from 3 labs.", ["3"], "flag")
+    assert [s["text"] for s in marked if s.get("mark")] == ["3"] and marked[0]["text"] == "The 30B model came from "
+
+
+def test_a_plan_promises_only_what_a_viva_does():
+    text = " ".join(r["detail"] for lab in labs.LABS for r in planner.plan(lab.id, 30)["rounds"]).lower()
+    for promise in ("resume", "weakest", "one of three", "saved talking points"):
+        assert promise not in text
+
+
 def test_a_claim_about_a_source_we_do_not_hold_is_unverified_never_wrong():
     r = _eval(GOOD + " I also read that Zorvak Systems did the same thing last year.")
     acc = r["checks"][0]

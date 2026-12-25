@@ -42,7 +42,9 @@ def get_lab(lab_id: str):
 
 
 @router.get("/plan")
-def get_plan(lab_id: str = "general", minutes: int = 30, has_project: bool = True):
+def get_plan(lab_id: str = "general", minutes: int = 30, has_project: bool = False):
+    # Off unless asked: M09 does not read the student's resume, so it holds no project until
+    # they describe one. On by default, the page promised "your resume's project" and never asked.
     result = planner.plan(lab_id, minutes, has_project=has_project)
     if result is None:
         raise HTTPException(422, "Pick a known lab and 15, 30 or 45 minutes.")

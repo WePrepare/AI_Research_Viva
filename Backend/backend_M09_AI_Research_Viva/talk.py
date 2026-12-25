@@ -39,11 +39,20 @@ def sentence_count(text: str) -> int:
     return len([s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s])
 
 
+def _whole(mark: str) -> str:
+    """`mark` where it stands on its own: the "3" of "3 labs", not the one inside "30B"."""
+    return r"(?<![A-Za-z0-9.,])" + re.escape(mark) + r"(?![A-Za-z0-9]|[.,]\d)"
+
+
+def _is_percent(raw: str) -> bool:
+    return raw.rstrip().lower().endswith(("%", "percent"))
+
+
 def _segments_with_marks(text: str, marks: list[str], mark: str) -> list[dict]:
     """Split `text` around each of `marks`, tagging the marked stretches."""
     if not marks:
         return [{"text": text}]
-    pattern = re.compile("(" + "|".join(re.escape(m) for m in sorted(marks, key=len, reverse=True)) + ")")
+    pattern = re.compile("(" + "|".join(_whole(m) for m in sorted(marks, key=len, reverse=True)) + ")")
     out = []
     for piece in pattern.split(text):
         if not piece:
@@ -155,24 +164,26 @@ def _view(answer: str) -> dict:
 def _fix(answer: str, found: Findings, source: str) -> list[dict] | None:
     """The student's own answer with only the unsupported number replaced.
 
-    The replacement is a number the source does give, nearest in size; if the source
-    has none the number is simply flagged in the compare and there is no fix.
+    The replacement is a number the source does give, nearest in size and of the same
+    kind: a percentage is only ever replaced by a percentage. If the source has none, the
+    number is simply flagged in the compare and there is no fix for it.
     """
     source_numbers = numbers_in(source)
-    if not source_numbers:
-        return None
     pieces: list[dict] = []
     remaining = answer
     for raw in found.numbers:
         value = next((v for _, v in numbers_in(raw)), None)
-        if value is None:
+        same_kind = [pair for pair in source_numbers if _is_percent(pair[0]) == _is_percent(raw)]
+        at = re.search(_whole(raw), remaining)
+        if value is None or not same_kind or at is None:
             continue
-        nearest = min(source_numbers, key=lambda pair: abs(pair[1] - value))[0]
-        before, _, after = remaining.partition(raw)
-        if before:
-            pieces.append({"text": before})
+        nearest = min(same_kind, key=lambda pair: abs(pair[1] - value))[0]
+        if at.start():
+            pieces.append({"text": remaining[: at.start()]})
         pieces.append({"text": nearest, "mark": "said"})
-        remaining = after
+        remaining = remaining[at.end() :]
+    if not pieces:
+        return None
     if remaining:
         pieces.append({"text": remaining})
     return pieces
