@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-25",
+  "published_at": "2026-12-25T08:39:30.071859+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.39766",
+      "rank": 1,
+      "kind": "paper",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "headline": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "why": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Can AI agents rebuild a website simply by interacting with it? What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?. Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.8616576613624001,
+        "novelty": 0.5466666666666666,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.39353",
+      "rank": 2,
+      "kind": "paper",
+      "category": null,
+      "domain": "H",
+      "topic": "Vision",
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "headline": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "https://arxiv.org/abs/2612.39353",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "why": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate. We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable evaluation across diverse tasks. We validate Multivac-RSI across multimodal channels (text, image, video, and audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, and 3D simulators). Experiments spanning scientific discovery, computer use, embodied manipulation, and network optimization demonstrate both live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.6123377334629608,
+        "novelty": 0.610738255033557,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.38888",
+      "rank": 3,
+      "kind": "paper",
+      "category": null,
+      "domain": "D",
+      "topic": "Post-training",
+      "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "headline": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "url": "https://arxiv.org/abs/2612.38888",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "why": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training. Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining. Previous studies of this phenomenon either rely on aggregate measures that mask individual facts or compare only two checkpoints. We propose a different way to approach this problem, investigating how the probability of recalling individual facts is altered across the entire post-training trajectory. Using repeated rollouts across intermediate checkpoints, we show that individual facts' recall probabilities fluctuate substantially during post-training, repeatedly increasing and decreasing even when aggregate accuracy remains relatively stable. Although changes in the underlying probability of recalling each fact largely explain the magnitude of these fluctuations, sampling variability alone produces a large share of disappearances and reappearances. Thus, we show that prior methods can substantially overestimate persistent knowledge loss. Finally, we derive a certified lower bound on factual knowledge loss, measured in bits. We show that our metric is more consistent than existing ones and can be easily extended to account for recall fluctuations.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.48974028404214337,
+        "novelty": 0.6462585034013606,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.40764",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
+      "headline": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
+      "url": "https://arxiv.org/abs/2612.40764",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-25T05:00:00+00:00",
+      "why": "Personal data is shared across organisations, borders, and increasingly, AI agents and models, under laws that differ by jurisdiction and sector but share a common foundation: a stated purpose, a lawful basis, rights of withdrawal, and accountability. Protocols such as HTTP and India's Unified Payments Interface (UPI) demonstrate how shared specifications enable interoperability across independently developed systems and applications.We propose a similar approach for consent-bound data exchange, enabling interoperable data exchange platforms, data controllers, processors.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Personal data is shared across organisations, borders, and increasingly, AI agents and models, under laws that differ by jurisdiction and sector but share a common foundation: a stated purpose, a lawful basis, rights of withdrawal, and accountability. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents. Personal data is shared across organisations, borders, and increasingly, AI agents and models, under laws that differ by jurisdiction and sector but share a common foundation: a stated purpose, a lawful basis, rights of withdrawal, and accountability. Protocols such as HTTP and India's Unified Payments Interface (UPI) demonstrate how shared specifications enable interoperability across independently developed systems and applications.We propose a similar approach for consent-bound data exchange, enabling interoperable data exchange platforms, data controllers, processors and recipients to implement a common Data Flow Protocol across Digital Public Infrastructure (DPI) ecosystems, including systems involved in AI-driven data processing and derivation.We view consent as a privilege associated with the data we own, and granting consent for data sharing as extending the privilege attached to that data. Consent is commonly treated as a checklist maintained by the data collector. Machine-readable representation of data-flow semantics, encompassing exchange conditions, jurisdictional constraints, obligations, artifact metadata and security requirements, is rarely supported across independently operating systems. This limitation becomes particularly significant in an agentic Web, where agents request and transfer data, and models may subsequently be trained on it.In this paper, we demonstrate how AnumatiDPI, a consent-bound data exchange protocol built on the X-node architecture, can be formalised as an interoperable protocol, and how different stakeholders and agentic systems can be built on top of it. SaRaDE, a web application built around the protocol's operations, together with a reference simulation of the specification, demonstrates aspects of the protocol in operation and illustrates how informed data sharing and consent-related privileges can be managed.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6546184738955823,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:984859558f53",
+      "rank": 5,
+      "kind": "open_source",
+      "category": null,
+      "domain": "F",
+      "topic": "Reinforcement learning",
+      "title": "Anthropic Python SDK v2.25.0",
+      "headline": "Anthropic Python SDK v2.25.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "publisher": "Anthropic Python SDK",
+      "code_available": true,
+      "published_at": "2026-12-22T18:33:11+00:00",
+      "why": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send. In the beta types, stop_details is now a union, so check its type before reading a refusal's fields. middleware: add BetaAutoResumeMiddleware streaming: handle incomplete blocks and replayed output The content_block of the beta content_block_stop event can now also.",
+      "ask": "What would you use this for, and what would you test before relying on it?",
+      "say": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the server. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Anthropic Python SDK v2.25.0. Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the server works on a request. In the beta types, stop_details is now a union, so check its type before reading a refusal's fields. middleware: add BetaAutoResumeMiddleware streaming: handle incomplete blocks and replayed output The content_block of the beta content_block_stop event can now also be a BetaIncompleteContentBlock , which it is when a block was cut off with resumption enabled. threads: resume a turn from its token Bug Fixes client: always send raw requests from the cloud platform clients client: correct recent regressions in local file handling client: hide the methods that a cloud platform lacks from its client tools: continue a paused turn before a new tool runner sends tool changes or a compaction vertex: send raw requests for /v1/ paths to the right URL Chores docs: describe how analytics reports round date ranges Documentation api: describe who can set Workspace safeguards_storage to none api: say when analytics reports withhold a former member's email address examples: use Claude Opus 5.6 and Sonnet 5.6",
+      "_features": {
+        "authority": 0.75,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": "Anthropic"
+    },
+    {
+      "item_id": "u:aeb6ccc70b9b",
+      "rank": 6,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "headline": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "publisher": "OpenAI",
+      "code_available": false,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "why": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "ask": "What can people do with this that they couldn't before, and what would you check first?",
+      "say": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra. Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6183206106870229,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "OpenAI"
+    }
+  ],
+  "reading_minutes": 4,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1453
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1520
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 1511
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1045
+    },
+    {
+      "label": "Picked for today",
+      "count": 6
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:026de195031c",
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0157219599a9",
+      "title": "Shellvetica",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d259095bd86a",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ba8fd74d4c41",
+      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ed71a8a4f38b",
+      "title": "Backdoor in upstream anacron since Dec 2025",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c820671ce05e",
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:30ad5ba73d85",
+      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:a2c3e55d182c",
+      "title": "A full 0-click AirDrop chain from a TLS bug",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8097098cc0a4",
+      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0412a1533ed2",
+      "title": "The hard problem of consciousness doesn't correlate with anything",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:f723a10a3f87",
+      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eca306d25fee",
+      "title": "Show HN: Say Sans – see how English sounds",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ecbb83b5e626",
+      "title": "For decades, he unclogged Mexico City's sewers. No one wants to replace him",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d169be521bf2",
+      "title": "The IBM mainframe: How it runs and why it survives (2023)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:49b082ed425e",
+      "title": "I built a live commentator for my kids' table hockey game",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:29c437d621ba",
+      "title": "I spent three months investigating Pangram's false positives",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e2cc6e7a66fb",
+      "title": "What's New in Ruby 4.1",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e858143899b7",
+      "title": "Roc is sans-io",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
