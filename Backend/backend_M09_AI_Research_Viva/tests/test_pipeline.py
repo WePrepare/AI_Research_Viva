@@ -92,6 +92,15 @@ def test_edition_drops_headline_only_hn_stories_and_social_posts():
     assert {item["id"] for item in edition["dropped"]} == {hn.id, social.id}
 
 
+def test_hacker_news_points_count_for_the_paper_it_links_to():
+    paper = cand(1, domain_words="attention")
+    story = paper.model_copy(update={"id": "u:story", "source": "hn", "kind": "industry", "abstract": "", "hn_points": 800})
+    alone = build_edition([paper], NOW)["cards"][0]["_features"]["community"]
+    edition = build_edition([paper, story], NOW)
+    assert alone == 0 and edition["cards"][0]["_features"]["community"] > 0.9
+    assert len(edition["cards"]) == 1 and edition["dropped"] == []
+
+
 def test_a_card_that_fails_the_check_is_dropped_and_the_next_takes_its_place():
     pool = varied_pool()
     liar_id = max(pool, key=lambda c: process.score_of(process.features_of(process.classify(c), []))).id

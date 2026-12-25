@@ -63,11 +63,16 @@ def build_edition(
         host = (urlsplit(candidate.url).hostname or "").lower().removeprefix("www.")
         if host in {"x.com", "twitter.com", "t.co"} or host.endswith((".x.com", ".twitter.com")):
             dropped.append(Dropped(id=candidate.id, title=candidate.title, reasons=["social media is not a primary source"]))
-        elif candidate.source == "hn" and not candidate.abstract.strip():
-            dropped.append(Dropped(id=candidate.id, title=candidate.title, reasons=["no source text beyond the headline"]))
         else:
             eligible.append(candidate)
-    unique = dedupe(eligible)
+    unique = []
+    for candidate in dedupe(eligible):
+        # Hacker News gives a headline and points, no text to write a card from. Its points still
+        # count for a paper or a release it links to, so this comes after the two are merged.
+        if candidate.source == "hn" and not candidate.abstract.strip():
+            dropped.append(Dropped(id=candidate.id, title=candidate.title, reasons=["no source text beyond the headline"]))
+        else:
+            unique.append(candidate)
     fresh = [classify(c) for c in unique]
     features = {c.id: features_of(c, history_titles) for c in fresh}
     scores = {c.id: score_of(features[c.id], weights) for c in fresh}
