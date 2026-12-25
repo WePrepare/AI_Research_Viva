@@ -8,7 +8,7 @@
  * the page, not in a tooltip, because the module is only honest if students
  * know the questions are modelled, not leaked (spec §3.1 Trap 8, §18.6).
  *
- * States: no resume project (round 1 asks for a description); a profile built
+ * States: a project round (it asks for a description: the resume is not read here); a profile built
  * on grade-C evidence ("Based on few sources"); a first session (every domain
  * "untested"); a viva in progress ("Continue · 12 min left").
  */
@@ -186,9 +186,6 @@ function Home({ labs }: { labs: Lab[] }) {
                           placeholder="What you built, what data it used, and how you checked it works."
                           className={`${FIELD} resize-y py-2.5 leading-[1.55]`}
                         />
-                        <TextLink to="/resume" className="mt-2">
-                          Add your resume instead
-                        </TextLink>
                       </div>
                     )}
                   </div>

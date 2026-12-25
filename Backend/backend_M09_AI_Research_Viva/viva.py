@@ -117,6 +117,8 @@ def room(state: dict, saved: dict) -> dict:
     asked_in_round = {t["question_id"] for t in turns if t["segment_index"] == index}
     planned_in_round = saved.get("question_counts", [len(saved["items"])] * len(plan["rounds"]))[index]
     persona = state.get("interviewer") or {}
+    # A hint is a turn of its own on the same question: the question stays on the page, the hint goes under it.
+    hinted = turn.get("probe_move") == "hint"
     status = {"paused": "paused", "ended": "ended", "aborted": "ended"}.get(state["status"], "live")
     return {
         "id": state["id"],
@@ -134,9 +136,10 @@ def room(state: dict, saved: dict) -> dict:
             "id": turn.get("turn_id", ""),
             "number": len(asked_in_round),
             "of": planned_in_round,
-            "text": turn.get("text", ""),
+            "text": (turn.get("question_text") if hinted else turn.get("text")) or "",
             "ask": turn.get("question_text"),
-            "hint": None,
+            "hint": turn.get("text") if hinted else None,
+            "hint_available": bool((state.get("hint") or {}).get("available")),
             "kind": "explain" if item.get("kind") in {None, "critique"} else item["kind"],
         },
         "working": [],

@@ -376,9 +376,11 @@ function Room({ state }: { state: RoomState }) {
           </Pill>
         )}
         <span className="flex-1" />
-        <Pill variant="ghost" icon="help" disabled={!live || !!q.hint || action.isPending} onClick={() => action.mutate({ kind: "hint" })}>
-          {q.hint ? "Hint used" : "Hint"}
-        </Pill>
+        {(q.hint || q.hint_available) && (
+          <Pill variant="ghost" icon="help" disabled={!live || !!q.hint || action.isPending} onClick={() => action.mutate({ kind: "hint" })}>
+            {q.hint ? "Hint used" : "Hint"}
+          </Pill>
+        )}
         <Pill variant="ghost" icon="clock" disabled={!live || action.isPending} onClick={() => action.mutate({ kind: "pause" })}>
           Pause
         </Pill>

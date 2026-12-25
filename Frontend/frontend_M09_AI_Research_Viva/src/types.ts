@@ -61,7 +61,7 @@ export interface FunnelStep {
 export interface Edition {
   /** The edition's date, IST (YYYY-MM-DD). */
   date: string;
-  /** Before 07:00 IST the newest edition is yesterday's (ui §1, states). */
+  /** Until the morning's is published the newest edition is an earlier day's (ui §1, states). */
   is_latest: boolean;
   /** The pipeline did not publish today; this is the last edition that did. */
   late: boolean;
@@ -265,6 +265,8 @@ export interface RoomState {
     ask: string | null;
     /** The hint, once used: one per question. */
     hint: string | null;
+    /** Whether this question still has a hint to give. The button is shown only then. */
+    hint_available: boolean;
     /** Estimate and derive items get the working pane first. */
     kind: "explain" | "compare" | "derive" | "estimate" | "design" | "paper" | "current" | "lab";
   };

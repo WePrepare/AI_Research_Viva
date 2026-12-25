@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import rovix, service, talk
 from .briefing.process import DEFAULT_WEIGHTS
@@ -165,7 +165,7 @@ class TalkStart(BaseModel):
 
 
 class AnswerBody(BaseModel):
-    text: str
+    text: str = Field(max_length=12000)
     spoken: bool = False
     duration_ms: int = 0
 
