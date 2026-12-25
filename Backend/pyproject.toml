@@ -12,7 +12,7 @@ dependencies = [
   "defusedxml>=0.7",
   # Shared platform foundation, pinned by tag on purpose. v0.46.1: `ai_core.signed_identity`
   # (the shell's signed X-Identity) and the identity guards.
-  "ai-core @ git+https://github.com/WePrepare/Platform_Core@v0.47.1#subdirectory=python",
+  "ai-core @ git+https://github.com/WePrepare/Platform_Core@v0.49.0#subdirectory=python",
 ]
 
 [project.optional-dependencies]
