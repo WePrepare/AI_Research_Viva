@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-27",
+  "published_at": "2026-12-26T23:39:27.630192+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.41450",
+      "rank": 1,
+      "kind": "paper",
+      "category": null,
+      "domain": "G",
+      "topic": "Agents",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "headline": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "why": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "RSIBench: Can AI Agents Improve Their Own Harnesses?. Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.8362275085047824,
+        "novelty": 0.47107438016528924,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.40964",
+      "rank": 2,
+      "kind": "paper",
+      "category": null,
+      "domain": "H",
+      "topic": "Vision",
+      "title": "MoRA-World: A World Robots Can Practice In",
+      "headline": "MoRA-World: A World Robots Can Practice In",
+      "url": "https://arxiv.org/abs/2612.40964",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "why": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "MoRA-World: A World Robots Can Practice In. Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.48974028404214337,
+        "novelty": 0.5903614457831325,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.40502",
+      "rank": 3,
+      "kind": "paper",
+      "category": null,
+      "domain": "J",
+      "topic": "Efficient AI",
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "headline": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "url": "https://arxiv.org/abs/2612.40502",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "why": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B).",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Long-context LLM inference is bottlenecked by the KV cache. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache. Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4245173792102921,
+        "novelty": 0.6,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.41057",
+      "rank": 4,
+      "kind": "paper",
+      "category": null,
+      "domain": "F",
+      "topic": "Reinforcement learning",
+      "title": "Nesterov Policy Optimization",
+      "headline": "Nesterov Policy Optimization",
+      "url": "https://arxiv.org/abs/2612.41057",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "why": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and. In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Nesterov Policy Optimization. Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4245173792102921,
+        "novelty": 0.6,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    }
+  ],
+  "reading_minutes": 2,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 0
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 40
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 21
+    },
+    {
+      "label": "Picked for today",
+      "count": 4
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:a9af9ae6594c",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e0032f201d91",
+      "title": "Simpler, Faster, Alternative to Nix",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c0e7367c6d10",
+      "title": "The bitter lesson of biology: Compute doesn’t always win",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fdd0c2b65654",
+      "title": "Pill designed to remove radioactive metals well tolerated in first human trial",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3b758437e174",
+      "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5c3a074d4e2c",
+      "title": "Roughly Here: Finds where you are from network delay alone",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:4c240012d94f",
+      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2a7ae0152cf0",
+      "title": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:f97e61c545ad",
+      "title": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8ce81b11be1a",
+      "title": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a4eac8afee67",
+      "title": "UK Pirate Radio – Archive of British pirate radio stations",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9c35bd1d4479",
+      "title": "CosyAI: Cooperative Self-Hosting",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:be3dfdf67ff3",
+      "title": "We Built the Saturn V",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5147fdfd787c",
+      "title": "Is buffer overflow detection already clean in Qwen3-32B?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e5aa7e4c1e58",
+      "title": "Logic Theorist",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a6001367cfe0",
+      "title": "C/C++: Faster Than Light Compiler",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:975068d68d41",
+      "title": "My blog does not have DNSSEC any more",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eca09f0621bc",
+      "title": "Moonotype: A font that runs Lua",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fa882f87ddd5",
+      "title": "Embrace the suck",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
