@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-28",
+  "published_at": "2026-12-28T01:39:51.108943+00:00",
+  "cards": [
+    {
+      "item_id": "u:7ae5d5093d75",
+      "rank": 1,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "headline": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "why": "Dedicated cryptanalysis safeguards for Gemini.",
+      "ask": "What would you want to know before you relied on this?",
+      "say": "I read the title, Dedicated cryptanalysis safeguards for Gemini, and I would want the details before I said more.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Dedicated cryptanalysis safeguards for Gemini.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.6,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    }
+  ],
+  "reading_minutes": 1,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 0
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 20
+    },
+    {
+      "label": "From the last three days",
+      "count": 17
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1
+    },
+    {
+      "label": "Picked for today",
+      "count": 1
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:df8609354b33",
+      "title": "Pulling up the ladder, locking down the future",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dc29c70000d5",
+      "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9544241178be",
+      "title": "New Collision Attacks on SHA-512",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fe36ca785f5b",
+      "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dce70eec8a1d",
+      "title": "Asahi Linux Progress Linux 7.4",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2439b5d51133",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3c93c85dd4f9",
+      "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:eb0e15b1f066",
+      "title": "He was one of the world’s most wanted men, so he bought a west African country",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c17a49148f65",
+      "title": "New stool test detects 90% of colorectal cancer cases",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9715a9f88bb0",
+      "title": "Model_Citizens: 40th Chaos Communication Congress",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:1aaf3cbed4e5",
+      "title": "AI debt insurance cost surges to record level",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d5e4b015911d",
+      "title": "Everything I know about arithmetic tensor geometry",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b2456b093bb2",
+      "title": "Jucheware: The Everyday Software of North Korean IT Workers [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7a7b19ccf60a",
+      "title": "Everything Wrong With Anubis's default configuration",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:127b325cbd8e",
+      "title": "Multimedia patents: MPEG-1, MPEG-2 and MPEG-4 Visual",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:612274d9094c",
+      "title": "M4 Max on Linux: up to 2.8× the battery life",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
