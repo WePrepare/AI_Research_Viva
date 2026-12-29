@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-29",
+  "published_at": "2026-12-29T02:56:54.832572+00:00",
+  "cards": [
+    {
+      "item_id": "u:7ae5d5093d75",
+      "rank": 1,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "headline": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "why": "Dedicated cryptanalysis safeguards for Gemini.",
+      "ask": "What would you want to know before you relied on this?",
+      "say": "I read the title, Dedicated cryptanalysis safeguards for Gemini, and I would want the details before I said more.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Dedicated cryptanalysis safeguards for Gemini.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    }
+  ],
+  "reading_minutes": 1,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 0
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 20
+    },
+    {
+      "label": "From the last three days",
+      "count": 20
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 1
+    },
+    {
+      "label": "Picked for today",
+      "count": 1
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:b5ded3646b57",
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:4534ed39f70b",
+      "title": "Time to DeClaude",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:174b930821be",
+      "title": "US launches airstrikes on Cuba",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:6d30b833ec75",
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b558230ee69f",
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3fc564507c07",
+      "title": "Claymation with Three.js",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b3a5f02cf741",
+      "title": "OpenSSH 10.7",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:919cf138cf12",
+      "title": "Major breach of Ansible's official registry",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:92c771ae9b48",
+      "title": "Fraude – Anthropic Wall of Shame",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e2333778a880",
+      "title": "The Mind of a DeepSeek Engineer",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:4c5082050828",
+      "title": "What will enter the public domain in 2027?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:97f7758c7ba3",
+      "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:72cdde409a96",
+      "title": "QBasically",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:835039defc0d",
+      "title": "Mosquito biting preferences at a large music festival",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3222956589fe",
+      "title": "The recovery of the Morris Worm's original source code, after 38 years",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:00f43aeed659",
+      "title": "Old cRPGs on a Cheap Plastic Handheld",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:02098b1a61cb",
+      "title": "Removing a fraud prevention test from Claude",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2a48b3e683c2",
+      "title": "Show HN: Stem Fission, a new music source separation model",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:dd9f3da5a0ee",
+      "title": "Lockfree Programming: A Mental Model",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
