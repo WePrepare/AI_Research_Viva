@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-30",
+  "published_at": "2026-12-30T01:20:25.812890+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.45387",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.LG",
+      "domain": "D",
+      "topic": "Post-training",
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "headline": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "url": "https://arxiv.org/abs/2612.45387",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-29T05:00:00+00:00",
+      "why": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation. Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5624463742131421,
+        "novelty": 0.5628415300546448,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.44332",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "K",
+      "topic": "Research method",
+      "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+      "headline": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+      "url": "https://arxiv.org/abs/2612.44332",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-29T05:00:00+00:00",
+      "why": "Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated profiling, optimization, and validation on target hardware, a feedback-driven process we call Continuous Kernel Evolution.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Cross-architecture kernel migration requires both functional correctness and high performance. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration. Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated profiling, optimization, and validation on target hardware, a feedback-driven process we call Continuous Kernel Evolution. Autonomous coding agents offer a promising path to automating it. Continually refining optimization strategies from hardware feedback under time constraints is a hallmark of intelligence in coding agents, and with objectively measurable migration time, correctness, and speed, continuous kernel evolution provides a natural testbed for assessing this capability. Migrating kernels from NVIDIA GPUs to Huawei's Ascend 910B3 NPUs exemplifies this challenge: moving from NVIDIA's unified SIMT execution model to the Da Vinci architecture's decoupled matrix and vector pipelines, explicit on-chip memory management, and cross-pipeline synchronization requires deep algorithmic re-engineering rather than syntactic translation. To evaluate agents in this setting, we introduce C2A-Kernel-Bench, a benchmark of 115 real-world tasks in which agents start from upstream CUDA or Triton source code, migrating and optimizing kernels on one or multiple Ascend 910B3 NPUs under a fixed wall-clock budget. Evaluating ten frontier models, we find that the four highest-scoring agents reach a first passing implementation in a median of just 10-23% of the budget, and subsequently achieve 2.41x-4.05x geometric-mean speedups over that initial implementation on the tasks they ultimately pass. Yet even among these leading agents with similarly high pass rates (91-97%), final kernel performance varies widely. These findings show that functional correctness is only the starting point: truly capable migration agents must sustain feedback-driven, hardware-aware optimization throughout the remaining budget.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4459971690591647,
+        "novelty": 0.6265060240963856,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.44391",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "C",
+      "topic": "LLMs",
+      "title": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome",
+      "headline": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome",
+      "url": "https://arxiv.org/abs/2612.44391",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-29T05:00:00+00:00",
+      "why": "Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. Benchmarks of gene function and regulatory activity rarely test whether DNA language models can locate each copy and identify those differences.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome. Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. Benchmarks of gene function and regulatory activity rarely test whether DNA language models can locate each copy and identify those differences. Results: We developed Codar-DNA-Bench with 555 controlled items spanning paralog discrimination, copy localization, rearrangements, haplotype recombination and tandem repeats in human DNA. Six DNA language models with fixed decoders scored 9.41-42.42 out of 100 overall, compared with 82.52 for task-specific algorithms. The best-performing pretrained DNA model, GENERator-3B, distinguished paralogous sequences from controls (AUROC 0.853), whereas the Evo 2 models detected few of the nucleotide differences between copies (mean recall 0.129 and 0.102). None of the models recovered all copy boundaries exactly in any of 100 windows. Alignment did so in 81. After decoder calibration, Evo 2 40B scored 4.18 points below Evo 2 7B (95% confidence interval for 40B minus 7B [-6.49, -1.82]). PEFT LoRA increased Original All-5 from 41.49 to 46.88 for Evo 2 7B. In exploratory comparisons under mixed output budgets, some general-purpose models scored highly on individual tasks. Fixed flanks allowed a length-only rule to locate repeats. For 38 of 100 simulated offspring, multiple histories yielded the same sequence before noise was added. Conclusions: Recognizing related sequences did not ensure accurate localization or variant calling. Codar-DNA-Bench measures these capabilities separately and identifies cases in which the sequence cannot uniquely determine the answer.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4356155363663183,
+        "novelty": 0.5945945945945945,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2608.01049",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Can a World Model of Traffic Scenes Predict Crowded South Asian Streets?",
+      "headline": "Can a World Model of Traffic Scenes Predict Crowded South Asian Streets?",
+      "url": "https://arxiv.org/abs/2608.01049",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-29T05:00:00+00:00",
+      "why": "We diagnose, scene by scene, what one update of a video world model to crowded South Asian streets gains and costs a mobility agent. We release DENSEWORLD-115k, 115,687 street clips from Indian cities with denser and more mixed road users than BDD100K and nuScenes, and update V-JEPA 2.1 with seven adaptation methods and FactorJEPA, a curriculum that trains on the street layout.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "We diagnose, scene by scene, what one update of a video world model to crowded South Asian streets gains and costs a mobility agent. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Can a World Model of Traffic Scenes Predict Crowded South Asian Streets?. We diagnose, scene by scene, what one update of a video world model to crowded South Asian streets gains and costs a mobility agent. We release DENSEWORLD-115k, 115,687 street clips from Indian cities with denser and more mixed road users than BDD100K and nuScenes, and update V-JEPA 2.1 with seven adaptation methods and FactorJEPA, a curriculum that trains on the street layout, then the road users, then their interactions. Every update predicts hidden and future content better than the frozen backbone, which keeps the lead on most temporal diagnostics. Most of the predictive gain comes from a partly frozen update on raw clips, in three stages or in one. On unseen videos the curriculum's clips cost forward prediction and motion structure in every city, scene type and crowd level. Their gain, prediction that degrades more slowly as more of the scene is hidden, is largest in markets and dense crowds, yet it changes sign across five seeds, and about 17 seeds would be needed to settle it. Adapted encoders also contract their features on unseen cities, and no forecasting head beats a no-motion guess one second ahead. A world model for mobility agents should be judged by scene type and across seeds, not by one run's average.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6071428571428572,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "u:7ae5d5093d75",
+      "rank": 5,
+      "kind": "release",
+      "category": null,
+      "domain": "other",
+      "topic": "Other",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "headline": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "publisher": "Google DeepMind",
+      "code_available": false,
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "why": "Dedicated cryptanalysis safeguards for Gemini.",
+      "ask": "What would you want to know before you relied on this?",
+      "say": "I read the title, Dedicated cryptanalysis safeguards for Gemini, and I would want the details before I said more.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Dedicated cryptanalysis safeguards for Gemini.",
+      "_features": {
+        "authority": 0.9,
+        "community": 0.0,
+        "novelty": 0.0,
+        "student_value": 0.2,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": "Google DeepMind"
+    }
+  ],
+  "reading_minutes": 3,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 3412
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 19
+    },
+    {
+      "label": "From the last three days",
+      "count": 3448
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 2428
+    },
+    {
+      "label": "Picked for today",
+      "count": 5
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:4079601c7c4d",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8aff43deddca",
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:9d770bc14e48",
+      "title": "Europe's Electricity, Live",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ba1488b8e819",
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:20a45cdbe61a",
+      "title": "1700 rave tapes uploaded to the Internet Archive",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3c3a2a6cb5dc",
+      "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a94292768676",
+      "title": "Why is everyone making the same game?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c1761349393f",
+      "title": "Small, quirky, needy: building language models from scratch [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e14ef341ecf1",
+      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:afa079acf892",
+      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:398585670b88",
+      "title": "We have forgotten that privacy is a means, not a goal [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0fb2b8443f32",
+      "title": "EWM – Emacs Wayland Manager",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bf0067a8e875",
+      "title": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cacf6fd1e1cf",
+      "title": "The next wave of software innovation will come from removing layers",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:46ddb5d571c3",
+      "title": "Happy 17th Birthday to Krebsonsecurity.com",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ed1854ceff03",
+      "title": "5.4M Solar Panels",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d75a8a352b81",
+      "title": "Using Merkle trees as a final line of defense and a challenge",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:5f3bfd0ce70c",
+      "title": "String operations are evil",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e7d5ce161ffc",
+      "title": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
