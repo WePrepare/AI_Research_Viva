@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T01:02:05.002767+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.43893",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+      "headline": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+      "url": "https://arxiv.org/abs/2612.43893",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "why": "We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. It takes text, images, video, and audio, replies with text and tool calls, and is built to be useful, affordable, and controllable.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services. We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. It takes text, images, video, and audio, replies with text and tool calls, and is built to be useful, affordable, and controllable. On K-OnlineWebArena, our internal web agent benchmark of 692 tasks on 24 live Korean sites, it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model we compare. Its efficient mixture-of-experts architecture and vision-based input keep one task at 0.46 US cents at the GPU rental price, the lowest of six measured models. Among open models of a similar class, it scores highest on 10 of 12 Korean and 6 of 10 tool-use benchmarks. We believe an agent on services that people share must keep to the line its operator sets. Our companion benchmark shows that a policy in the prompt is not enough for any of ten models, so we build this control into the running system and its harness: with the facts of a request stated first, HyperCLOVA X OMNI follows the policy in 47.2% of episodes, up from 34.4%. Our harness lets it head a team of workers for industry needs, from long-video summarization to multi-drone search. A compact edge model, HyperCLOVA X OMNI Edge, has the best average among small open models on spatial and embodied perception, and its variant HyperCLOVA X OMNI Edge Decisions returns a decision without writing text, several times faster. We report what scores do not show: (1) using in-context examples has to be trained; (2) long inputs are better searched than read; (3) once a model can ground, grounding scores stop predicting task completion. Our training optimizations are contributed to open-source projects, and twelve of the benchmarks are ours. HyperCLOVA X OMNI will be available in NAVER services and across the businesses of NAVER CLOUD. We hope these lessons help the field build agents that real services can rely on.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5672485062228365,
+        "novelty": 0.5393258426966292,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.47147",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "headline": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "url": "https://arxiv.org/abs/2612.47147",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "why": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Video generators produce visually realistic videos, yet still struggle with physical consistency. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "PixelWorld: Physically Consistent Video Generation with Pixel Programming. Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.48974028404214337,
+        "novelty": 0.577639751552795,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.46746",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "B",
+      "topic": "Architectures",
+      "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+      "headline": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+      "url": "https://arxiv.org/abs/2612.46746",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "why": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "In multi-turn agent training, short actions alternate with long tool outputs. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers. In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require updating every position at every layer. In Shared-KV Transformers, upper layers can read keys and values (KV) computed by lower layers. We introduce LossSlice, which traces dependencies from supervised positions and distributes the remaining work across GPUs. When upper layers read context solely through shared KV, LossSlice preserves all parameter gradients while updating only supervised positions in those layers. On Gemma-4-E4B, this speeds up three epochs of fine-tuning by $1.47\\times$ on search and $1.37\\times$ on coding over full training. It also accelerates online GRPO policy updates by $1.20\\times$. When upper layers also exchange local states, sensitivity to distant context persists even as the influence of local connections decays with distance. On DeepSeek-V4.1-Flash, replaying one window removes 94% of the post-tool prediction divergence caused by omitting local history and speeds up 32K LoRA updates by $1.54\\times$ over full training. Our results suggest that looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.45574921395804535,
+        "novelty": 0.6125,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.45943",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "C",
+      "topic": "LLMs",
+      "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+      "headline": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+      "url": "https://arxiv.org/abs/2612.45943",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "why": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models. The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a $3.66\\times$ decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.4459971690591647,
+        "novelty": 0.5918367346938775,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    }
+  ],
+  "reading_minutes": 2,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1400
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 20
+    },
+    {
+      "label": "From the last three days",
+      "count": 1436
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 976
+    },
+    {
+      "label": "Picked for today",
+      "count": 4
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:b0b7249c7416",
+      "title": "Ladybird is now available for Windows",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:067a916093b3",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:e8489d1ec8db",
+      "title": "SpaceX used Anthropic AI to train Grok",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:6396aec831b3",
+      "title": "Shrooms.md – recreational drugs for your agent",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0b0c51291f08",
+      "title": "RSS is the best social media network/platform/protocol, here's why",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fbb3bad57950",
+      "title": "Down the USB-C rabbit hole",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0c281c74326e",
+      "title": "IBM ends U.S. visa sponsorship for most positions in its consulting division",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b3d738b4e099",
+      "title": "NIST – Cryptographic Algorithm Transitions",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:cb2b84efff2d",
+      "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ca3d1452191e",
+      "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:7cf1e042a0e8",
+      "title": "Cryptography's Main-Character-Syndrome Problem",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:c141d6cfdb6e",
+      "title": "Terminal Graphics Kit",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "arxiv:2612.40127",
+      "title": "When models prefer what humans strongly reject: Revision in open-ended domains",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:babbf24b7bcf",
+      "title": "BBB(3, 3) > 10 ↑↑↑ 3",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:250f6ed88829",
+      "title": "Vegetables are now half as nutritious than 60 years ago",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:98e67bb81098",
+      "title": "The stubborn genius of Theodore Major",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:22d883547dd5",
+      "title": "Who gets the moon's radio spectrum?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b79a684c7302",
+      "title": "Oooops they did it again [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2518023afbab",
+      "title": "How to install Anubis on SteamOS",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:515fd022309d",
+      "title": "We liberated WiFi-based distance measurement on the ESP32-C3 [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
