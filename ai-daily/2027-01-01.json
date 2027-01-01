@@ -1,0 +1,278 @@
+{
+  "date": "2027-01-01",
+  "published_at": "2027-01-01T01:23:33.410651+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.48994",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "G",
+      "topic": "Agents",
+      "title": "Omni Agents' Last Exam",
+      "headline": "Omni Agents' Last Exam",
+      "url": "https://arxiv.org/abs/2612.48994",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "why": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Omni Agents' Last Exam. While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.7308320180487469,
+        "novelty": 0.625,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.48479",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.CV",
+      "domain": "E",
+      "topic": "Generative models",
+      "title": "R-DiT: Recursive Diffusion Transformers",
+      "headline": "R-DiT: Recursive Diffusion Transformers",
+      "url": "https://arxiv.org/abs/2612.48479",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "why": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "R-DiT: Recursive Diffusion Transformers. Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet $256\\times256$. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5112200738910161,
+        "novelty": 0.6271186440677966,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.47620",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.AI",
+      "domain": "C",
+      "topic": "LLMs",
+      "title": "Learning the dynamics of clinical trajectories during hospitalization",
+      "headline": "Learning the dynamics of clinical trajectories during hospitalization",
+      "url": "https://arxiv.org/abs/2612.47620",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "why": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compounded by the high temporal density and irregular timing of diverse clinical observations and therapeutic interventions.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "Learning the dynamics of clinical trajectories during hospitalization. Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compounded by the high temporal density and irregular timing of diverse clinical observations and therapeutic interventions. Here we present LYNIC, a medical world model that learns the dynamics of inpatient clinical trajectories. We assembled a corpus of 506.4 million clinical events, and pretrained LYNIC on 2.09 million stays from 1.49 million patients. LYNIC learns a unified representation space encompassing over 53,000 standardized clinical concepts spanning diagnoses, medications, laboratory tests, examinations and procedures, alongside free-text clinical narratives. Through self-supervised learning, LYNIC predicts the timing of the next clinical event and its representation in this shared space. At inference, LYNIC combines observed and predicted event embeddings to form a unified patient representation. To assess the generalizability of these patient representations, we evaluated LYNIC on 606 prediction and retrieval tasks across 10 clinical task families involving 37,074 patients from two hospital cohorts. Frozen LYNIC representations supported a broad range of clinical applications, spanning patient phenotyping, clinical risk assessment and outcome prediction during and after hospitalization. Beyond clinical prediction, we demonstrate the potential of LYNIC as a clinical search engine for identifying patients with similar clinical trajectories and retrieving candidate cohorts based on free-text eligibility criteria. By learning transferable patient representations from longitudinal clinical records, LYNIC provides a foundation for advancing clinical prediction and data-driven medical research.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.6787477984876278,
+        "novelty": 0.625,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.48813",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "L",
+      "topic": "Indian-language AI",
+      "title": "SLTC: A Provenance-Labelled Corpus of Sri Lankan Tamil and an Analysis of Variety Bias in Tamil Web Data",
+      "headline": "SLTC: A Provenance-Labelled Corpus of Sri Lankan Tamil and an Analysis of Variety Bias in Tamil Web Data",
+      "url": "https://arxiv.org/abs/2612.48813",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "why": "Tamil is an official language in Sri Lanka, Singapore and Tamil Nadu, India, but most Tamil resources are built from Indian text, and large corpora give both Sri Lankan and Indian Tamil one language code. We call this the Indian-Tamil default.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Tamil is an official language in Sri Lanka, Singapore and Tamil Nadu, India, but most Tamil resources are built from Indian text, and large corpora give both Sri Lankan and Indian Tamil one language code. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "SLTC: A Provenance-Labelled Corpus of Sri Lankan Tamil and an Analysis of Variety Bias in Tamil Web Data. Tamil is an official language in Sri Lanka, Singapore and Tamil Nadu, India, but most Tamil resources are built from Indian text, and large corpora give both Sri Lankan and Indian Tamil one language code. We call this the Indian-Tamil default. To measure it, we present SLTC, a corpus of Sri Lankan Tamil with 295.9M words from 119 sources. It covers regional, community and Sri Lankan Tamil diaspora news, and parliamentary, official, religious and heritage text, and records each document's source. We report three findings. First, Sri Lankan and diaspora sites supply 9-12% of Tamil words in three multilingual web corpora (FineWeb2, HPLT v2, GlotCC), close to Sri Lanka's speaker share, yet none labels this text. Second, quality filters, which discard text that a reference language model finds unusual, remove Sri Lankan news 3.0-5.6 times as often as Indian news when we re-implement them with 4-gram reference models. Third, in news writing the two varieties differ modestly overall. The difference is near-categorical for most words that name shared referents, such as police and hospital, and in four families of conventions: loan spelling, word-initial vowels, formal vocabulary and grammatical markers. A classifier separates the varieties on unseen outlets after names, institutions and these words are masked (macro-F1 0.97), although a topic effect is not ruled out. We release our corpus, SLTC, with a tokenizer, a spell checker and a word completer trained on it.",
+      "_features": {
+        "authority": 0.55,
+        "community": 0.0,
+        "novelty": 0.6382978723404256,
+        "student_value": 1.0,
+        "india": 1.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    }
+  ],
+  "reading_minutes": 2,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1385
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 17
+    },
+    {
+      "label": "From the last three days",
+      "count": 1422
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 989
+    },
+    {
+      "label": "Picked for today",
+      "count": 4
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:ba74a8e8f408",
+      "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+      "reasons": [
+        "social media is not a primary source"
+      ]
+    },
+    {
+      "id": "u:4ec137916908",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bf63ea3e0bc6",
+      "title": "Grok 5",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:30ad3e9051d1",
+      "title": "Claude Sift Beacon Evidence",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:90f724a692a3",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:3359edddece3",
+      "title": "Performance Prompts",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:bd1241982bca",
+      "title": "\"Good Enough\" Local Inference on Mac",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8d5575f9ddfe",
+      "title": "Niri 26.12 Released",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0da21465f344",
+      "title": "Nimony 6.0.0 – The final evolution of Nim",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d80a30cbf72e",
+      "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:8db43cf0786f",
+      "title": "No One Knows What's Coming",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:194a1846cd6a",
+      "title": "What Do People Do All Day?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b638d527784b",
+      "title": "Anchorsort: Simple Stable In-Place O(n log n) Sorting",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:faa72d34b080",
+      "title": "Fil-C Forks",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0919f6cffa22",
+      "title": "Open Problems in History",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:1e5e08c43379",
+      "title": "Satoshi's miner, the PS3, and a 17-year-old memory leak",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:985e3526496b",
+      "title": "Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
