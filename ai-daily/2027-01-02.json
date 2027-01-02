@@ -1,0 +1,257 @@
+{
+  "date": "2027-01-02",
+  "published_at": "2027-01-02T01:12:50.228648+00:00",
+  "cards": [
+    {
+      "item_id": "arxiv:2612.51192",
+      "rank": 1,
+      "kind": "paper",
+      "category": "cs.RO",
+      "domain": "H",
+      "topic": "Vision",
+      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "headline": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "url": "https://arxiv.org/abs/2612.51192",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2027-01-01T05:00:00+00:00",
+      "why": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models. We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5672485062228365,
+        "novelty": 0.5365853658536586,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.49973",
+      "rank": 2,
+      "kind": "paper",
+      "category": "cs.CL",
+      "domain": "K",
+      "topic": "Research method",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "headline": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "url": "https://arxiv.org/abs/2612.49973",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2027-01-01T05:00:00+00:00",
+      "why": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "Ablation studies test which components of a method are responsible for its results. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design. Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.5043739566162914,
+        "novelty": 0.5657142857142857,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.51119",
+      "rank": 3,
+      "kind": "paper",
+      "category": "cs.RO",
+      "domain": "D",
+      "topic": "Post-training",
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "headline": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "url": "https://arxiv.org/abs/2612.51119",
+      "publisher": "arXiv",
+      "code_available": false,
+      "published_at": "2027-01-01T05:00:00+00:00",
+      "why": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers. A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error. A reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions. On hardware, the policy or a human takes over. We mask replayed actions and local defects, train on the remaining segments alongside demonstrations and earlier corrections, and repeat with the updated policy. Across 50 RoboTwin 2.0 tasks, two rounds raise $\\pi_{0.5}$ success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random. On five physical tasks, average success rises from 14% to 67% in Round 1 and 84% in Round 2.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.48974028404214337,
+        "novelty": 0.5662650602409638,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 0.0
+      },
+      "_org": null
+    },
+    {
+      "item_id": "arxiv:2612.51060",
+      "rank": 4,
+      "kind": "paper",
+      "category": "cs.LG",
+      "domain": "I",
+      "topic": "Trustworthy AI",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "headline": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "url": "https://arxiv.org/abs/2612.51060",
+      "publisher": "arXiv",
+      "code_available": true,
+      "published_at": "2027-01-01T05:00:00+00:00",
+      "why": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks.",
+      "ask": "What does it claim, and what evidence would you want before you believed it?",
+      "say": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. What I'd want to know is how well it holds up.",
+      "withdrawn": null,
+      "dated": false,
+      "_source_text": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks. The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data representation loss and a robustness representation loss with an AVmixup loss term that is dynamically scaled by an adaptive coefficient based on cosine similarity. To validate its efficacy, ARM-FAT is extensively evaluated against state-of-the-art adversarial training methods across multiple datasets (MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100), various deep learning architectures, diverse aggregation algorithms (FedAvg, FedProx), and varying client densities under both IID and non-IID settings. The experimental results demonstrate that ARM-FAT systematically outperforms or remains highly competitive with existing defense baselines against a wide spectrum of adversarial attacks. Ultimately, ARM-FAT presents a highly scalable and robust defense framework, ensuring the reliability of FL systems in real-world scenarios. The official implementation of ARM-FAT is available at https://github.com/Skyress1/ARM-FAT.",
+      "_features": {
+        "authority": 0.65,
+        "community": 0.17672219709664247,
+        "novelty": 0.6305732484076434,
+        "student_value": 1.0,
+        "india": 0.0,
+        "code_available": 1.0
+      },
+      "_org": null
+    }
+  ],
+  "reading_minutes": 2,
+  "funnel": [
+    {
+      "label": "arXiv papers",
+      "count": 1393
+    },
+    {
+      "label": "Hugging Face",
+      "count": 50
+    },
+    {
+      "label": "Lab blogs",
+      "count": 1620
+    },
+    {
+      "label": "GitHub releases",
+      "count": 31
+    },
+    {
+      "label": "Developer news stories",
+      "count": 15
+    },
+    {
+      "label": "From the last three days",
+      "count": 1412
+    },
+    {
+      "label": "After removing duplicates",
+      "count": 980
+    },
+    {
+      "label": "Picked for today",
+      "count": 4
+    }
+  ],
+  "dropped": [
+    {
+      "id": "u:90f724a692a3",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:a6a0e07060c5",
+      "title": "localhost has automatic subdomains",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:2d6c79949b34",
+      "title": "TRELLIS.3",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:09e6e4c93d57",
+      "title": "What if the bottleneck is software demand, not supply?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:0d418c92aa20",
+      "title": "The frustrations of Show HN in the AI age",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:511a81fa11bc",
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:ae1f821a8a66",
+      "title": "Chongqing on Cyberpunk 35mm",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fd7000602dea",
+      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:fc8b7ec607a9",
+      "title": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "arxiv:2612.49265",
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:b18fd62b6771",
+      "title": "Is there anything left in the dream of cold fusion?",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:6026a48455d9",
+      "title": "2026 Letter",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:84353963c305",
+      "title": "Landing below final reserve fuel, Boeing 737-800, Manchester, 3 October 2025",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    },
+    {
+      "id": "u:d40d7167de36",
+      "title": "The Kernel is Optional: Running wi-fi drivers in userspace [video]",
+      "reasons": [
+        "no source text beyond the headline"
+      ]
+    }
+  ]
+}
